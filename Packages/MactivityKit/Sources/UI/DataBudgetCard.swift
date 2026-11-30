@@ -202,6 +202,6 @@ private struct DataBudgetEditor: View {
             }
         }
         .formStyle(.grouped)
-        .frame(width: 300)
+        .frame(width: Tokens.Layout.popoverWidth)
     }
 }

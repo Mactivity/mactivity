@@ -238,5 +238,5 @@ private struct AppListNote: View {
 
 #Preview("CPU tab") {
     MetricDetailView(tab: .cpu, services: .preview(), range: .h24, search: "")
-        .frame(width: 900, height: 700)
+        .frame(width: Tokens.Layout.mainWindowDefault.width, height: Tokens.Layout.mainWindowDefault.height)
 }

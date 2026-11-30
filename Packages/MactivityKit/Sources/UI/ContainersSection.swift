@@ -235,5 +235,5 @@ enum ContainerLayout {
     let model = ContainersModel(source: source, restarter: source)
     ContainersSection(model: model, confirmedAction: ConfirmedAction(terminator: source))
         .padding(Tokens.Spacing.l)
-        .frame(width: 1000)
+        .frame(width: Tokens.Layout.mainWindowDefault.width)
 }

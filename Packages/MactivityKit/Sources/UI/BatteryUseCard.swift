@@ -60,7 +60,7 @@ struct BatteryUseList: View {
                             AppIconView(app.app, size: Tokens.IconSize.row)
                             Text(app.app.name)
                                 .lineLimit(1)
-                                .frame(width: 200, alignment: .leading)
+                                .frame(width: Tokens.Layout.nameColumnWideWidth, alignment: .leading)
                             GeometryReader { proxy in
                                 Capsule()
                                     .fill(MetricTab.battery.tint.opacity(Tokens.Opacity.bar))
@@ -71,12 +71,12 @@ struct BatteryUseList: View {
                             Text(watts[app.app.id].map { Formatters.power(milliwatts: $0) } ?? "")
                                 .monospacedDigit()
                                 .foregroundStyle(.secondary)
-                                .frame(width: 64, alignment: .trailing)
+                                .frame(width: Tokens.Layout.valueColumnWidth, alignment: .trailing)
                                 .help(Self.wattsHelp)
                             Text(Formatters.percent(app.value * 100))
                                 .monospacedDigit()
                                 .foregroundStyle(.secondary)
-                                .frame(width: 52, alignment: .trailing)
+                                .frame(width: Tokens.Layout.valueColumnCompactWidth, alignment: .trailing)
                         }
                     }
                 } else {

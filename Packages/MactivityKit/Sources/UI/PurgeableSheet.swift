@@ -164,7 +164,7 @@ struct PurgeableSheet: View {
     @ViewBuilder private var content: some View {
         switch model.state {
         case .idle, .loading:
-            ProgressView().frame(maxWidth: .infinity, minHeight: 240)
+            ProgressView().frame(maxWidth: .infinity, minHeight: Tokens.Layout.sheetListMinHeight)
         case .noAccess, .loaded:
             List {
                 Section {
@@ -236,7 +236,7 @@ struct PurgeableSheet: View {
                 }
             }
             .listStyle(.inset)
-            .frame(minHeight: 300)
+            .frame(minHeight: Tokens.Layout.sheetListTallMinHeight)
         }
     }
 }

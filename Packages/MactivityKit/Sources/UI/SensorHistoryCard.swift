@@ -82,7 +82,7 @@ struct SensorHistoryCard: View {
                     }
                 }
                 .chartYAxis(.hidden)
-                .frame(width: 180, height: 44)
+                .frame(width: Tokens.Layout.rowSparklineWidth, height: Tokens.Layout.rowSparklineHeight)
                 .accessibilityHidden(true)
             }
             Divider()
@@ -114,7 +114,7 @@ struct SensorHistoryCard: View {
                         ForEach(moment.sensors, id: \.self) { Image(systemName: $0.symbol) }
                     }
                     .foregroundStyle(moment.end == nil ? AnyShapeStyle(Tokens.Colors.strain) : AnyShapeStyle(.secondary))
-                    .frame(width: 44, alignment: .leading)
+                    .frame(width: Tokens.Layout.labelColumnWidth, alignment: .leading)
                     SensorAppLabel(app: moment.app)
                     Spacer()
                     Text(SensorText.when(moment, now: loadedAt))

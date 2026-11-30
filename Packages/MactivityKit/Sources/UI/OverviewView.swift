@@ -422,5 +422,5 @@ extension UInt64 {
 
 #Preview("Overview") {
     OverviewView(services: .preview())
-        .frame(width: 1100, height: 720)
+        .frame(width: Tokens.Layout.mainWindowDefault.width, height: Tokens.Layout.mainWindowDefault.height)
 }

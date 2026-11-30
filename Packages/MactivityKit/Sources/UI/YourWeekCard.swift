@@ -97,7 +97,7 @@ struct YourWeekCard: View {
                     }
                 }
             } else {
-                ProgressView().frame(maxWidth: .infinity, minHeight: 120)
+                ProgressView().frame(maxWidth: .infinity, minHeight: Tokens.Layout.placeholderMedium)
             }
         }
         .cardStyle()
@@ -232,7 +232,7 @@ struct WeeklyImageView: View {
             HStack(spacing: Tokens.Spacing.xs) {
                 Image(nsImage: NSApplication.shared.applicationIconImage)
                     .resizable()
-                    .frame(width: 28, height: 28)
+                    .frame(width: Tokens.IconSize.badge, height: Tokens.IconSize.badge)
                 Text("My Mac this week", bundle: .strings, comment: "Title of the shared weekly image")
                     .font(Tokens.Typography.headline)
             }

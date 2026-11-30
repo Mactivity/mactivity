@@ -173,9 +173,9 @@ struct SlowdownSheet: View {
     @ViewBuilder private var content: some View {
         switch model.state {
         case .idle, .looking:
-            ProgressView().frame(maxWidth: .infinity, minHeight: 160)
+            ProgressView().frame(maxWidth: .infinity, minHeight: Tokens.Layout.placeholderLarge)
         case .noData:
-            Color.clear.frame(height: 40)
+            Color.clear.frame(height: Tokens.Layout.placeholderGap)
         case let .done(causes) where causes.isEmpty && !model.earlier.isEmpty:
             // The subtitle says it's clear; the slowdowns below are the rest of the answer.
             EmptyView()
@@ -186,7 +186,7 @@ struct SlowdownSheet: View {
                 Text("If it felt slow a moment ago, the CPU and Memory tabs show the last hour.", bundle: .strings)
             }
             // The full width, as the spinner before it: in a leading stack it sat left of center.
-            .frame(maxWidth: .infinity, minHeight: 160)
+            .frame(maxWidth: .infinity, minHeight: Tokens.Layout.placeholderLarge)
         case let .done(causes):
             VStack(alignment: .leading, spacing: Tokens.Spacing.s) {
                 ForEach(causes) { cause in

@@ -54,7 +54,7 @@ struct SecurityView: View {
                                 Button(String(localized: "Open Settings…", bundle: .strings)) { NSWorkspace.shared.open(url) }
                                     .buttonStyle(.link)
                             } else {
-                                Color.clear.frame(width: 1, height: 1)
+                                Color.clear.frame(width: Tokens.Layout.anchor, height: Tokens.Layout.anchor)
                             }
                         }
                         .help(setting.help)

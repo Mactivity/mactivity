@@ -158,7 +158,7 @@ struct DeviceBackupsSheet: View {
     @ViewBuilder private var content: some View {
         switch model.state {
         case .idle, .loading:
-            ProgressView().frame(maxWidth: .infinity, minHeight: 240)
+            ProgressView().frame(maxWidth: .infinity, minHeight: Tokens.Layout.sheetListMinHeight)
         case .noAccess:
             ContentUnavailableView {
                 Label(String(localized: "Mactivity needs Full Disk Access", bundle: .strings), systemImage: "lock")
@@ -175,7 +175,7 @@ struct DeviceBackupsSheet: View {
                 }
                 Button(String(localized: "Check Again", bundle: .strings)) { Task { await model.load() } }
             }
-            .frame(maxWidth: .infinity, minHeight: 240)
+            .frame(maxWidth: .infinity, minHeight: Tokens.Layout.sheetListMinHeight)
         case .loaded:
             List {
                 Section(String(localized: "Backups", bundle: .strings)) {
@@ -222,7 +222,7 @@ struct DeviceBackupsSheet: View {
                 }
             }
             .listStyle(.inset)
-            .frame(minHeight: 260)
+            .frame(minHeight: Tokens.Layout.sheetListTallMinHeight)
         }
     }
 

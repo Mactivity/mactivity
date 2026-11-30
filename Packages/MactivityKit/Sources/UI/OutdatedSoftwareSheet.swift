@@ -14,14 +14,14 @@ struct OutdatedSoftwareSheet: View {
         VStack(alignment: .leading, spacing: Tokens.Spacing.m) {
             header
             if model.isLoading {
-                ProgressView().frame(maxWidth: .infinity, minHeight: 160)
+                ProgressView().frame(maxWidth: .infinity, minHeight: Tokens.Layout.placeholderLarge)
             } else if findings.isEmpty {
                 ContentUnavailableView {
                     Label(String(localized: "Nothing needs updating", bundle: .strings), systemImage: "checkmark.shield")
                 } description: {
                     Text(Self.emptyDetail(checks: checksVulnerabilities))
                 }
-                .frame(maxWidth: .infinity, minHeight: 160)
+                .frame(maxWidth: .infinity, minHeight: Tokens.Layout.placeholderLarge)
             } else {
                 List {
                     ForEach(findings, id: \.item.id) { finding in
@@ -29,7 +29,7 @@ struct OutdatedSoftwareSheet: View {
                     }
                 }
                 .listStyle(.inset)
-                .frame(minHeight: 260)
+                .frame(minHeight: Tokens.Layout.sheetListTallMinHeight)
             }
             footer(findings)
         }
@@ -85,7 +85,7 @@ struct OutdatedSoftwareSheet: View {
         HStack(alignment: .firstTextBaseline, spacing: Tokens.Spacing.s) {
             Image(systemName: Self.symbol(concern))
                 .foregroundStyle(Self.tint(concern))
-                .frame(width: 18)
+                .frame(width: Tokens.IconSize.glyphColumn)
             VStack(alignment: .leading, spacing: Tokens.Spacing.lineGap) {
                 Text(verbatim: item.titleWithVersion)
                     .lineLimit(1)

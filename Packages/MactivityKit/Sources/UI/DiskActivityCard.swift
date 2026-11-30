@@ -95,7 +95,7 @@ struct DiskActivityCard: View {
             }
             // Room for a name like "Claude Code" beside its figure: the totals grid is wider
             // than it needs to be and would otherwise take it all.
-            .frame(minWidth: 220, maxWidth: 300, alignment: .leading)
+            .frame(minWidth: Tokens.Layout.nameColumnExtraWideWidth, maxWidth: Tokens.Layout.sideListMaxWidth, alignment: .leading)
         }
         .cardStyle()
         // Also when the first snapshot arrives: the totals need its startup counters, and a card
@@ -114,7 +114,7 @@ struct DiskActivityCard: View {
     ) -> some View {
         GridRow {
             HStack(spacing: Tokens.Spacing.xxs) {
-                Circle().fill(tint).frame(width: 7, height: 7)
+                Circle().fill(tint).frame(width: Tokens.Layout.statusDot, height: Tokens.Layout.statusDot)
                 Text(title)
             }
             .gridColumnAlignment(.leading)

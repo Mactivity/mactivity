@@ -64,7 +64,7 @@ struct SleepCard: View {
                 HStack(spacing: Tokens.Spacing.xs) {
                     Text(day.formatted(.dateTime.weekday(.abbreviated).day()))
                         .font(Tokens.Typography.secondary)
-                        .frame(width: 64, alignment: .leading)
+                        .frame(width: Tokens.Layout.valueColumnWidth, alignment: .leading)
                     GeometryReader { proxy in
                         ZStack(alignment: .leading) {
                             RoundedRectangle(cornerRadius: Tokens.Radius.mark).fill(.primary.opacity(Tokens.Opacity.track))
@@ -76,12 +76,12 @@ struct SleepCard: View {
                             }
                         }
                     }
-                    .frame(height: 12)
+                    .frame(height: Tokens.Layout.ribbonHeight)
                     Text(total > 0 ? Duration.seconds(total).formatted(.units(allowed: [.hours, .minutes], width: .narrow)) : "–")
                         .font(Tokens.Typography.secondary)
                         .foregroundStyle(.secondary)
                         .monospacedDigit()
-                        .frame(width: 64, alignment: .trailing)
+                        .frame(width: Tokens.Layout.valueColumnWidth, alignment: .trailing)
                 }
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(Text(day.formatted(.dateTime.weekday(.wide).month().day())))
@@ -89,7 +89,7 @@ struct SleepCard: View {
                         .formatted(.units(allowed: [.hours, .minutes], width: .wide)) : ""))
             }
             HStack {
-                Spacer().frame(width: 64 + Tokens.Spacing.xs)
+                Spacer().frame(width: Tokens.Layout.valueColumnWidth + Tokens.Spacing.xs)
                 // Midnight, 6, noon, 6 and midnight on the Mac's clock, 12- or 24-hour (D-221).
                 ForEach([0, 6, 12, 18, 24], id: \.self) { hour in
                     Text(Self.hourLabel(hour))
@@ -97,7 +97,7 @@ struct SleepCard: View {
                         Spacer()
                     }
                 }
-                Spacer().frame(width: 64 + Tokens.Spacing.xs)
+                Spacer().frame(width: Tokens.Layout.valueColumnWidth + Tokens.Spacing.xs)
             }
             .font(Tokens.Typography.caption)
             .foregroundStyle(.secondary)

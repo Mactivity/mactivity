@@ -10,7 +10,7 @@ import SwiftUI
 /// SwiftUI into a PDF context, so text stays text: searchable and sharp when printed.
 @MainActor
 public enum ReportPDF {
-    static let pageSize = CGSize(width: 612, height: 792)
+    static let pageSize = PrintTokens.pageSize
     private static let log = Logger(subsystem: "app.mactivity.ui", category: "report")
 
     public static func data(_ report: UsageReport) -> Data? {
@@ -117,15 +117,15 @@ private struct ReportFrame<Content: View>: View {
     @ViewBuilder let content: Content
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 18) {
-            HStack(alignment: .center, spacing: 10) {
+        VStack(alignment: .leading, spacing: PrintTokens.Spacing.xl) {
+            HStack(alignment: .center, spacing: PrintTokens.Spacing.m) {
                 Image(nsImage: NSApplication.shared.applicationIconImage)
                     .resizable()
-                    .frame(width: 30, height: 30)
-                VStack(alignment: .leading, spacing: 1) {
-                    Text(ReportText.title(report)).font(.system(size: 20, weight: .semibold, design: .rounded))
+                    .frame(width: PrintTokens.Size.headerIcon, height: PrintTokens.Size.headerIcon)
+                VStack(alignment: .leading, spacing: PrintTokens.Spacing.hair) {
+                    Text(ReportText.title(report)).font(.system(size: PrintTokens.TypeSize.title, weight: .semibold, design: .rounded))
                     Text([ReportText.range(report), report.mac].compactMap(\.self).joined(separator: " · "))
-                        .font(.system(size: 10))
+                        .font(.system(size: PrintTokens.TypeSize.label))
                         .foregroundStyle(.secondary)
                 }
                 Spacer()
@@ -137,10 +137,10 @@ private struct ReportFrame<Content: View>: View {
                 Spacer()
                 Text(verbatim: "\(page) / 2")
             }
-            .font(.system(size: 8))
+            .font(.system(size: PrintTokens.TypeSize.micro))
             .foregroundStyle(.secondary)
         }
-        .padding(40)
+        .padding(PrintTokens.Spacing.margin)
         .foregroundStyle(.black)
     }
 }
@@ -151,16 +151,16 @@ private struct Tile: View {
     var note: String?
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 2) {
-            Text(title).font(.system(size: 9, weight: .medium)).foregroundStyle(.secondary)
-            Text(value).font(.system(size: 17, weight: .semibold, design: .rounded)).monospacedDigit()
+        VStack(alignment: .leading, spacing: PrintTokens.Spacing.xxs) {
+            Text(title).font(.system(size: PrintTokens.TypeSize.fine, weight: .medium)).foregroundStyle(.secondary)
+            Text(value).font(.system(size: PrintTokens.TypeSize.subhead, weight: .semibold, design: .rounded)).monospacedDigit()
             if let note {
-                Text(note).font(.system(size: 8.5)).foregroundStyle(.secondary).lineLimit(2)
+                Text(note).font(.system(size: PrintTokens.TypeSize.fine)).foregroundStyle(.secondary).lineLimit(2)
             }
         }
-        .frame(maxWidth: .infinity, minHeight: 52, alignment: .topLeading)
-        .padding(10)
-        .background(Color(white: 0.96), in: .rect(cornerRadius: 8))
+        .frame(maxWidth: .infinity, minHeight: PrintTokens.Size.figureMinHeight, alignment: .topLeading)
+        .padding(PrintTokens.Spacing.m)
+        .background(Color(white: 0.96), in: .rect(cornerRadius: PrintTokens.Radius.inset))
     }
 }
 
@@ -169,8 +169,8 @@ struct ReportFirstPage: View {
 
     var body: some View {
         ReportFrame(report: report, page: 1) {
-            let columns = [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)]
-            LazyVGrid(columns: columns, spacing: 10) {
+            let columns = [GridItem(.flexible(), spacing: PrintTokens.Spacing.m), GridItem(.flexible(), spacing: PrintTokens.Spacing.m)]
+            LazyVGrid(columns: columns, spacing: PrintTokens.Spacing.m) {
                 Tile(
                     title: String(localized: "Time in use", bundle: .strings), value: ReportText.hours(report.activeSeconds),
                     note: report.activeChange.map(ReportText.change)
@@ -211,8 +211,8 @@ struct ReportFirstPage: View {
                 )
             }
             if !report.dailyCPU.isEmpty {
-                VStack(alignment: .leading, spacing: 6) {
-                    Text("Processor, day by day", bundle: .strings).font(.system(size: 11, weight: .semibold))
+                VStack(alignment: .leading, spacing: PrintTokens.Spacing.s) {
+                    Text("Processor, day by day", bundle: .strings).font(.system(size: PrintTokens.TypeSize.body, weight: .semibold))
                     Chart(report.dailyCPU, id: \.day) { day in
                         BarMark(x: .value("Day", day.day, unit: .day), y: .value("CPU", day.average))
                             .foregroundStyle(Color(red: 0.18, green: 0.48, blue: 1))
@@ -224,20 +224,21 @@ struct ReportFirstPage: View {
                             AxisValueLabel { Text(Formatters.percent(value.as(Double.self) ?? 0)) }
                         }
                     }
-                    .frame(height: 150)
+                    .frame(height: PrintTokens.Size.chartHeight)
                 }
             }
             if let peak = report.peak {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("The busiest hour", bundle: .strings).font(.system(size: 11, weight: .semibold))
+                VStack(alignment: .leading, spacing: PrintTokens.Spacing.xs) {
+                    Text("The busiest hour", bundle: .strings).font(.system(size: PrintTokens.TypeSize.body, weight: .semibold))
                     let when = peak.start.formatted(.dateTime.weekday(.wide).month().day().hour())
                     let cpu = Formatters.percent(peak.cpuPercent)
                     Text("\(when): the processor averaged \(cpu).", bundle: .strings)
-                        .font(.system(size: 10))
+                        .font(.system(size: PrintTokens.TypeSize.label))
                     if !peak.apps.isEmpty {
                         let apps = peak.apps.map { "\($0.app.name) \(Formatters.percent($0.value, fractionDigits: 1))" }
                             .formatted(.list(type: .and))
-                        Text("Working hardest: \(apps)", bundle: .strings).font(.system(size: 10)).foregroundStyle(.secondary)
+                        Text("Working hardest: \(apps)", bundle: .strings).font(.system(size: PrintTokens.TypeSize.label))
+                            .foregroundStyle(.secondary)
                     }
                 }
             }
@@ -250,8 +251,8 @@ struct ReportSecondPage: View {
 
     var body: some View {
         ReportFrame(report: report, page: 2) {
-            let columns = [GridItem(.flexible(), spacing: 16), GridItem(.flexible(), spacing: 16)]
-            LazyVGrid(columns: columns, alignment: .leading, spacing: 18) {
+            let columns = [GridItem(.flexible(), spacing: PrintTokens.Spacing.xl), GridItem(.flexible(), spacing: PrintTokens.Spacing.xl)]
+            LazyVGrid(columns: columns, alignment: .leading, spacing: PrintTokens.Spacing.xl) {
                 list(String(localized: "In front the longest", bundle: .strings), report.inFront) { ReportText.hours($0) }
                 list(String(localized: "Most processor", bundle: .strings), report.byCPU) {
                     String(localized: "\(Formatters.percent($0, fractionDigits: 1)) on average", bundle: .strings)
@@ -277,29 +278,33 @@ struct ReportSecondPage: View {
     }
 
     private func list(_ title: String, _ apps: [AppTotal], value: @escaping (Double) -> String) -> some View {
-        VStack(alignment: .leading, spacing: 5) {
-            Text(title).font(.system(size: 11, weight: .semibold))
+        VStack(alignment: .leading, spacing: PrintTokens.Spacing.xs) {
+            Text(title).font(.system(size: PrintTokens.TypeSize.body, weight: .semibold))
             if apps.isEmpty {
-                Text("Not enough history yet.", bundle: .strings).font(.system(size: 9.5)).foregroundStyle(.secondary)
+                Text("Not enough history yet.", bundle: .strings).font(.system(size: PrintTokens.TypeSize.caption))
+                    .foregroundStyle(.secondary)
             }
             ForEach(Array(apps.enumerated()), id: \.element.app.id) { index, app in
-                HStack(spacing: 6) {
-                    Text(verbatim: "\(index + 1).").foregroundStyle(.secondary).frame(width: 14, alignment: .trailing)
+                HStack(spacing: PrintTokens.Spacing.s) {
+                    Text(verbatim: "\(index + 1).").foregroundStyle(.secondary).frame(
+                        width: PrintTokens.Size.rankWidth,
+                        alignment: .trailing
+                    )
                     Text(app.app.name).lineLimit(1)
                     Spacer(minLength: 4)
                     Text(value(app.value)).monospacedDigit().foregroundStyle(.secondary)
                 }
-                .font(.system(size: 9.5))
+                .font(.system(size: PrintTokens.TypeSize.caption))
             }
         }
         .frame(maxWidth: .infinity, alignment: .topLeading)
     }
 
     private func counts(_ title: String, _ counts: [UsageReport.Count], empty: String) -> some View {
-        VStack(alignment: .leading, spacing: 5) {
-            Text(title).font(.system(size: 11, weight: .semibold))
+        VStack(alignment: .leading, spacing: PrintTokens.Spacing.xs) {
+            Text(title).font(.system(size: PrintTokens.TypeSize.body, weight: .semibold))
             if counts.isEmpty {
-                Text(empty).font(.system(size: 9.5)).foregroundStyle(.secondary)
+                Text(empty).font(.system(size: PrintTokens.TypeSize.caption)).foregroundStyle(.secondary)
             }
             ForEach(counts.prefix(8)) { count in
                 HStack {
@@ -307,7 +312,7 @@ struct ReportSecondPage: View {
                     Spacer()
                     Text(count.count.formatted()).monospacedDigit().foregroundStyle(.secondary)
                 }
-                .font(.system(size: 9.5))
+                .font(.system(size: PrintTokens.TypeSize.caption))
             }
         }
     }

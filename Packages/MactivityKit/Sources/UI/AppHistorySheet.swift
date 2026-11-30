@@ -171,7 +171,12 @@ struct AppHistorySheet: View {
         .padding(Tokens.Spacing.l)
         // Its full size when the screen has room, smaller (the content scrolls) when it hasn't:
         // a fixed 780 × 700 was larger than a minimum-size main window (D-175).
-        .frame(minWidth: 640, idealWidth: 780, maxWidth: 780, minHeight: 460, idealHeight: 700, maxHeight: 700)
+        .frame(
+            minWidth: Tokens.Layout.appHistoryMinimum.width, idealWidth: Tokens.Layout.appHistoryIdeal.width,
+            maxWidth: Tokens.Layout.appHistoryIdeal.width,
+            minHeight: Tokens.Layout.appHistoryMinimum.height, idealHeight: Tokens.Layout.appHistoryIdeal.height,
+            maxHeight: Tokens.Layout.appHistoryIdeal.height
+        )
         .task(id: TaskKey(app: model.app?.id, span: model.span)) {
             await model.load(services)
         }
@@ -291,7 +296,7 @@ struct AppHistorySheet: View {
                     AxisValueLabel().font(Tokens.Typography.chartLabel)
                 }
             }
-            .frame(height: 78)
+            .frame(height: Tokens.Layout.miniChartHeight)
         }
         .cardStyle()
     }
@@ -370,7 +375,7 @@ struct WeekRhythmView: View {
                         Text(day)
                             .font(Tokens.Typography.caption)
                             .foregroundStyle(.secondary)
-                            .frame(height: 10 * Customization.shared.figureScale)
+                            .frame(height: Tokens.Layout.swatch * Customization.shared.figureScale)
                     }
                 }
                 VStack(spacing: Tokens.Spacing.lineGap) {
@@ -379,7 +384,7 @@ struct WeekRhythmView: View {
                             ForEach(Array(row.enumerated()), id: \.offset) { _, value in
                                 RoundedRectangle(cornerRadius: Tokens.Radius.cell)
                                     .fill(Self.color(value, peak: peak))
-                                    .frame(height: 10 * Customization.shared.figureScale)
+                                    .frame(height: Tokens.Layout.swatch * Customization.shared.figureScale)
                             }
                         }
                     }
@@ -393,7 +398,7 @@ struct WeekRhythmView: View {
                                 .offset(x: proxy.size.width * CGFloat(hour) / 24)
                         }
                     }
-                    .frame(height: 14)
+                    .frame(height: Tokens.Layout.axisLabelHeight)
                 }
             }
         }
@@ -417,6 +422,6 @@ struct WeekRhythmView: View {
         guard let value, peak > 0 else {
             return Color.secondary.opacity(Tokens.Opacity.track)
         }
-        return MetricTab.cpu.tint.opacity(0.15 + 0.85 * min(1, value / peak))
+        return MetricTab.cpu.tint.opacity(Tokens.Opacity.wash + (1 - Tokens.Opacity.wash) * min(1, value / peak))
     }
 }

@@ -225,6 +225,8 @@ struct HistoryStrip: View {
                         }
                         pin(HistoryBinning.bin(at: date, in: bars.bins[first] ?? []))
                     }
+                    .focusable()
+                    .onKeyPress(keys: [.leftArrow, .rightArrow, .escape]) { movePin($0.key, in: bars.bins[spec.metrics[0]] ?? []) }
             }
         }
         // Short labels: "1 PM" within a day, "Sep 20" across days. The default "Sep 20 at 1 PM"

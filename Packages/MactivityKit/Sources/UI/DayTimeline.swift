@@ -177,7 +177,7 @@ private struct DayEventRow: View {
             if !isLast {
                 Rectangle()
                     .fill(.quaternary)
-                    .frame(width: 1.5)
+                    .frame(width: Tokens.Layout.markerLine)
                     .padding(.top, Self.dot)
                     .padding(.leading, Tokens.Layout.dayTimelineTimeWidth + Tokens.Spacing.s + Self.dot / 2 - 0.75)
                     .accessibilityHidden(true)

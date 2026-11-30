@@ -199,12 +199,7 @@ struct AfterUpdatesCard: View {
             // Hidden for macOS, which has no history page, so every verdict lines up.
             Image(systemName: "chevron.right").foregroundStyle(.tertiary).opacity(update.app == nil ? 0 : 1)
         }
-        .contentShape(.rect)
-        .onTapGesture {
-            if let app = update.app {
-                services.appHistory.open(app)
-            }
-        }
+        .clickable(update.app.map { app in { services.appHistory.open(app) } })
     }
 
     /// "Memory 1.2 GB → 1.6 GB (+33%)", or "About the same as before".

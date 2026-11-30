@@ -35,7 +35,7 @@ public struct KeyboardLockView: View {
             }
             Button(action: unlock) {
                 Text("Unlock", bundle: .strings, comment: "Ends the keyboard cleaning lock")
-                    .frame(minWidth: 120)
+                    .frame(minWidth: Tokens.Layout.buttonMinWidth)
             }
             .buttonStyle(.glassProminent)
             .controlSize(.large)
@@ -44,6 +44,6 @@ public struct KeyboardLockView: View {
                 .foregroundStyle(.secondary)
         }
         .padding(Tokens.Spacing.xl)
-        .frame(width: 480)
+        .frame(width: Tokens.Layout.hudWidth)
     }
 }

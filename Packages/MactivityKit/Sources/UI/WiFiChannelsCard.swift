@@ -169,7 +169,7 @@ struct WiFiChannelsCard: View {
                 Text("Channel", bundle: .strings, comment: "Crowded channels: column heading")
                 Text("Networks", bundle: .strings, comment: "Crowded channels: column heading, how many networks were heard")
                 Text("Strongest", bundle: .strings, comment: "Crowded channels: column heading, the strongest signal heard")
-                Color.clear.frame(width: 1, height: 1)
+                Color.clear.frame(width: Tokens.Layout.anchor, height: Tokens.Layout.anchor)
             }
             .font(Tokens.Typography.secondary)
             .foregroundStyle(.secondary)

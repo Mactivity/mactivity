@@ -90,7 +90,7 @@ struct ReclaimableCard: View {
                 Group {
                     if Self.lines(value).count + ((value.trash ?? 0) > 0 ? 1 : 0) + (cloud > 0 ? 1 : 0) > 4 {
                         ScrollView { details(value) }
-                            .frame(height: 116)
+                            .frame(height: Tokens.Layout.chartHeight)
                     } else {
                         details(value)
                     }

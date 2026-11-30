@@ -173,7 +173,7 @@ struct MessagesCleanupSheet: View {
     @ViewBuilder private var content: some View {
         switch model.state {
         case .idle, .loading:
-            ProgressView().frame(maxWidth: .infinity, minHeight: 280)
+            ProgressView().frame(maxWidth: .infinity, minHeight: Tokens.Layout.sheetListTallMinHeight)
         case .noAccess:
             ContentUnavailableView {
                 Label(String(localized: "Mactivity needs Full Disk Access", bundle: .strings), systemImage: "lock")
@@ -190,13 +190,13 @@ struct MessagesCleanupSheet: View {
                 }
                 Button(String(localized: "Check Again", bundle: .strings)) { Task { await model.load() } }
             }
-            .frame(maxWidth: .infinity, minHeight: 280)
+            .frame(maxWidth: .infinity, minHeight: Tokens.Layout.sheetListTallMinHeight)
         case .notFound:
             ContentUnavailableView(
                 String(localized: "No Messages attachments on this Mac", bundle: .strings),
                 systemImage: "message"
             )
-            .frame(maxWidth: .infinity, minHeight: 280)
+            .frame(maxWidth: .infinity, minHeight: Tokens.Layout.sheetListTallMinHeight)
         case .loaded:
             loaded
         }
@@ -251,7 +251,7 @@ struct MessagesCleanupSheet: View {
                 .width(80)
                 .alignment(.numeric)
             }
-            .frame(minHeight: 260)
+            .frame(minHeight: Tokens.Layout.sheetListTallMinHeight)
             .contextMenu(forSelectionType: MessageAttachment.ID.self) { ids in
                 if let id = ids.first {
                     Button(String(localized: "Show in Finder", bundle: .strings)) {
@@ -271,7 +271,7 @@ struct MessagesCleanupSheet: View {
         HStack {
             if let moving = model.moving {
                 ProgressView(value: Double(moving.done), total: Double(max(1, moving.total)))
-                    .frame(width: 200)
+                    .frame(width: Tokens.Layout.controlWideWidth)
             } else if model.state == .loaded {
                 Text("Matching: \(model.matching.count) · \(Formatters.bytes(model.matchingBytes))", bundle: .strings)
                     .foregroundStyle(.secondary)

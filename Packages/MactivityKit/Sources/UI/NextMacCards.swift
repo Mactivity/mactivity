@@ -80,28 +80,29 @@ struct NeedCard: View {
     var body: some View {
         let tint = NextMacStyle.tint(need.kind)
         let (fitText, fitColor) = NextMacStyle.fit(need.fit)
-        VStack(alignment: .leading, spacing: 4) {
-            HStack(spacing: 6) {
+        VStack(alignment: .leading, spacing: PrintTokens.Spacing.xs) {
+            HStack(spacing: PrintTokens.Spacing.s) {
                 Image(systemName: NextMacStyle.symbol(need.kind)).foregroundStyle(tint)
-                Text(NextMacStyle.title(need.kind)).font(.system(size: 9.5, weight: .semibold)).foregroundStyle(NextMacStyle.muted)
+                Text(NextMacStyle.title(need.kind)).font(.system(size: PrintTokens.TypeSize.caption, weight: .semibold))
+                    .foregroundStyle(NextMacStyle.muted)
                 Spacer(minLength: 4)
                 Text(fitText)
-                    .font(.system(size: 8, weight: .semibold))
+                    .font(.system(size: PrintTokens.TypeSize.micro, weight: .semibold))
                     .foregroundStyle(fitColor)
-                    .padding(.horizontal, 7)
-                    .padding(.vertical, 2.5)
-                    .background(fitColor.opacity(0.12), in: .capsule)
+                    .padding(.horizontal, PrintTokens.Spacing.s)
+                    .padding(.vertical, PrintTokens.Spacing.xxs)
+                    .background(fitColor.opacity(PrintTokens.Opacity.wash), in: .capsule)
             }
-            .font(.system(size: 10))
-            Text(need.verdict).font(.system(size: 18, weight: .bold, design: .rounded))
+            .font(.system(size: PrintTokens.TypeSize.label))
+            Text(need.verdict).font(.system(size: PrintTokens.TypeSize.subhead, weight: .bold, design: .rounded))
             if let usage = need.usage {
                 UsageMeter(usage: usage, tint: tint, single: need.kind == .storage, showsCaption: detail != .minimal)
             }
             Text(need.headline)
-                .font(.system(size: 8.8))
+                .font(.system(size: PrintTokens.TypeSize.fine))
                 .lineSpacing(1.5)
                 .fixedSize(horizontal: false, vertical: true)
-            VStack(alignment: .leading, spacing: 1.5) {
+            VStack(alignment: .leading, spacing: PrintTokens.Spacing.hair) {
                 if detail == .full {
                     Text(need.evidence.joined(separator: " · "))
                 }
@@ -109,15 +110,15 @@ struct NeedCard: View {
                     Text("Most of it: \(app)", bundle: .strings, comment: "Next Mac card: the app behind the use")
                 }
             }
-            .font(.system(size: 8))
+            .font(.system(size: PrintTokens.TypeSize.micro))
             .foregroundStyle(NextMacStyle.muted)
             .monospacedDigit()
         }
-        .padding(11)
+        .padding(PrintTokens.Spacing.m)
         // A floor per level keeps a row's two cards close in height without stretching them to
         // whatever they're offered, which would hide how tall the page really is.
         .frame(maxWidth: .infinity, minHeight: minimumHeight, alignment: .topLeading)
-        .background(NextMacStyle.card, in: .rect(cornerRadius: 12))
+        .background(NextMacStyle.card, in: .rect(cornerRadius: PrintTokens.Radius.card))
     }
 }
 
@@ -131,21 +132,21 @@ struct UsageMeter: View {
 
     var body: some View {
         // Room under the bar for the peak tick, which stands 2 pt proud of it, before the caption.
-        VStack(alignment: .leading, spacing: 6) {
+        VStack(alignment: .leading, spacing: PrintTokens.Spacing.s) {
             GeometryReader { proxy in
                 let width = proxy.size.width
                 ZStack(alignment: .leading) {
                     Capsule().fill(Color(white: 0.88))
-                    Capsule().fill(tint.opacity(0.85)).frame(width: max(4, width * min(1, usage.busy)))
+                    Capsule().fill(tint.opacity(PrintTokens.Opacity.bright)).frame(width: max(4, width * min(1, usage.busy)))
                     if !single {
-                        Capsule().fill(tint.opacity(0.4)).frame(width: max(4, width * min(1, usage.typical)))
-                        Rectangle().fill(tint.opacity(0.95))
-                            .frame(width: 2, height: 12)
+                        Capsule().fill(tint.opacity(PrintTokens.Opacity.dim)).frame(width: max(4, width * min(1, usage.typical)))
+                        Rectangle().fill(tint.opacity(PrintTokens.Opacity.full))
+                            .frame(width: PrintTokens.Size.meterTick.width, height: PrintTokens.Size.meterTick.height)
                             .offset(x: max(0, width * min(1, usage.peak) - 1))
                     }
                 }
             }
-            .frame(height: 8)
+            .frame(height: PrintTokens.Size.meterHeight)
             if showsCaption {
                 caption
             }
@@ -156,7 +157,7 @@ struct UsageMeter: View {
         Text(single
             ? String(localized: "Used, of this Mac's disk", bundle: .strings)
             : String(localized: "Typical · busy · peak, of what this Mac has", bundle: .strings))
-            .font(.system(size: 7))
+            .font(.system(size: PrintTokens.TypeSize.tiny))
             .foregroundStyle(NextMacStyle.muted)
     }
 }
@@ -167,33 +168,37 @@ struct NextMacDayChart: View {
     let advice: UpgradeAdvice
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
+        VStack(alignment: .leading, spacing: PrintTokens.Spacing.s) {
             HStack(alignment: .firstTextBaseline) {
                 Text("Your average day", bundle: .strings, comment: "Report: the 24-hour profile")
-                    .font(.system(size: 11, weight: .semibold))
+                    .font(.system(size: PrintTokens.TypeSize.body, weight: .semibold))
                 if let busiest = advice.busiestHours {
-                    Text(busiestText(busiest)).font(.system(size: 8.5)).foregroundStyle(NextMacStyle.muted)
+                    Text(busiestText(busiest)).font(.system(size: PrintTokens.TypeSize.fine)).foregroundStyle(NextMacStyle.muted)
                 }
                 Spacer()
                 legend
             }
-            chart.frame(height: 82)
+            chart.frame(height: PrintTokens.Size.cardChartHeight)
         }
-        .padding(10)
-        .background(NextMacStyle.card, in: .rect(cornerRadius: 12))
+        .padding(PrintTokens.Spacing.m)
+        .background(NextMacStyle.card, in: .rect(cornerRadius: PrintTokens.Radius.card))
     }
 
     private var chart: some View {
         Chart {
             if let busiest = advice.busiestHours {
                 RectangleMark(xStart: .value("Hour", busiest.lowerBound), xEnd: .value("Hour", busiest.upperBound + 1))
-                    .foregroundStyle(MetricTab.cpu.tint.opacity(0.07))
+                    .foregroundStyle(MetricTab.cpu.tint.opacity(PrintTokens.Opacity.track))
             }
             ForEach(advice.day) { hour in
                 AreaMark(x: .value("Hour", hour.hour), y: .value("Processor", hour.cpu), series: .value("Series", "cpu"))
                     .interpolationMethod(.catmullRom)
                     .foregroundStyle(LinearGradient(
-                        colors: [MetricTab.cpu.tint.opacity(0.35), MetricTab.cpu.tint.opacity(0.03)], startPoint: .top, endPoint: .bottom
+                        colors: [
+                            MetricTab.cpu.tint.opacity(PrintTokens.Opacity.dim),
+                            MetricTab.cpu.tint.opacity(PrintTokens.Opacity.ghost),
+                        ],
+                        startPoint: .top, endPoint: .bottom
                     ))
                 LineMark(x: .value("Hour", hour.hour), y: .value("Processor", hour.cpu), series: .value("Series", "cpu"))
                     .interpolationMethod(.catmullRom)
@@ -204,7 +209,7 @@ struct NextMacDayChart: View {
                 if let gpu = hour.gpu {
                     LineMark(x: .value("Hour", hour.hour), y: .value("Graphics", gpu), series: .value("Series", "gpu"))
                         .interpolationMethod(.catmullRom)
-                        .lineStyle(StrokeStyle(lineWidth: 1.2, dash: [3, 2]))
+                        .lineStyle(StrokeStyle(lineWidth: PrintTokens.Size.ruleWidth, dash: PrintTokens.Size.ruleDash))
                         .foregroundStyle(MetricTab.gpu.tint)
                 }
             }
@@ -214,31 +219,31 @@ struct NextMacDayChart: View {
         .chartYAxis {
             AxisMarks(values: [0, 50, 100]) { value in
                 AxisGridLine().foregroundStyle(Color(white: 0.85))
-                AxisValueLabel { Text(Formatters.percent(value.as(Double.self) ?? 0)).font(.system(size: 7)) }
+                AxisValueLabel { Text(Formatters.percent(value.as(Double.self) ?? 0)).font(.system(size: PrintTokens.TypeSize.tiny)) }
             }
         }
         .chartXAxis {
             AxisMarks(values: [0, 6, 12, 18, 23]) { value in
-                AxisValueLabel { Text(Self.hourLabel(value.as(Int.self) ?? 0)).font(.system(size: 7)) }
+                AxisValueLabel { Text(Self.hourLabel(value.as(Int.self) ?? 0)).font(.system(size: PrintTokens.TypeSize.tiny)) }
             }
         }
     }
 
     private var legend: some View {
-        HStack(spacing: 10) {
+        HStack(spacing: PrintTokens.Spacing.m) {
             item(String(localized: "Processor", bundle: .strings, comment: "Next Mac card"), MetricTab.cpu.tint)
             item(String(localized: "Memory", bundle: .strings), MetricTab.memory.tint)
             if advice.day.contains(where: { $0.gpu != nil }) {
                 item(String(localized: "Graphics", bundle: .strings, comment: "Next Mac card: the GPU"), MetricTab.gpu.tint)
             }
         }
-        .font(.system(size: 7.5))
+        .font(.system(size: PrintTokens.TypeSize.tiny))
         .foregroundStyle(NextMacStyle.muted)
     }
 
     private func item(_ title: String, _ color: Color) -> some View {
-        HStack(spacing: 3) {
-            Circle().fill(color).frame(width: 6, height: 6)
+        HStack(spacing: PrintTokens.Spacing.xxs) {
+            Circle().fill(color).frame(width: PrintTokens.Size.legendDot, height: PrintTokens.Size.legendDot)
             Text(title)
         }
     }
@@ -262,19 +267,20 @@ struct BatteryStrip: View {
     let need: UpgradeAdvice.Need
 
     var body: some View {
-        HStack(alignment: .center, spacing: 10) {
+        HStack(alignment: .center, spacing: PrintTokens.Spacing.m) {
             Image(systemName: "battery.75percent")
-                .font(.system(size: 16))
+                .font(.system(size: PrintTokens.TypeSize.subhead))
                 .foregroundStyle(NextMacStyle.tint(.battery))
-            VStack(alignment: .leading, spacing: 2) {
-                Text(need.verdict).font(.system(size: 11, weight: .semibold))
-                Text(need.headline).font(.system(size: 8.8)).fixedSize(horizontal: false, vertical: true)
+            VStack(alignment: .leading, spacing: PrintTokens.Spacing.xxs) {
+                Text(need.verdict).font(.system(size: PrintTokens.TypeSize.body, weight: .semibold))
+                Text(need.headline).font(.system(size: PrintTokens.TypeSize.fine)).fixedSize(horizontal: false, vertical: true)
             }
             Spacer(minLength: 8)
-            Text(need.evidence.first ?? "").font(.system(size: 8)).foregroundStyle(NextMacStyle.muted).monospacedDigit()
+            Text(need.evidence.first ?? "").font(.system(size: PrintTokens.TypeSize.micro)).foregroundStyle(NextMacStyle.muted)
+                .monospacedDigit()
         }
-        .padding(10)
-        .background(NextMacStyle.card, in: .rect(cornerRadius: 12))
+        .padding(PrintTokens.Spacing.m)
+        .background(NextMacStyle.card, in: .rect(cornerRadius: PrintTokens.Radius.card))
     }
 }
 
@@ -285,30 +291,33 @@ struct NextMacDesk: View {
     let advice: UpgradeAdvice
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            HStack(spacing: 6) {
+        VStack(alignment: .leading, spacing: PrintTokens.Spacing.xs) {
+            HStack(spacing: PrintTokens.Spacing.s) {
                 Image(systemName: "display.2")
                 Text("YOUR DESK", bundle: .strings, comment: "Report: the displays and lid the advice rests on")
-                    .font(.system(size: 8.5, weight: .semibold))
+                    .font(.system(size: PrintTokens.TypeSize.fine, weight: .semibold))
                     .tracking(1.2)
             }
             .foregroundStyle(NextMacStyle.muted)
             Text(UpgradeText.desk(desk))
-                .font(.system(size: 11, weight: .semibold))
+                .font(.system(size: PrintTokens.TypeSize.body, weight: .semibold))
             ForEach(advice.deskNotes, id: \.self) { note in
-                Text(note).font(.system(size: 9.5)).foregroundStyle(NextMacStyle.muted).fixedSize(horizontal: false, vertical: true)
+                Text(note).font(.system(size: PrintTokens.TypeSize.caption)).foregroundStyle(NextMacStyle.muted).fixedSize(
+                    horizontal: false,
+                    vertical: true
+                )
             }
             if let alternative = advice.alternative {
-                HStack(alignment: .firstTextBaseline, spacing: 5) {
-                    Image(systemName: alternative.form.symbol).font(.system(size: 10))
-                    Text(verbatim: alternative.form.name).font(.system(size: 10, weight: .semibold))
-                    Text(alternative.reason).font(.system(size: 9.5)).foregroundStyle(NextMacStyle.muted)
+                HStack(alignment: .firstTextBaseline, spacing: PrintTokens.Spacing.xs) {
+                    Image(systemName: alternative.form.symbol).font(.system(size: PrintTokens.TypeSize.label))
+                    Text(verbatim: alternative.form.name).font(.system(size: PrintTokens.TypeSize.label, weight: .semibold))
+                    Text(alternative.reason).font(.system(size: PrintTokens.TypeSize.caption)).foregroundStyle(NextMacStyle.muted)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
         }
-        .padding(12)
+        .padding(PrintTokens.Spacing.l)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(NextMacStyle.card, in: .rect(cornerRadius: 12))
+        .background(NextMacStyle.card, in: .rect(cornerRadius: PrintTokens.Radius.card))
     }
 }

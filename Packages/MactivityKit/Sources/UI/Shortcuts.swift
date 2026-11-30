@@ -172,7 +172,7 @@ struct ShortcutRecorder: View {
         } label: {
             Text(label)
                 .monospacedDigit()
-                .frame(minWidth: 96)
+                .frame(minWidth: Tokens.Layout.shortcutFieldMinWidth)
         }
         .help(hint ?? "")
         .onDisappear { stop() }

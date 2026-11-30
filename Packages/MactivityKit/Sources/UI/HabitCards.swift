@@ -30,7 +30,7 @@ struct FocusStreaksCard: View {
                     breakers(report.breakers)
                 }
             } else {
-                ProgressView().frame(maxWidth: .infinity, minHeight: 80)
+                ProgressView().frame(maxWidth: .infinity, minHeight: Tokens.Layout.placeholderSmall)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -142,7 +142,7 @@ struct BusiestHoursCard: View {
                     .fixedSize(horizontal: false, vertical: true)
                 }
             } else {
-                ProgressView().frame(maxWidth: .infinity, minHeight: 120)
+                ProgressView().frame(maxWidth: .infinity, minHeight: Tokens.Layout.placeholderMedium)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -171,7 +171,7 @@ struct BusiestHoursCard: View {
         .font(Tokens.Typography.secondary)
         .monospacedDigit()
         // Two lines' worth, so hovering doesn't move the chart.
-        .frame(minHeight: 2 * 14 * Customization.shared.figureScale, alignment: .topLeading)
+        .frame(minHeight: Tokens.Layout.axisLabelHeight * 2 * Customization.shared.figureScale, alignment: .topLeading)
     }
 
     /// Hours across, the week's days down, on plain numbers: a square is hour … hour + 1 by
@@ -229,7 +229,7 @@ struct BusiestHoursCard: View {
                     }
             }
         }
-        .frame(height: 170 * Customization.shared.figureScale)
+        .frame(height: Tokens.Layout.tallChartHeight * Customization.shared.figureScale)
     }
 
     nonisolated static func opacity(_ average: Double, peak: Double, contrast: ColorSchemeContrast) -> Double {

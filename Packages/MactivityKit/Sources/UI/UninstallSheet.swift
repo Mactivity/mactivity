@@ -161,7 +161,7 @@ struct UninstallSheet: View {
                 HStack(spacing: Tokens.Spacing.s) {
                     Image(nsImage: NSWorkspace.shared.icon(forFile: plan.appPath))
                         .resizable()
-                        .frame(width: 48, height: 48)
+                        .frame(width: Tokens.IconSize.sheet, height: Tokens.IconSize.sheet)
                     VStack(alignment: .leading, spacing: Tokens.Spacing.xxs) {
                         Text("Uninstall \(plan.appName)", bundle: .strings)
                             .font(Tokens.Typography.headline)
@@ -204,7 +204,7 @@ struct UninstallSheet: View {
                     }
                 }
                 .listStyle(.inset)
-                .frame(minHeight: 240)
+                .frame(minHeight: Tokens.Layout.sheetListMinHeight)
                 if model.isRunningApp, model.selected.contains(plan.appPath) {
                     Label(String(localized: "Quit \(plan.appName) first.", bundle: .strings), systemImage: "exclamationmark.triangle")
                         .foregroundStyle(Tokens.Colors.strainLabel)

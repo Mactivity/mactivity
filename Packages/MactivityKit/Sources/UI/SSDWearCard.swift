@@ -44,7 +44,7 @@ struct SSDWearContent: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                 Divider()
                 drive
-                    .frame(minWidth: 200, maxWidth: 280, alignment: .leading)
+                    .frame(minWidth: Tokens.Layout.nameColumnWideWidth, maxWidth: Tokens.Layout.sideListMaxWidth, alignment: .leading)
             }
             Text(
                 """

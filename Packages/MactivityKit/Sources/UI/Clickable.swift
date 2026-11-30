@@ -6,18 +6,28 @@ extension View {
     /// keyboard navigation on it takes focus and Return or Space opens it.
     ///
     /// `highlight: false` is for a row that already has a surface of its own (a banner).
-    func clickable(highlight: Bool = true, _ action: @escaping () -> Void) -> some View {
+    ///
+    /// With no action the row is left as it is, for a list where only some rows lead somewhere.
+    func clickable(highlight: Bool = true, _ action: (() -> Void)?) -> some View {
         modifier(Clickable(highlight: highlight, action: action))
     }
 }
 
 private struct Clickable: ViewModifier {
     let highlight: Bool
-    let action: () -> Void
+    let action: (() -> Void)?
     @State private var hovering = false
     @Environment(\.isEnabled) private var isEnabled
 
     func body(content: Content) -> some View {
+        if let action {
+            row(content, action)
+        } else {
+            content
+        }
+    }
+
+    private func row(_ content: Content, _ action: @escaping () -> Void) -> some View {
         content
             .contentShape(.rect)
             .background {

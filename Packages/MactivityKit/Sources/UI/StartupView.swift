@@ -494,5 +494,5 @@ extension StartupOwner {
 
 #Preview("Startup") {
     StartupView(model: .preview())
-        .frame(width: 1000, height: 640)
+        .frame(width: Tokens.Layout.mainWindowDefault.width, height: Tokens.Layout.mainWindowDefault.height)
 }

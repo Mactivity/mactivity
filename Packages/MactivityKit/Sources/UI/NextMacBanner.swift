@@ -8,9 +8,9 @@ struct NextMacBanner: View {
     var body: some View {
         HStack(spacing: Tokens.Spacing.m) {
             Image(systemName: services.metrics.hardware.hasBattery ? "laptopcomputer" : "desktopcomputer")
-                .font(.system(size: 26, weight: .light))
+                .font(Tokens.Typography.stateSymbol.weight(.light))
                 .foregroundStyle(LinearGradient(colors: NextMacPage.brand, startPoint: .topLeading, endPoint: .bottomTrailing))
-                .frame(width: 44)
+                .frame(width: Tokens.IconSize.banner)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: Tokens.Spacing.xxs) {
                 Text("Your next Mac", bundle: .strings, comment: "Report title: what to look for in a new Mac")

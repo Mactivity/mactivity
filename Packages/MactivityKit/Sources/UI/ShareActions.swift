@@ -89,7 +89,7 @@ struct StatusImageView: View {
             HStack(spacing: Tokens.Spacing.xs) {
                 Image(nsImage: NSApplication.shared.applicationIconImage)
                     .resizable()
-                    .frame(width: 22, height: 22)
+                    .frame(width: Tokens.IconSize.menu, height: Tokens.IconSize.menu)
                 Text(verbatim: "Mactivity")
                     .font(Tokens.Typography.cardTitle)
                 Text(verbatim: "\(macModel) · \(chip)")

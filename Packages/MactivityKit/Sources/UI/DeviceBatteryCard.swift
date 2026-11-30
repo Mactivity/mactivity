@@ -26,7 +26,7 @@ struct DeviceBatteryCard: View {
                         bundle: .strings
                     )
                 }
-                .frame(maxWidth: .infinity, minHeight: 140)
+                .frame(maxWidth: .infinity, minHeight: Tokens.Layout.placeholderMedium)
                 .opacity(loaded ? 1 : 0)
             } else {
                 ForEach(devices) { device in
@@ -72,7 +72,7 @@ struct DeviceBatteryRow: View {
                 HStack(spacing: Tokens.Spacing.xs) {
                     Image(systemName: Self.symbol(device.kind))
                         .foregroundStyle(tint)
-                        .frame(width: 22)
+                        .frame(width: Tokens.IconSize.menu)
                     Text(device.name)
                         .font(Tokens.Typography.cardTitle)
                         .lineLimit(1)
@@ -85,7 +85,7 @@ struct DeviceBatteryRow: View {
                     .foregroundStyle(.secondary)
                     .lineLimit(2)
             }
-            .frame(width: 220, alignment: .leading)
+            .frame(width: Tokens.Layout.nameColumnExtraWideWidth, alignment: .leading)
             Chart(device.points, id: \.at) { point in
                 AreaMark(x: .value(HistoryStrip.fromAxis, point.at), y: .value(HistoryStrip.averageAxis, point.percent))
                     .foregroundStyle(tint.opacity(Tokens.Opacity.wash))
@@ -110,7 +110,7 @@ struct DeviceBatteryRow: View {
                         .font(Tokens.Typography.chartLabel)
                 }
             }
-            .frame(height: 90)
+            .frame(height: Tokens.Layout.smallChartHeight)
             .accessibilityLabel(Text(device.name))
             .accessibilityValue(Text(Self.summary(device.insight(now: now), now: now)))
         }

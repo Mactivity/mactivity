@@ -158,14 +158,14 @@ struct CloudFoldersSheet: View {
 
     @ViewBuilder private var content: some View {
         if model.state != .loaded {
-            ProgressView().frame(maxWidth: .infinity, minHeight: 280)
+            ProgressView().frame(maxWidth: .infinity, minHeight: Tokens.Layout.sheetListTallMinHeight)
         } else if model.usages.isEmpty, model.unreadable.isEmpty {
             ContentUnavailableView {
                 Label(String(localized: "No cloud folders on this Mac", bundle: .strings), systemImage: "icloud.slash")
             } description: {
                 Text("iCloud Drive, Dropbox, Google Drive and OneDrive show up here once they're set up.", bundle: .strings)
             }
-            .frame(minHeight: 280)
+            .frame(minHeight: Tokens.Layout.sheetListTallMinHeight)
         } else {
             Form {
                 ForEach(model.usages) { usage in
@@ -187,7 +187,7 @@ struct CloudFoldersSheet: View {
                 }
             }
             .formStyle(.grouped)
-            .frame(minHeight: 340)
+            .frame(minHeight: Tokens.Layout.sheetListExtraTallMinHeight)
         }
     }
 

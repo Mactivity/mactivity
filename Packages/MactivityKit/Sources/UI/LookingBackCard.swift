@@ -53,7 +53,7 @@ struct LookingBackCard: View {
                 Text(LookingBackContent.title(span, anchor))
                     .font(Tokens.Typography.rowTitle)
                     .monospacedDigit()
-                    .frame(minWidth: 110)
+                    .frame(minWidth: Tokens.Layout.labelMinWidth)
                 Button { move(1) } label: {
                     Image(systemName: "chevron.right")
                         .accessibilityLabel(Text("Later", bundle: .strings, comment: "Looking back: the month or year after"))
@@ -66,7 +66,7 @@ struct LookingBackCard: View {
                     Text("Nothing recorded then.", bundle: .strings, comment: "Looking back: a month or year with no history")
                         .font(Tokens.Typography.secondary)
                         .foregroundStyle(.tertiary)
-                        .frame(maxWidth: .infinity, minHeight: 80)
+                        .frame(maxWidth: .infinity, minHeight: Tokens.Layout.placeholderSmall)
                 } else {
                     LookingBackContent(recap: recap)
                     HStack {
@@ -83,7 +83,7 @@ struct LookingBackCard: View {
                     }
                 }
             } else {
-                ProgressView().frame(maxWidth: .infinity, minHeight: 160)
+                ProgressView().frame(maxWidth: .infinity, minHeight: Tokens.Layout.placeholderLarge)
             }
         }
         .cardStyle()
@@ -294,7 +294,7 @@ struct RecapImageView: View {
             HStack(spacing: Tokens.Spacing.xs) {
                 Image(nsImage: NSApplication.shared.applicationIconImage)
                     .resizable()
-                    .frame(width: 28, height: 28)
+                    .frame(width: Tokens.IconSize.badge, height: Tokens.IconSize.badge)
                 Text(LookingBackContent.imageTitle(recap))
                     .font(Tokens.Typography.headline)
             }

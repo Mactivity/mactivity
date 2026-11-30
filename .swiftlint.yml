@@ -51,9 +51,9 @@ custom_rules:
   raw_design_value:
     name: "Raw design value"
     included: "Packages/MactivityKit/Sources/UI/.*\\.swift"
-    excluded: "(Tokens[^/]*|NextMac[^/]*|ReportPDF)\\.swift"
-    regex: '(spacing: [1-9]|cornerRadius: [0-9]|\.shadow\(|\.font\(\.(largeTitle|title|title2|title3|headline|subheadline|body|callout|footnote|caption|caption2)\b)'
-    message: "Use a token from Tokens.swift: spacing, radius, type and elevation are named there (spec 10.3)."
+    excluded: "(Tokens[^/]*|PrintTokens)\\.swift"
+    regex: '(spacing: [1-9]|cornerRadius: [0-9]|\.shadow\(|\.font\(\.(largeTitle|title|title2|title3|headline|subheadline|body|callout|footnote|caption|caption2)\b|\.system\(size: [0-9]|\.padding\((\.[a-z]+, )?[0-9]|\.opacity\(0?\.[0-9]|\.frame\([^)\n]*\b(width|height|minWidth|maxWidth|minHeight|maxHeight|idealWidth|idealHeight): [1-9])'
+    message: "Use a token: spacing, radius, type, opacity, elevation and layout sizes are named in Tokens.swift, and a printed page's in PrintTokens.swift (spec 10.3)."
     severity: error
   no_try_bang:
     name: "No try!"

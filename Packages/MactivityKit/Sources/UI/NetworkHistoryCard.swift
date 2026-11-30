@@ -150,7 +150,7 @@ struct NetworkHistoryCard: View {
                 }
             }
         }
-        .frame(height: 120)
+        .frame(height: Tokens.Layout.chartHeight)
         .accessibilityLabel(Text("Wi-Fi signal over time", bundle: .strings))
     }
 
@@ -165,7 +165,7 @@ struct NetworkHistoryCard: View {
                         .foregroundStyle(stretch.session.kind == .offline ? AnyShapeStyle(Tokens.Colors.strain) : AnyShapeStyle(.secondary))
                         .frame(width: Tokens.IconSize.row)
                     Text(stretch.session.kind.title)
-                        .frame(minWidth: 110, alignment: .leading)
+                        .frame(minWidth: Tokens.Layout.labelMinWidth, alignment: .leading)
                     Text(WiFiText.when(stretch.session))
                         .foregroundStyle(.secondary)
                         .monospacedDigit()
@@ -176,7 +176,7 @@ struct NetworkHistoryCard: View {
                             .lineLimit(1)
                         Text(Formatters.bytes(stretch.bytes))
                             .monospacedDigit()
-                            .frame(minWidth: 64, alignment: .trailing)
+                            .frame(minWidth: Tokens.Layout.valueColumnWidth, alignment: .trailing)
                     }
                 }
                 .font(Tokens.Typography.secondary)

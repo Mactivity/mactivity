@@ -393,7 +393,10 @@ Everything below is a named constant; no view uses a raw number or a raw color.
 - **Elevation:** cards cast no shadow. Only what floats while it is dragged or previewed does, at one of two named levels.
 - **Sheets:** three widths, 420 / 560 / 640.
 - **Clickable rows:** a row that opens something takes `clickable`, so every one has the same hover fill, hand pointer, button trait for VoiceOver, and focus with Return or Space under keyboard navigation.
-- **Kept honest by lint:** `make lint` fails on a raw spacing, corner radius, shadow or text style in `Sources/UI`. The print pages (the PDF report, Your Next Mac) have their own fixed sizes and are exempt.
+- **Layout sizes:** a column, a placeholder or a small chart that more than one card uses is named in `Tokens+Layout.swift`, so it is the same size wherever it appears.
+- **Print pages:** the PDF report and Your next Mac are fixed US Letter pages with their own smaller scales in `PrintTokens.swift`. They don't follow Larger figures or the window's density.
+- **Charts from the keyboard:** with focus on it, the history strip steps from bar to bar with ← and → (Escape lets go), the year calendar moves a week with ← and → and a day with ↑ and ↓, and the storage map walks its inner ring with ← and →, opens a folder with ↓ or Return and goes back out with ↑ or Escape.
+- **Kept honest by lint:** `make lint` fails on a raw spacing, padding, corner radius, shadow, opacity, font size, text style or frame size in `Sources/UI`. Only the token files themselves are exempt.
 
 ### 10.4 What "beautiful" means here, so it's testable
 

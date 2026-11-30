@@ -172,7 +172,12 @@ struct CompareSheet: View {
             }
         }
         .padding(Tokens.Spacing.l)
-        .frame(minWidth: 600, idealWidth: 720, maxWidth: 760, minHeight: 440, idealHeight: 620, maxHeight: 680)
+        .frame(
+            minWidth: Tokens.Layout.compareDaysMinimum.width, idealWidth: Tokens.Layout.compareDaysIdeal.width,
+            maxWidth: Tokens.Layout.compareDaysMaximum.width,
+            minHeight: Tokens.Layout.compareDaysMinimum.height, idealHeight: Tokens.Layout.compareDaysIdeal.height,
+            maxHeight: Tokens.Layout.compareDaysMaximum.height
+        )
         .task(id: TaskKey(first: model.first, second: model.second, span: model.span)) {
             await model.load(services)
         }
@@ -187,7 +192,7 @@ struct CompareSheet: View {
     private var figures: some View {
         Grid(alignment: .leading, horizontalSpacing: Tokens.Spacing.l, verticalSpacing: Tokens.Spacing.s) {
             GridRow {
-                Color.clear.frame(width: 1, height: 1)
+                Color.clear.frame(width: Tokens.Layout.anchor, height: Tokens.Layout.anchor)
                 picker($model.first)
                 picker($model.second)
                 Text("Change", bundle: .strings, comment: "Compare: the difference between the two")

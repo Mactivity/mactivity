@@ -68,7 +68,7 @@ public struct QuickSearchView: View {
             Divider()
             if services.ask.state != .idle {
                 AskAnswerView(model: services.ask)
-                    .frame(height: 320)
+                    .frame(height: Tokens.Layout.quickSearchListHeight)
             } else {
                 resultsList(results, selected: selected)
             }
@@ -145,7 +145,7 @@ public struct QuickSearchView: View {
                 }
                 .padding(Tokens.Spacing.xs)
             }
-            .frame(height: 320)
+            .frame(height: Tokens.Layout.quickSearchListHeight)
             .onChange(of: selectedID) { proxy.scrollTo(position(in: self.results)) }
         }
     }

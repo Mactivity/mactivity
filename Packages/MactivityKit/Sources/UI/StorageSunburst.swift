@@ -42,6 +42,10 @@ struct StorageSunburst: View {
             .onTapGesture(coordinateSpace: .local) { location in
                 tap(at: location, geometry: geometry)
             }
+            .focusable()
+            .onKeyPress(keys: [.leftArrow, .rightArrow, .upArrow, .downArrow, .return, .space, .escape]) { press in
+                handleKey(press.key) ? .handled : .ignored
+            }
         }
         .aspectRatio(1, contentMode: .fit)
         .accessibilityElement()
@@ -171,6 +175,38 @@ struct StorageSunburst: View {
         if let node = segment.node, node.isDirectory {
             model.zoom(to: node)
             hovered = nil
+        }
+    }
+
+    /// The map without a pointer: ← and → walk the ring around the center, ↓ or Return opens the
+    /// slice, ↑ or Escape goes back out.
+    private func handleKey(_ key: KeyEquivalent) -> Bool {
+        switch key {
+        case .leftArrow, .rightArrow:
+            let ring = model.segments.filter { $0.ring == 1 }.sorted { $0.startAngle < $1.startAngle }
+            guard !ring.isEmpty else {
+                return false
+            }
+            let step = key == .rightArrow ? 1 : -1
+            let current = ring.firstIndex { $0.id == hovered?.id }
+            hovered = ring[current.map { ($0 + step + ring.count) % ring.count } ?? (step > 0 ? 0 : ring.count - 1)]
+            return true
+        case .downArrow, .return, .space:
+            guard let node = hovered?.node, node.isDirectory else {
+                return false
+            }
+            model.zoom(to: node)
+            hovered = nil
+            return true
+        case .upArrow, .escape:
+            guard model.breadcrumb.count > 1 else {
+                return false
+            }
+            model.zoomOut()
+            hovered = nil
+            return true
+        default:
+            return false
         }
     }
 

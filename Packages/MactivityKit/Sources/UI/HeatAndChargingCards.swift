@@ -14,7 +14,7 @@ struct HeatByAppCard: View {
         VStack(alignment: .leading, spacing: Tokens.Spacing.s) {
             switch result {
             case .none:
-                ProgressView().frame(maxWidth: .infinity, minHeight: 80)
+                ProgressView().frame(maxWidth: .infinity, minHeight: Tokens.Layout.placeholderSmall)
             case .some(.none):
                 Text("A few days of history are needed to tell which apps keep your Mac warm.", bundle: .strings)
                     .font(Tokens.Typography.secondary)
@@ -59,10 +59,10 @@ struct HeatByAppCard: View {
             AppIconView(heat.app, size: Tokens.IconSize.small)
             Text(heat.app.name)
                 .lineLimit(1)
-                .frame(width: 140, alignment: .leading)
+                .frame(width: Tokens.Layout.labelColumnWideWidth, alignment: .leading)
             ProgressView(value: heat.warmShare)
                 .tint(.orange)
-                .frame(maxWidth: 160)
+                .frame(maxWidth: Tokens.Layout.inlineMeterMaxWidth)
                 .accessibilityHidden(true)
             Text(
                 "\(Formatters.percent(heat.warmShare * 100)) when warm · \(Formatters.percent(heat.usualShare * 100)) usually",
@@ -102,7 +102,7 @@ struct ChargingHabitsCard: View {
         VStack(alignment: .leading, spacing: Tokens.Spacing.s) {
             switch habits {
             case .none:
-                ProgressView().frame(maxWidth: .infinity, minHeight: 60)
+                ProgressView().frame(maxWidth: .infinity, minHeight: Tokens.Layout.placeholderSmall)
             case .some(.none):
                 Text("A few days of history are needed to say how the battery is charged.", bundle: .strings)
                     .font(Tokens.Typography.secondary)

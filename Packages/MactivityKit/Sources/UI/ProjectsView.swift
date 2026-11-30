@@ -351,7 +351,7 @@ struct CompactProjectsView: View {
 
 #Preview("Projects") {
     ProjectsView(services: .preview())
-        .frame(width: 1000, height: 600)
+        .frame(width: Tokens.Layout.mainWindowDefault.width, height: Tokens.Layout.mainWindowDefault.height)
 }
 
 /// The Projects page's views (D-223).

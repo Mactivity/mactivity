@@ -101,6 +101,9 @@ struct YearCalendarCard: View {
                 selected = day
             }
         }
+        // Without a pointer: ← and → move a week, ↑ and ↓ a day, as the grid is laid out.
+        .focusable()
+        .onKeyPress(keys: [.leftArrow, .rightArrow, .upArrow, .downArrow]) { moveSelection($0.key, in: layout) }
         .accessibilityElement()
         .accessibilityLabel(Text("Year calendar", bundle: .strings))
         .accessibilityValue(caption(for: selected))
@@ -122,18 +125,6 @@ struct YearCalendarCard: View {
         return choice.tint.opacity(Self.opacity(level: Self.level(value.average, maximum: maximum)))
     }
 
-    /// 1…4 by quarters of the busiest day.
-    nonisolated static func level(_ value: Double, maximum: Double) -> Int {
-        guard maximum > 0 else {
-            return 1
-        }
-        return min(4, max(1, Int((value / maximum * 4).rounded(.up))))
-    }
-
-    nonisolated static func opacity(level: Int) -> Double {
-        [0.22, 0.45, 0.7, 1][min(3, max(0, level - 1))]
-    }
-
     private var legend: some View {
         HStack(spacing: Tokens.Spacing.xxs) {
             Spacer()
@@ -141,7 +132,7 @@ struct YearCalendarCard: View {
             ForEach(1 ... 4, id: \.self) { level in
                 RoundedRectangle(cornerRadius: Tokens.Radius.cell)
                     .fill(choice.tint.opacity(Self.opacity(level: level)))
-                    .frame(width: 10, height: 10)
+                    .frame(width: Tokens.Layout.swatch, height: Tokens.Layout.swatch)
             }
             Text("More", bundle: .strings, comment: "Year calendar legend: stronger squares")
         }
@@ -195,7 +186,7 @@ struct YearCalendarCard: View {
                     if dayBins.isEmpty {
                         Text("Nothing recorded this day.", bundle: .strings)
                             .foregroundStyle(.secondary)
-                            .frame(maxWidth: .infinity, minHeight: 110, alignment: .center)
+                            .frame(maxWidth: .infinity, minHeight: Tokens.Layout.chartHeight, alignment: .center)
                     } else {
                         Chart(dayBins, id: \.start) { bin in
                             BarMark(
@@ -218,7 +209,7 @@ struct YearCalendarCard: View {
                                 AxisValueLabel { Text(choice.format(value.as(Double.self))) }.font(Tokens.Typography.chartLabel)
                             }
                         }
-                        .frame(height: 110)
+                        .frame(height: Tokens.Layout.chartHeight)
                     }
                 }
                 VStack(alignment: .leading, spacing: Tokens.Spacing.xs) {
@@ -338,6 +329,34 @@ struct YearCalendarCard: View {
         }
         dayBins = bins
         dayApps = apps
+    }
+}
+
+extension YearCalendarCard {
+    /// 1…4 by quarters of the busiest day.
+    nonisolated static func level(_ value: Double, maximum: Double) -> Int {
+        guard maximum > 0 else {
+            return 1
+        }
+        return min(4, max(1, Int((value / maximum * 4).rounded(.up))))
+    }
+
+    nonisolated static func opacity(level: Int) -> Double {
+        [0.22, 0.45, 0.7, 1][min(3, max(0, level - 1))]
+    }
+
+    /// Moves the selected day, staying on the grid and out of the future.
+    private func moveSelection(_ key: KeyEquivalent, in layout: YearCalendarLayout) -> KeyPress.Result {
+        let steps: [KeyEquivalent: Int] = [.leftArrow: -7, .rightArrow: 7, .upArrow: -1, .downArrow: 1]
+        let days = steps[key] ?? 0
+        let today = calendar.startOfDay(for: Date())
+        guard let day = calendar.date(byAdding: .day, value: days, to: selected ?? today), day <= today,
+              layout.cells.contains(where: { $0.day == day })
+        else {
+            return .ignored
+        }
+        selected = day
+        return .handled
     }
 }
 

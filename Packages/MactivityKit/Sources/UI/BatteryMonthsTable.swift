@@ -33,6 +33,6 @@ struct BatteryMonthsTable: View {
             }
         }
         .padding(Tokens.Spacing.m)
-        .frame(minWidth: 300)
+        .frame(minWidth: Tokens.Layout.popoverWidth)
     }
 }

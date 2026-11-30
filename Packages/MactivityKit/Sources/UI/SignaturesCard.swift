@@ -63,7 +63,7 @@ struct SignaturesCard: View {
                     HStack(alignment: .firstTextBaseline, spacing: Tokens.Spacing.s) {
                         Text(group.title)
                             .foregroundStyle(group.flagged ? AnyShapeStyle(Tokens.Colors.strainLabel) : AnyShapeStyle(.primary))
-                            .frame(minWidth: 180, alignment: .leading)
+                            .frame(minWidth: Tokens.Layout.meterNameWidth, alignment: .leading)
                         Text(group.apps.map(\.name).sorted { $0.localizedStandardCompare($1) == .orderedAscending }
                             .formatted(.list(type: .and)))
                             .foregroundStyle(.secondary)

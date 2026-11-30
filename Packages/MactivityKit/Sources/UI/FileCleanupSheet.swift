@@ -417,7 +417,7 @@ struct FileCleanupSheet: View {
     @ViewBuilder private var content: some View {
         switch model.state {
         case .idle, .loading:
-            ProgressView().frame(maxWidth: .infinity, minHeight: 240)
+            ProgressView().frame(maxWidth: .infinity, minHeight: Tokens.Layout.sheetListMinHeight)
         case .noAccess:
             ContentUnavailableView {
                 Label(source.noAccessTitle, systemImage: "lock")
@@ -431,10 +431,10 @@ struct FileCleanupSheet: View {
                 }
                 Button(String(localized: "Check Again", bundle: .strings)) { Task { await model.load() } }
             }
-            .frame(maxWidth: .infinity, minHeight: 240)
+            .frame(maxWidth: .infinity, minHeight: Tokens.Layout.sheetListMinHeight)
         case .loaded where model.rows.isEmpty:
             ContentUnavailableView(source.emptyTitle, systemImage: "checkmark.circle")
-                .frame(maxWidth: .infinity, minHeight: 240)
+                .frame(maxWidth: .infinity, minHeight: Tokens.Layout.sheetListMinHeight)
         case .loaded:
             List {
                 ForEach(model.rows) { row in
@@ -460,7 +460,7 @@ struct FileCleanupSheet: View {
                 }
             }
             .listStyle(.inset)
-            .frame(minHeight: 280)
+            .frame(minHeight: Tokens.Layout.sheetListTallMinHeight)
         }
     }
 }

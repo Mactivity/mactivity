@@ -172,7 +172,7 @@ private struct DisplayRow: View {
             Image(systemName: display.isBuiltIn ? "laptopcomputer" : "display")
                 .font(Tokens.Typography.cardSymbol)
                 .foregroundStyle(Tokens.SidebarTint.devices)
-                .frame(width: 32)
+                .frame(width: Tokens.IconSize.card)
             VStack(alignment: .leading, spacing: Tokens.Spacing.lineGap) {
                 HStack(spacing: Tokens.Spacing.xs) {
                     Text(display.name).font(Tokens.Typography.rowTitle)

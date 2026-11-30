@@ -8,7 +8,7 @@ import SwiftUI
 struct NextMacPage: View {
     let report: NextMacReport
 
-    static let size = CGSize(width: 612, height: 792)
+    static let size = PrintTokens.pageSize
     static let brand = [Color(red: 0.20, green: 0.52, blue: 1.00), Color(red: 0.36, green: 0.22, blue: 0.86)]
 
     private var advice: UpgradeAdvice {
@@ -16,7 +16,7 @@ struct NextMacPage: View {
     }
 
     func content(_ detail: NeedCard.Detail, showsDay: Bool = true) -> some View {
-        VStack(alignment: .leading, spacing: 9) {
+        VStack(alignment: .leading, spacing: PrintTokens.Spacing.m) {
             NextMacHero(report: report)
             if let desk = advice.desk {
                 NextMacDesk(desk: desk, advice: advice)
@@ -44,18 +44,18 @@ struct NextMacPage: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 11) {
+        VStack(alignment: .leading, spacing: PrintTokens.Spacing.m) {
             NextMacHeader(report: report)
             if advice.needs.isEmpty {
-                VStack(spacing: 10) {
+                VStack(spacing: PrintTokens.Spacing.m) {
                     Image(systemName: "clock.arrow.circlepath")
-                        .font(.system(size: 34, weight: .light))
+                        .font(.system(size: PrintTokens.TypeSize.display, weight: .light))
                         .foregroundStyle(LinearGradient(colors: Self.brand, startPoint: .topLeading, endPoint: .bottomTrailing))
                     Text("Not enough history yet. Mactivity records every minute; come back after a day of use.", bundle: .strings)
-                        .font(.system(size: 12))
+                        .font(.system(size: PrintTokens.TypeSize.body))
                         .foregroundStyle(NextMacStyle.muted)
                         .multilineTextAlignment(.center)
-                        .frame(maxWidth: 320)
+                        .frame(maxWidth: PrintTokens.Size.blurbMaxWidth)
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
@@ -71,7 +71,7 @@ struct NextMacPage: View {
             Spacer(minLength: 0)
             NextMacFooter(report: report)
         }
-        .padding(36)
+        .padding(PrintTokens.Spacing.margin)
         .frame(width: Self.size.width, height: Self.size.height, alignment: .topLeading)
         .background(Color.white)
         .foregroundStyle(Color(white: 0.11))
@@ -85,20 +85,20 @@ private struct NextMacHeader: View {
     let report: NextMacReport
 
     var body: some View {
-        HStack(alignment: .center, spacing: 10) {
+        HStack(alignment: .center, spacing: PrintTokens.Spacing.m) {
             Image(nsImage: NSApplication.shared.applicationIconImage)
                 .resizable()
-                .frame(width: 34, height: 34)
-            VStack(alignment: .leading, spacing: 2) {
+                .frame(width: PrintTokens.Size.heroIcon, height: PrintTokens.Size.heroIcon)
+            VStack(alignment: .leading, spacing: PrintTokens.Spacing.xxs) {
                 Text("Your next Mac", bundle: .strings, comment: "Report title: what to look for in a new Mac")
-                    .font(.system(size: 22, weight: .bold, design: .rounded))
+                    .font(.system(size: PrintTokens.TypeSize.title, weight: .bold, design: .rounded))
                 Text(subtitle)
-                    .font(.system(size: 9.5))
+                    .font(.system(size: PrintTokens.TypeSize.caption))
                     .foregroundStyle(Color(white: 0.45))
             }
             Spacer()
             Text((report.start ..< report.end).formatted(.interval.month(.abbreviated).day().year()))
-                .font(.system(size: 9.5, weight: .medium))
+                .font(.system(size: PrintTokens.TypeSize.caption, weight: .medium))
                 .foregroundStyle(Color(white: 0.45))
         }
     }
@@ -119,13 +119,13 @@ private struct NextMacFooter: View {
     let report: NextMacReport
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: PrintTokens.Spacing.xs) {
             if report.advice.isEarly, !report.advice.needs.isEmpty {
                 Text(
                     "A first look, from \(UpgradeText.hours(report.advice.hoursRecorded)) of history. It firms up after a few days of use.",
                     bundle: .strings
                 )
-                .font(.system(size: 8.5, weight: .medium))
+                .font(.system(size: PrintTokens.TypeSize.fine, weight: .medium))
                 .foregroundStyle(Color(red: 0.75, green: 0.42, blue: 0.0))
             }
             HStack(alignment: .firstTextBaseline) {
@@ -139,7 +139,7 @@ private struct NextMacFooter: View {
                 Spacer(minLength: 12)
                 Text(verbatim: "mactivity.app")
             }
-            .font(.system(size: 7.5))
+            .font(.system(size: PrintTokens.TypeSize.tiny))
             .foregroundStyle(Color(white: 0.55))
         }
     }
@@ -155,40 +155,40 @@ private struct NextMacHero: View {
     }
 
     var body: some View {
-        HStack(alignment: .center, spacing: 16) {
-            VStack(alignment: .leading, spacing: 5) {
+        HStack(alignment: .center, spacing: PrintTokens.Spacing.xl) {
+            VStack(alignment: .leading, spacing: PrintTokens.Spacing.xs) {
                 Text("RECOMMENDED", bundle: .strings, comment: "Report: above the recommended Mac")
-                    .font(.system(size: 8.5, weight: .semibold))
+                    .font(.system(size: PrintTokens.TypeSize.fine, weight: .semibold))
                     .tracking(1.4)
-                    .foregroundStyle(.white.opacity(0.75))
+                    .foregroundStyle(.white.opacity(PrintTokens.Opacity.strong))
                 Text(verbatim: advice.form.name)
-                    .font(.system(size: 26, weight: .bold, design: .rounded))
-                HStack(spacing: 6) {
+                    .font(.system(size: PrintTokens.TypeSize.figure, weight: .bold, design: .rounded))
+                HStack(spacing: PrintTokens.Spacing.s) {
                     ForEach(specs, id: \.self) { spec in
                         Text(spec)
-                            .font(.system(size: 10.5, weight: .semibold))
-                            .padding(.horizontal, 9)
-                            .padding(.vertical, 4)
-                            .background(.white.opacity(0.18), in: .capsule)
+                            .font(.system(size: PrintTokens.TypeSize.label, weight: .semibold))
+                            .padding(.horizontal, PrintTokens.Spacing.m)
+                            .padding(.vertical, PrintTokens.Spacing.xs)
+                            .background(.white.opacity(PrintTokens.Opacity.wash), in: .capsule)
                     }
                 }
                 Text(advice.formReason)
-                    .font(.system(size: 9.5))
-                    .foregroundStyle(.white.opacity(0.85))
+                    .font(.system(size: PrintTokens.TypeSize.caption))
+                    .foregroundStyle(.white.opacity(PrintTokens.Opacity.bright))
                     .fixedSize(horizontal: false, vertical: true)
             }
             Spacer(minLength: 0)
             Image(systemName: advice.form.symbol)
-                .font(.system(size: 56, weight: .ultraLight))
-                .foregroundStyle(.white.opacity(0.35))
+                .font(.system(size: PrintTokens.TypeSize.watermark, weight: .ultraLight))
+                .foregroundStyle(.white.opacity(PrintTokens.Opacity.dim))
         }
         .foregroundStyle(.white)
-        .padding(.horizontal, 16)
-        .padding(.vertical, 14)
+        .padding(.horizontal, PrintTokens.Spacing.xl)
+        .padding(.vertical, PrintTokens.Spacing.l)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(
             LinearGradient(colors: NextMacPage.brand, startPoint: .topLeading, endPoint: .bottomTrailing),
-            in: .rect(cornerRadius: 16)
+            in: .rect(cornerRadius: PrintTokens.Radius.hero)
         )
     }
 

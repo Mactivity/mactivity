@@ -37,7 +37,7 @@ struct AccessoriesCard: View {
         return HStack(spacing: Tokens.Spacing.xs) {
             Image(systemName: Self.symbol(accessory.kind))
                 .foregroundStyle(.secondary)
-                .frame(width: 18)
+                .frame(width: Tokens.IconSize.glyphColumn)
             Text(accessory.name)
                 .lineLimit(1)
                 .truncationMode(.tail)
@@ -45,17 +45,23 @@ struct AccessoriesCard: View {
             if showsBars {
                 Capsule()
                     .fill(.quaternary)
-                    .frame(width: 26, height: 6)
+                    .frame(width: Tokens.Layout.miniMeterWidth, height: Tokens.Layout.meterBarHeight)
                     .overlay(alignment: .leading) {
                         Capsule()
                             .fill(low ? Tokens.Colors.lowBattery : MetricTab.battery.tint)
-                            .frame(width: max(3, 26 * min(1, accessory.percent / 100)), height: 6)
+                            .frame(
+                                width: max(
+                                    Tokens.Layout.miniMeterMinimumFill,
+                                    Tokens.Layout.miniMeterWidth * min(1, accessory.percent / 100)
+                                ),
+                                height: Tokens.Layout.meterBarHeight
+                            )
                     }
             }
             Text(Formatters.percent(accessory.percent))
                 .monospacedDigit()
                 .foregroundStyle(low ? AnyShapeStyle(Tokens.Colors.alarmLabel) : AnyShapeStyle(.primary))
-                .frame(minWidth: 36, alignment: .trailing)
+                .frame(minWidth: Tokens.Layout.percentColumnMinWidth, alignment: .trailing)
         }
         .help(accessory.name)
         .accessibilityElement(children: .combine)

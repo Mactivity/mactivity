@@ -88,10 +88,10 @@ struct NextMacSheet: View {
                 Group {
                     if let report = model.report {
                         NextMacPage(report: report)
-                            .clipShape(.rect(cornerRadius: 4))
-                            .shadow(color: .black.opacity(0.25), radius: 10, y: 3)
+                            .clipShape(.rect(cornerRadius: Tokens.Radius.mark))
+                            .elevation(.page)
                     } else {
-                        ProgressView().frame(width: NextMacPage.size.width, height: 300)
+                        ProgressView().frame(width: NextMacPage.size.width, height: Tokens.Layout.sheetListTallMinHeight)
                     }
                 }
                 .padding(Tokens.Spacing.l)
@@ -99,7 +99,11 @@ struct NextMacSheet: View {
             }
             .background(Color(nsColor: .underPageBackgroundColor))
         }
-        .frame(minWidth: 680, idealWidth: 700, minHeight: 460, idealHeight: 760, maxHeight: 860)
+        .frame(
+            minWidth: Tokens.Layout.nextMacMinimum.width, idealWidth: Tokens.Layout.nextMacIdeal.width,
+            minHeight: Tokens.Layout.nextMacMinimum.height, idealHeight: Tokens.Layout.nextMacIdeal.height,
+            maxHeight: Tokens.Layout.nextMacMaximumHeight
+        )
         .task(id: model.days) { await model.load(services) }
     }
 }

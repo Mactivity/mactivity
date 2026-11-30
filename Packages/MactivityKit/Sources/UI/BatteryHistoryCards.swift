@@ -121,7 +121,7 @@ struct ChargersComparedCard: View {
                 if let comparison {
                     content(comparison)
                 } else {
-                    ProgressView().frame(maxWidth: .infinity, minHeight: 60)
+                    ProgressView().frame(maxWidth: .infinity, minHeight: Tokens.Layout.placeholderSmall)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)

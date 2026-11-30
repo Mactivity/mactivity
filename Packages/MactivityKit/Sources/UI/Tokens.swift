@@ -310,6 +310,8 @@ public enum Tokens {
         public static let dragged = Elevation(opacity: 0.22, radius: 10, y: 4)
         /// A card previewed above the page.
         public static let overlay = Elevation(opacity: 0.25, radius: 16, y: 8)
+        /// A printed page shown on the window's background.
+        public static let page = Elevation(opacity: 0.25, radius: 10, y: 3)
     }
 
     // MARK: Material

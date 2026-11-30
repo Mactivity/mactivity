@@ -91,20 +91,20 @@ struct UnusedAppsSheet: View {
             }
             .fixedSize(horizontal: false, vertical: true)
             if model.isLoading {
-                ProgressView().frame(maxWidth: .infinity, minHeight: 140)
+                ProgressView().frame(maxWidth: .infinity, minHeight: Tokens.Layout.placeholderMedium)
             } else if model.apps.isEmpty {
                 ContentUnavailableView {
                     Label(String(localized: "Nothing idle", bundle: .strings), systemImage: "checkmark.seal")
                 } description: {
                     Text("Every app that's open has been used in the last 3 days.", bundle: .strings)
                 }
-                .frame(maxWidth: .infinity, minHeight: 140)
+                .frame(maxWidth: .infinity, minHeight: Tokens.Layout.placeholderMedium)
             } else {
                 List(model.apps) { item in
                     row(item)
                 }
                 .listStyle(.inset)
-                .frame(minHeight: 200)
+                .frame(minHeight: Tokens.Layout.sheetListMinHeight)
             }
             HStack {
                 if !model.apps.isEmpty {

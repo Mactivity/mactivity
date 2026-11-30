@@ -255,5 +255,5 @@ struct StorageResults: View {
     let model = StorageModel(scanner: scanner)
     model.finish(scanner.makeScan())
     return StorageView(model: model, confirmedAction: ConfirmedAction(terminator: SimulatedDevServers()))
-        .frame(width: 960, height: 760)
+        .frame(width: Tokens.Layout.mainWindowDefault.width, height: Tokens.Layout.mainWindowDefault.height)
 }

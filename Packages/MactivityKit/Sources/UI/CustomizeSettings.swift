@@ -29,7 +29,7 @@ struct CustomizeSettings: View {
                                 ForEach(MetricTab.allCases, id: \.self) { metric in
                                     RoundedRectangle(cornerRadius: Tokens.Radius.mark, style: .continuous)
                                         .fill(palette.color(metric).gradient)
-                                        .frame(width: 10, height: 20)
+                                        .frame(width: Tokens.Layout.swatch, height: Tokens.Layout.paletteSwatchHeight)
                                 }
                             }
                         }
@@ -46,15 +46,15 @@ struct CustomizeSettings: View {
                 }
                 LabeledContent {
                     HStack(spacing: Tokens.Spacing.xs) {
-                        Text(verbatim: "A").font(.system(size: 13, weight: .light))
+                        Text(verbatim: "A").font(Tokens.Typography.specimenLight)
                         Slider(
                             value: Binding(get: { Double(style.weight) }, set: { style.weight = Int($0.rounded()) }),
                             in: 0 ... Double(FigureTypeface.weights.count - 1),
                             step: 1
                         )
-                        .frame(width: 180)
+                        .frame(width: Tokens.Layout.controlWidth)
                         .accessibilityLabel(Text("Weight", bundle: .strings, comment: "Customize: the figures' weight"))
-                        Text(verbatim: "A").font(.system(size: 15, weight: .heavy))
+                        Text(verbatim: "A").font(Tokens.Typography.specimenHeavy)
                     }
                     .accessibilityElement(children: .contain)
                 } label: {
@@ -116,7 +116,7 @@ private struct ChoiceButton<Sample: View>: View {
         Button(action: action) {
             VStack(spacing: Tokens.Spacing.xxs) {
                 sample
-                    .frame(maxWidth: .infinity, minHeight: 40)
+                    .frame(maxWidth: .infinity, minHeight: Tokens.Layout.specimenMinHeight)
                     .background(Tokens.Surfaces.inset, in: .rect(cornerRadius: Tokens.Radius.control, style: .continuous))
                     .overlay {
                         RoundedRectangle(cornerRadius: Tokens.Radius.control, style: .continuous)
@@ -144,7 +144,7 @@ private struct FigureSample: View {
 
     var body: some View {
         Text(verbatim: "26.8 GB")
-            .font(.system(size: 17, weight: weight, design: typeface.design))
+            .font(.system(size: Tokens.Typography.specimenSize, weight: weight, design: typeface.design))
             .lineLimit(1)
             .minimumScaleFactor(0.7)
     }

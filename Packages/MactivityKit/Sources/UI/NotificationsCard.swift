@@ -163,7 +163,7 @@ struct NotificationsCard: View {
     /// Four marks over the strips, lined up with their hours.
     private var hourAxis: some View {
         HStack(spacing: Tokens.Spacing.xs) {
-            Color.clear.frame(width: Tokens.IconSize.small + Tokens.Spacing.xs + Self.nameWidth, height: 1)
+            Color.clear.frame(width: Tokens.IconSize.small + Tokens.Spacing.xs + Self.nameWidth, height: Tokens.Layout.hairline)
             GeometryReader { proxy in
                 ForEach([0, 6, 12, 18], id: \.self) { hour in
                     Text(NotificationText.hour(hour))
@@ -174,8 +174,8 @@ struct NotificationsCard: View {
                         .offset(x: proxy.size.width * CGFloat(hour) / 24)
                 }
             }
-            .frame(height: 14)
-            Color.clear.frame(width: Self.countWidth, height: 1)
+            .frame(height: Tokens.Layout.axisLabelHeight)
+            Color.clear.frame(width: Self.countWidth, height: Tokens.Layout.hairline)
         }
         .accessibilityHidden(true)
     }
@@ -188,7 +188,7 @@ struct NotificationsCard: View {
                 .lineLimit(1)
                 .frame(width: Self.nameWidth, alignment: .leading)
             HourStrip(hours: row.byHour)
-                .frame(height: 12)
+                .frame(height: Tokens.Layout.ribbonHeight)
             Text(row.count, format: .number)
                 .monospacedDigit()
                 .foregroundStyle(.secondary)
