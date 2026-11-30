@@ -76,7 +76,9 @@ nav .links { display: flex; align-items: center; }
 nav .links a { color: var(--muted); text-decoration: none; margin-left: var(--s-5); font-size: var(--text-sm); }
 nav .links a:hover { color: var(--fg); }
 nav .links a.cta { color: var(--on-accent); background: var(--accent-fill); padding: var(--s-15) var(--s-4); border-radius: var(--r-pill); font-weight: 500; }
-@media (max-width: 720px) { nav { margin: var(--s-2); } nav .links a:not(.cta) { display: none; } }
+/* The five links sit in the bar; .menu only becomes a box at phone widths (see "Phone menu" below). */
+nav .menu { display: contents; }
+nav .menu-button { display: none; }
 
 main { max-width: 1080px; margin: 0 auto; padding: var(--s-18) var(--s-6) var(--s-24); }
 main.page { max-width: 760px; }
@@ -675,6 +677,26 @@ nav .links a:not(.cta):focus-visible, nav .brand:focus-visible { outline-offset:
 .rw-window :focus-visible { outline-color: var(--rw-fg); outline-offset: -2px; }
 .rw-window .rw-slider:focus-visible { outline-offset: 2px; }
 .rw-content:focus-visible { outline-offset: -3px; border-radius: var(--r-3); }
+
+/* MARK: Phone menu (nav.js). The links fold into a panel under the bar, opened by a button that
+   nav.js unhides; without JavaScript there is no button and the footer has the links. */
+@media (max-width: 720px) {
+  nav { margin: var(--s-2); padding-top: var(--s-1); padding-bottom: var(--s-1); }
+  nav .menu { display: none; }
+  nav .menu-button:not([hidden]) { display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0;
+    border-radius: var(--r-round); background: none; color: var(--fg); cursor: pointer; }
+  nav .menu-button svg { width: var(--s-5); height: var(--s-5); fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+  nav .menu-button:hover, nav .menu-button[aria-expanded="true"] { background: var(--tint-2); }
+  nav .links a.cta { margin-left: var(--s-2); }
+  nav.open .menu { display: flex; flex-direction: column; position: absolute; top: calc(100% + var(--s-2)); left: 0; right: 0;
+    padding: var(--s-2); border-radius: var(--r-6); background: var(--card); border: 1px solid var(--glass-line);
+    box-shadow: var(--shadow-menu); animation: pop var(--dur-1) var(--ease); }
+  nav.open .menu a { display: flex; align-items: center; min-height: 44px; margin: 0; padding: 0 var(--s-4);
+    border-radius: var(--r-4); font-size: var(--text-base); }
+  nav.open .menu a:hover { background: var(--tint-2); }
+  nav.open .menu a[aria-current="page"] { font-weight: 600; }
+  nav.open .menu a:focus-visible { outline-offset: -2px; border-radius: var(--r-4); }
+}
 
 /* Hover and pressed. Filters and colors only, so nothing moves. */
 a:hover { text-decoration-thickness: 2px; }

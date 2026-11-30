@@ -1,6 +1,6 @@
 # mactivity.app
 
-Static site: the pages (`index.html`, `download.html`, `privacy.html`, `changelog.html`, `roadmap.html`, `404.html`), `llms.txt`, `robots.txt`, and `appcast.xml`, the signed Sparkle feed the app reads. Never hand-edit the feed: `make release` writes and signs it, and `make site` refuses an unsigned one (D-256). The site's own scripts are `app.js` and `replica.js` (the working replica of the app). The only build step is the sitemap, made by `make site`.
+Static site: the pages (`index.html`, `download.html`, `privacy.html`, `changelog.html`, `roadmap.html`, `404.html`), `llms.txt`, `robots.txt`, and `appcast.xml`, the signed Sparkle feed the app reads. Never hand-edit the feed: `make release` writes and signs it, and `make site` refuses an unsigned one (D-256). The site's own scripts are `nav.js` (the phone menu, on every page), `app.js` and `replica.js` (the working replica of the app). The only build step is the sitemap, made by `make site`.
 
 Hosted on Cloudflare as a **Worker with static assets** (`wrangler.jsonc` at the repo root; D-076). There is no Worker code: everything is a static file.
 - `_headers`: security headers (a CSP that allows only the site's own scripts and Cloudflare's analytics beacon) and caching (installers are immutable, the appcast is fresh).
