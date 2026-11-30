@@ -94,7 +94,7 @@ struct OverviewView: View {
         if let dragging {
             content(dragging)
                 .frame(width: dragStart.width, height: dragStart.height)
-                .shadow(color: .black.opacity(0.25), radius: 16, y: 8)
+                .elevation(.overlay)
                 .scaleEffect(settling || reduceMotion ? 1 : 1.03)
                 .offset(x: dragStart.minX + dragTranslation.width, y: dragStart.minY + dragTranslation.height)
                 .allowsHitTesting(false)

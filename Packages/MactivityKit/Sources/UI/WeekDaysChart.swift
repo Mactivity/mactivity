@@ -27,9 +27,9 @@ struct WeekDaysChart: View {
                     ),
                     width: .ratio(0.62)
                 )
-                .clipShape(.rect(cornerRadius: 3))
+                .clipShape(.rect(cornerRadius: Tokens.Radius.mark))
                 .foregroundStyle(tint.opacity(day.day == most?.day ? 1 : 0.45))
-                .annotation(position: .top, spacing: 3) {
+                .annotation(position: .top, spacing: Tokens.Spacing.xxs) {
                     if day.seconds >= 60 {
                         Text(YourWeekContent.hours(day.seconds, units: 1))
                             .font(Tokens.Typography.secondary.weight(day.day == most?.day ? .semibold : .regular))

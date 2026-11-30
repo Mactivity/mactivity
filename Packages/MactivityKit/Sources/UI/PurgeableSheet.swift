@@ -109,7 +109,7 @@ struct PurgeableSheet: View {
         VStack(alignment: .leading, spacing: Tokens.Spacing.m) {
             HStack(alignment: .top, spacing: Tokens.Spacing.s) {
                 Image(systemName: "externaldrive.badge.icloud")
-                    .font(.largeTitle)
+                    .font(Tokens.Typography.stateSymbol)
                     .foregroundStyle(.secondary)
                 VStack(alignment: .leading, spacing: Tokens.Spacing.xxs) {
                     Text("Purgeable Space", bundle: .strings)
@@ -136,7 +136,7 @@ struct PurgeableSheet: View {
             }
         }
         .padding(Tokens.Spacing.l)
-        .frame(width: 600)
+        .frame(width: Tokens.Layout.sheetLarge)
         .confirmationDialog(
             String(localized: "Remove \(Formatters.bytes(model.selectedBytes)) of downloads from this Mac?", bundle: .strings),
             isPresented: $model.confirming, titleVisibility: .visible
@@ -187,7 +187,7 @@ struct PurgeableSheet: View {
                     ForEach(model.downloads) { item in
                         Toggle(isOn: model.binding(item.path)) {
                             HStack {
-                                VStack(alignment: .leading, spacing: 2) {
+                                VStack(alignment: .leading, spacing: Tokens.Spacing.lineGap) {
                                     Text(item.name).lineLimit(1).truncationMode(.middle)
                                     Text(item.place)
                                         .font(Tokens.Typography.secondary)

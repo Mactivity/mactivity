@@ -389,6 +389,11 @@ Everything below is a named constant; no view uses a raw number or a raw color.
 - **Radii:** cards use the system corner radius via `ConcentricRectangle` / the container's corner style where available on 27, else 12 pt. Capsules for tags.
 - **Materials:** chrome uses `.glassEffect()` (26+) with the regular style; content surfaces use `.background.secondary` / `.background.tertiary`. No custom blurs.
 - **Icon size:** 20 pt in rows, 32 pt in cards, 64 pt in share card.
+- **Opacity:** one scale for tints and the label color: track 0.08, wash 0.15, soft 0.25, marker 0.6, bar 0.75, solid 0.85.
+- **Elevation:** cards cast no shadow. Only what floats while it is dragged or previewed does, at one of two named levels.
+- **Sheets:** three widths, 420 / 560 / 640.
+- **Clickable rows:** a row that opens something takes `clickable`, so every one has the same hover fill, hand pointer, button trait for VoiceOver, and focus with Return or Space under keyboard navigation.
+- **Kept honest by lint:** `make lint` fails on a raw spacing, corner radius, shadow or text style in `Sources/UI`. The print pages (the PDF report, Your Next Mac) have their own fixed sizes and are exempt.
 
 ### 10.4 What "beautiful" means here, so it's testable
 

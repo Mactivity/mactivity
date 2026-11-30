@@ -57,17 +57,15 @@ struct MenuBarNotices: View {
             if !blockers.isEmpty {
                 HStack(spacing: Tokens.Spacing.xs) {
                     Image(systemName: "moon.zzz")
-                        .foregroundStyle(.indigo)
+                        .foregroundStyle(Tokens.Colors.sleep)
                     Text(SleepBlockersBanner.text(blockers))
                         .lineLimit(1)
                     Spacer(minLength: 0)
                     // The same sign the Checkup line above has that it leads somewhere (D-197).
                     Image(systemName: "chevron.right").foregroundStyle(.tertiary)
                 }
-                .contentShape(.rect)
                 // History → Sleep, which says what each one is doing (D-196).
-                .onTapGesture { services.navigation.showHistory(.sleep) }
-                .accessibilityAddTraits(.isButton)
+                .clickable { services.navigation.showHistory(.sleep) }
                 .help(blockers.map { "\($0.app.name): \($0.reason)" }.joined(separator: "\n"))
             }
             if !accessories.isEmpty {
@@ -96,9 +94,7 @@ struct MenuBarNotices: View {
                     Image(systemName: "chevron.right").foregroundStyle(.tertiary)
                 }
                 // History → Accessories, each one's charge over time (D-197).
-                .contentShape(.rect)
-                .onTapGesture { services.navigation.showHistory(.accessories) }
-                .accessibilityAddTraits(.isButton)
+                .clickable { services.navigation.showHistory(.accessories) }
             }
         }
         .font(Tokens.Typography.secondary)

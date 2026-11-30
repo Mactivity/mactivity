@@ -75,9 +75,7 @@ struct SSDWearContent: View {
                             .monospacedDigit()
                             .foregroundStyle(.secondary)
                     }
-                    .contentShape(.rect)
-                    .onTapGesture { openApp(writer.app) }
-                    .accessibilityAddTraits(.isButton)
+                    .clickable { openApp(writer.app) }
                     .help(Text(
                         "Show \(writer.app.name)’s history",
                         bundle: .strings,

@@ -39,7 +39,7 @@ struct OverviewEditor: View {
             }
         }
         .padding(Tokens.Spacing.l)
-        .frame(width: 420)
+        .frame(width: Tokens.Layout.sheetSmall)
         .animation(Tokens.Motion.figure, value: layout)
     }
 
@@ -58,7 +58,7 @@ struct OverviewEditor: View {
                 .foregroundStyle(shown.wrappedValue ? .primary : .secondary)
             if tile.isWide {
                 Text("Full width", bundle: .strings, comment: "Edit Overview: a tile that spans the page")
-                    .font(.caption)
+                    .font(Tokens.Typography.caption)
                     .foregroundStyle(.secondary)
             }
             Spacer()

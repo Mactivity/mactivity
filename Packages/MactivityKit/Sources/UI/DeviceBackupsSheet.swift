@@ -108,7 +108,7 @@ struct DeviceBackupsSheet: View {
         VStack(alignment: .leading, spacing: Tokens.Spacing.m) {
             HStack(alignment: .top, spacing: Tokens.Spacing.s) {
                 Image(systemName: "iphone.gen3")
-                    .font(.largeTitle)
+                    .font(Tokens.Typography.stateSymbol)
                     .foregroundStyle(.secondary)
                 VStack(alignment: .leading, spacing: Tokens.Spacing.xxs) {
                     Text("iPhone and iPad Backups", bundle: .strings)
@@ -141,7 +141,7 @@ struct DeviceBackupsSheet: View {
             }
         }
         .padding(Tokens.Spacing.l)
-        .frame(width: 600)
+        .frame(width: Tokens.Layout.sheetLarge)
         .confirmationDialog(
             String(localized: "Move \(Formatters.bytes(model.selectedBytes)) to the Trash?", bundle: .strings),
             isPresented: $model.confirming, titleVisibility: .visible
@@ -186,7 +186,7 @@ struct DeviceBackupsSheet: View {
                     ForEach(model.scan.backups) { backup in
                         Toggle(isOn: model.binding(backup.path)) {
                             HStack {
-                                VStack(alignment: .leading, spacing: 2) {
+                                VStack(alignment: .leading, spacing: Tokens.Spacing.lineGap) {
                                     Text(backup.deviceName)
                                     Text(Self.details(backup))
                                         .font(Tokens.Typography.secondary)

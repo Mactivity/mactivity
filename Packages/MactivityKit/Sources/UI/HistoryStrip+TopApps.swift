@@ -97,11 +97,9 @@ extension HistoryStrip {
             }
         }
         .font(Tokens.Typography.secondary)
-        .contentShape(.rect)
         // A click opens the app's own history page (D-168).
-        .onTapGesture { services.appHistory.open(total.app) }
+        .clickable { services.appHistory.open(total.app) }
         .help(Text("Show \(total.app.name)’s history", bundle: .strings, comment: "Tooltip on a top app: opens its history page"))
-        .accessibilityAddTraits(.isButton)
     }
 
     /// Pins the bar under the pointer; clicking the pinned bar again lets go.

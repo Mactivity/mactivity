@@ -196,7 +196,7 @@ private struct CheckupRow: View {
                 }
                 Spacer(minLength: Tokens.Spacing.s)
                 Image(systemName: "chevron.forward")
-                    .font(.caption.weight(.semibold))
+                    .font(Tokens.Typography.badge)
                     .foregroundStyle(.tertiary)
                     .padding(.top, Tokens.Spacing.xxs)
             }

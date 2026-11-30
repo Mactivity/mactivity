@@ -15,7 +15,7 @@ public struct KeyboardLockView: View {
     public var body: some View {
         VStack(spacing: Tokens.Spacing.m) {
             Image(systemName: "keyboard")
-                .font(.system(size: 56, weight: .light))
+                .font(Tokens.Typography.hudSymbol)
                 .foregroundStyle(.secondary)
                 .accessibilityHidden(true)
             VStack(spacing: Tokens.Spacing.xs) {

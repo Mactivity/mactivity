@@ -130,7 +130,7 @@ struct NetworkHistoryCard: View {
             }
             RuleMark(y: .value(String(localized: "Weak", bundle: .strings, comment: "Wi-Fi: a weak signal"), WiFiText.weak))
                 .lineStyle(StrokeStyle(lineWidth: 1, dash: [3, 3]))
-                .foregroundStyle(Tokens.Colors.strain.opacity(0.7))
+                .foregroundStyle(Tokens.Colors.strain.opacity(Tokens.Opacity.bar))
         }
         .chartXAxis {
             AxisMarks {

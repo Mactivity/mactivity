@@ -142,7 +142,7 @@ struct CloudFoldersSheet: View {
             }
         }
         .padding(Tokens.Spacing.l)
-        .frame(width: 620)
+        .frame(width: Tokens.Layout.sheetLarge)
         .confirmationDialog(
             String(localized: "Remove \(Formatters.bytes(model.selectedBytes)) of downloads from this Mac?", bundle: .strings),
             isPresented: $model.confirming, titleVisibility: .visible

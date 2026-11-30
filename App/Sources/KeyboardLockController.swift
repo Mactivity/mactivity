@@ -118,7 +118,7 @@ final class KeyboardLockController {
         panel.contentView = NSHostingView(rootView: KeyboardLockView(endsAt: endsAt) {
             KeyboardLockController.shared.unlock()
         }
-        .glassEffect(.regular, in: .rect(cornerRadius: 24)))
+        .glassEffect(.regular, in: .rect(cornerRadius: Tokens.Radius.hud)))
         panel.setContentSize(panel.contentView?.fittingSize ?? NSSize(width: 480, height: 360))
         if let screen = NSScreen.main {
             let frame = screen.visibleFrame

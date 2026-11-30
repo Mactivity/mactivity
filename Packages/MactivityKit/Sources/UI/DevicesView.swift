@@ -170,7 +170,7 @@ private struct DisplayRow: View {
     var body: some View {
         HStack(alignment: .top, spacing: Tokens.Spacing.m) {
             Image(systemName: display.isBuiltIn ? "laptopcomputer" : "display")
-                .font(.title2)
+                .font(Tokens.Typography.cardSymbol)
                 .foregroundStyle(Tokens.SidebarTint.devices)
                 .frame(width: 32)
             VStack(alignment: .leading, spacing: Tokens.Spacing.lineGap) {
@@ -179,8 +179,8 @@ private struct DisplayRow: View {
                     if display.isMain {
                         Text("Main", bundle: .strings, comment: "Devices page: the display with the menu bar")
                             .font(Tokens.Typography.caption)
-                            .padding(.horizontal, 6)
-                            .padding(.vertical, 1)
+                            .padding(.horizontal, Tokens.Spacing.tagHorizontal)
+                            .padding(.vertical, Tokens.Spacing.tagVertical)
                             .background(.quaternary, in: .capsule)
                     }
                 }

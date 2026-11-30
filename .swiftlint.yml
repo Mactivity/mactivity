@@ -48,6 +48,13 @@ custom_rules:
     regex: '(^|[^.\w])print\('
     message: "Use os.Logger with the package's subsystem (CLAUDE.md rule 10)."
     severity: error
+  raw_design_value:
+    name: "Raw design value"
+    included: "Packages/MactivityKit/Sources/UI/.*\\.swift"
+    excluded: "(Tokens[^/]*|NextMac[^/]*|ReportPDF)\\.swift"
+    regex: '(spacing: [1-9]|cornerRadius: [0-9]|\.shadow\(|\.font\(\.(largeTitle|title|title2|title3|headline|subheadline|body|callout|footnote|caption|caption2)\b)'
+    message: "Use a token from Tokens.swift: spacing, radius, type and elevation are named there (spec 10.3)."
+    severity: error
   no_try_bang:
     name: "No try!"
     regex: 'try!'

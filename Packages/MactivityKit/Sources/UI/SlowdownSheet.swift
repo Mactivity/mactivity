@@ -106,7 +106,7 @@ struct SlowdownSheet: View {
         VStack(alignment: .leading, spacing: Tokens.Spacing.m) {
             HStack(alignment: .top, spacing: Tokens.Spacing.s) {
                 Image(systemName: "gauge.with.needle")
-                    .font(.largeTitle)
+                    .font(Tokens.Typography.stateSymbol)
                     .foregroundStyle(.secondary)
                 VStack(alignment: .leading, spacing: Tokens.Spacing.xxs) {
                     Text("Why is my Mac slow?", bundle: .strings)
@@ -153,7 +153,7 @@ struct SlowdownSheet: View {
             }
         }
         .padding(Tokens.Spacing.l)
-        .frame(width: 560)
+        .frame(width: Tokens.Layout.sheetMedium)
         .confirmedActionDialog(services.confirmedAction, presenter: .sheet)
     }
 
@@ -199,7 +199,7 @@ struct SlowdownSheet: View {
     private func row(_ cause: SlowdownCause) -> some View {
         HStack(alignment: .top, spacing: Tokens.Spacing.s) {
             Image(systemName: Self.symbol(cause.kind))
-                .foregroundStyle(cause.severity == .major ? Color.orange : Color.secondary)
+                .foregroundStyle(cause.severity == .major ? Tokens.Colors.strain : Color.secondary)
                 .frame(width: Tokens.IconSize.card)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: Tokens.Spacing.xxs) {

@@ -138,7 +138,7 @@ struct TodayRibbon: View {
                 CGFloat(min(1, max(0, date.timeIntervalSince(dayStart) / dayLength))) * size.width
             }
             let track = CGRect(x: 0, y: midY - trackHeight / 2, width: size.width, height: trackHeight)
-            context.fill(Path(roundedRect: track, cornerRadius: trackHeight / 2), with: .color(.primary.opacity(0.08)))
+            context.fill(Path(roundedRect: track, cornerRadius: trackHeight / 2), with: .color(.primary.opacity(Tokens.Opacity.track)))
             // Stretches first, so moments sit on top of them.
             for event in events {
                 guard let end = event.end else {
@@ -147,7 +147,7 @@ struct TodayRibbon: View {
                 let rect = CGRect(x: x(event.start), y: midY - trackHeight / 2, width: max(3, x(end) - x(event.start)), height: trackHeight)
                 context.fill(
                     Path(roundedRect: rect, cornerRadius: trackHeight / 2),
-                    with: .color(DayEventText.tint(event.kind).opacity(0.85))
+                    with: .color(DayEventText.tint(event.kind).opacity(Tokens.Opacity.solid))
                 )
             }
             for event in events where event.end == nil {
@@ -160,7 +160,7 @@ struct TodayRibbon: View {
             let now = x(Date())
             context.stroke(
                 Path { $0.move(to: CGPoint(x: now, y: midY - 9)); $0.addLine(to: CGPoint(x: now, y: midY + 9)) },
-                with: .color(.primary.opacity(0.6)), lineWidth: 1.5
+                with: .color(.primary.opacity(Tokens.Opacity.marker)), lineWidth: 1.5
             )
             for hour in [0, 6, 12, 18] {
                 let date = Calendar.current.date(bySettingHour: hour, minute: 0, second: 0, of: dayStart) ?? dayStart

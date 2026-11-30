@@ -200,7 +200,7 @@ struct YourWeekContent: View {
     }
 
     private func tile(_ title: String, _ value: String, note: String? = nil) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
+        VStack(alignment: .leading, spacing: Tokens.Spacing.lineGap) {
             Text(title)
                 .font(Tokens.Typography.secondary)
                 .foregroundStyle(.secondary)

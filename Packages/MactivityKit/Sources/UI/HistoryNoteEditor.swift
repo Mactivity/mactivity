@@ -71,7 +71,7 @@ struct HistoryNoteEditor: View {
             }
         }
         .padding(Tokens.Spacing.l)
-        .frame(width: 420)
+        .frame(width: Tokens.Layout.sheetSmall)
         .onAppear {
             text = draft.note?.text ?? ""
             time = draft.startTime

@@ -42,8 +42,8 @@ struct ReorderableStack<Item: Identifiable & Equatable, Row: View>: View {
         .overlay(alignment: .top) {
             if let dragging, let item = items.first(where: { $0.id == dragging }) {
                 row(item)
-                    .background(Tokens.Surfaces.card, in: .rect(cornerRadius: 8, style: .continuous))
-                    .shadow(color: .black.opacity(0.22), radius: 10, y: 4)
+                    .background(Tokens.Surfaces.card, in: .rect(cornerRadius: Tokens.Radius.control, style: .continuous))
+                    .elevation(.dragged)
                     .scaleEffect(settling || reduceMotion ? 1 : 1.02)
                     .offset(y: top(of: dragging, in: items) + translation)
                     .allowsHitTesting(false)

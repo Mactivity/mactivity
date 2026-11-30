@@ -182,7 +182,7 @@ struct UninstallSheet: View {
                             }
                         )) {
                             HStack {
-                                VStack(alignment: .leading, spacing: 2) {
+                                VStack(alignment: .leading, spacing: Tokens.Spacing.lineGap) {
                                     Text(Self.title(item.kind))
                                     Text(Formatters.displayPath(item.path, home: NSHomeDirectory()))
                                         .font(Tokens.Typography.codeSecondary)
@@ -223,7 +223,7 @@ struct UninstallSheet: View {
                 }
             }
             .padding(Tokens.Spacing.l)
-            .frame(width: 560)
+            .frame(width: Tokens.Layout.sheetMedium)
             .confirmationDialog(model.confirmationTitle, isPresented: $model.confirming, titleVisibility: .visible) {
                 Button(String(localized: "Move to Trash", bundle: .strings), role: .destructive) {
                     Task { await model.perform(using: trasher, toast: toast) }

@@ -185,7 +185,7 @@ struct CompareMacsSheet: View {
             }
         }
         .padding(Tokens.Spacing.l)
-        .frame(width: 640)
+        .frame(width: Tokens.Layout.sheetLarge)
     }
 
     private func header(_ profile: MacProfile, isThis: Bool) -> some View {

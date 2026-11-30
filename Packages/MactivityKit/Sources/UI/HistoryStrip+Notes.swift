@@ -13,12 +13,12 @@ extension HistoryStrip {
     func noteMarks(_ notes: [HistoryNote]) -> some ChartContent {
         ForEach(notes) { note in
             RuleMark(x: .value(Self.noteAxis, note.at))
-                .foregroundStyle(.purple.opacity(0.55))
+                .foregroundStyle(Tokens.Colors.note.opacity(Tokens.Opacity.marker))
                 .lineStyle(StrokeStyle(lineWidth: 1))
                 .annotation(position: .top, alignment: .center, spacing: 0) {
                     Image(systemName: "note.text")
                         .font(Tokens.Typography.secondary)
-                        .foregroundStyle(.purple)
+                        .foregroundStyle(Tokens.Colors.note)
                         .help(Text(verbatim: note.text))
                         .accessibilityLabel(Text(verbatim: note.text))
                 }

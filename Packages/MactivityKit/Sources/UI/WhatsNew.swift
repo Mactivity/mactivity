@@ -149,7 +149,7 @@ struct WhatsNewSheet: View {
             }
         }
         .padding(Tokens.Spacing.l)
-        .frame(width: 520)
+        .frame(width: Tokens.Layout.sheetMedium)
     }
 }
 

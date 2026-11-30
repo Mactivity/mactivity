@@ -85,9 +85,7 @@ struct DiskActivityCard: View {
                             .foregroundStyle(.secondary)
                     }
                     // As every app row that names a figure: a click opens its history (D-196).
-                    .contentShape(.rect)
-                    .onTapGesture { services.appHistory.open(writer.app) }
-                    .accessibilityAddTraits(.isButton)
+                    .clickable { services.appHistory.open(writer.app) }
                     .help(Text(
                         "Show \(writer.app.name)’s history",
                         bundle: .strings,

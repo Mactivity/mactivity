@@ -26,7 +26,7 @@ final class QuickSearchPanel {
         panel.contentView = NSHostingView(rootView: QuickSearchView(services: AppModel.shared.services) { [weak self] in
             self?.close()
         }
-        .glassEffect(.regular, in: .rect(cornerRadius: 16)))
+        .glassEffect(.regular, in: .rect(cornerRadius: Tokens.Radius.floatingPanel)))
         panel.setContentSize(panel.contentView?.fittingSize ?? NSSize(width: 560, height: 420))
         if let screen = NSScreen.main {
             let frame = screen.visibleFrame

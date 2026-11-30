@@ -126,7 +126,7 @@ struct AgentsView: View {
     private func table(_ sessions: [AgentSession]) -> some View {
         Table(sessions) {
             TableColumn(String(localized: "Agent", bundle: .strings)) { session in
-                VStack(alignment: .leading, spacing: 2) {
+                VStack(alignment: .leading, spacing: Tokens.Spacing.lineGap) {
                     Text(session.agent)
                     if !session.busiestChildren.isEmpty {
                         Text(session.busiestChildren.joined(separator: ", "))

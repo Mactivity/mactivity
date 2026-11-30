@@ -109,7 +109,7 @@ struct SectionHeading: View {
 
     var body: some View {
         Text(text)
-            .font(.title3.weight(.semibold))
+            .font(Tokens.Typography.sectionTitle)
             .foregroundStyle(.primary)
             .textCase(nil)
     }

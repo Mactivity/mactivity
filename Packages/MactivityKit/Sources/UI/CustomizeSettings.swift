@@ -25,9 +25,9 @@ struct CustomizeSettings: View {
                         ChoiceButton(title: palette.title, isOn: style.palette == palette) {
                             style.palette = palette
                         } sample: {
-                            HStack(spacing: 3) {
+                            HStack(spacing: Tokens.Spacing.xxs) {
                                 ForEach(MetricTab.allCases, id: \.self) { metric in
-                                    RoundedRectangle(cornerRadius: 3, style: .continuous)
+                                    RoundedRectangle(cornerRadius: Tokens.Radius.mark, style: .continuous)
                                         .fill(palette.color(metric).gradient)
                                         .frame(width: 10, height: 20)
                                 }
@@ -117,9 +117,9 @@ private struct ChoiceButton<Sample: View>: View {
             VStack(spacing: Tokens.Spacing.xxs) {
                 sample
                     .frame(maxWidth: .infinity, minHeight: 40)
-                    .background(Tokens.Surfaces.inset, in: .rect(cornerRadius: 8, style: .continuous))
+                    .background(Tokens.Surfaces.inset, in: .rect(cornerRadius: Tokens.Radius.control, style: .continuous))
                     .overlay {
-                        RoundedRectangle(cornerRadius: 8, style: .continuous)
+                        RoundedRectangle(cornerRadius: Tokens.Radius.control, style: .continuous)
                             .strokeBorder(isOn ? Color.accentColor : .clear, lineWidth: 2)
                     }
                 Text(title)

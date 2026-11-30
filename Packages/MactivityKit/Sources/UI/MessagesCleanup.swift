@@ -130,7 +130,7 @@ struct MessagesCleanupSheet: View {
         VStack(alignment: .leading, spacing: Tokens.Spacing.m) {
             HStack(alignment: .top, spacing: Tokens.Spacing.s) {
                 Image(systemName: "message.fill")
-                    .font(.largeTitle)
+                    .font(Tokens.Typography.stateSymbol)
                     .foregroundStyle(.green)
                 VStack(alignment: .leading, spacing: Tokens.Spacing.xxs) {
                     Text("Messages Attachments", bundle: .strings)
@@ -159,7 +159,7 @@ struct MessagesCleanupSheet: View {
             footer
         }
         .padding(Tokens.Spacing.l)
-        .frame(width: 640)
+        .frame(width: Tokens.Layout.sheetLarge)
         .confirmationDialog(model.confirmationTitle, isPresented: $model.confirming, titleVisibility: .visible) {
             Button(String(localized: "Move to Trash", bundle: .strings), role: .destructive) {
                 Task { await model.perform(using: trasher, toast: toast) }

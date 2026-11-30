@@ -258,7 +258,7 @@ struct AppHistorySheet: View {
     }
 
     private func tile(_ title: String, _ value: String, note: String? = nil) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
+        VStack(alignment: .leading, spacing: Tokens.Spacing.lineGap) {
             Text(title).font(Tokens.Typography.secondary).foregroundStyle(.secondary)
             // The same figure style as Your week's tiles.
             Text(value).font(Tokens.Typography.headline).monospacedDigit().lineLimit(1)
@@ -273,7 +273,7 @@ struct AppHistorySheet: View {
             Text(title).font(Tokens.Typography.secondary.weight(.semibold))
             Chart(points, id: \.at) { point in
                 AreaMark(x: .value("Time", point.at), y: .value(title, point.average))
-                    .foregroundStyle(color.opacity(0.25))
+                    .foregroundStyle(color.opacity(Tokens.Opacity.soft))
                 LineMark(x: .value("Time", point.at), y: .value(title, point.average))
                     .foregroundStyle(color)
             }
@@ -308,7 +308,7 @@ struct UsualDayRow: View {
                 .font(Tokens.Typography.secondary.weight(.semibold))
             HStack(alignment: .top, spacing: Tokens.Spacing.m) {
                 ForEach(usual) { usage in
-                    VStack(alignment: .leading, spacing: 2) {
+                    VStack(alignment: .leading, spacing: Tokens.Spacing.lineGap) {
                         Text(title(usage.metric)).font(Tokens.Typography.secondary).foregroundStyle(.secondary)
                         Text(UnusualText.figure(usage.metric, usage.today))
                             .font(Tokens.Typography.cardTitle)
@@ -365,7 +365,7 @@ struct WeekRhythmView: View {
             Text("When it’s busiest", bundle: .strings, comment: "App history: weekday × hour grid of CPU")
                 .font(Tokens.Typography.secondary.weight(.semibold))
             HStack(alignment: .top, spacing: Tokens.Spacing.xs) {
-                VStack(alignment: .trailing, spacing: 2) {
+                VStack(alignment: .trailing, spacing: Tokens.Spacing.lineGap) {
                     ForEach(Array(Self.weekdays.enumerated()), id: \.offset) { _, day in
                         Text(day)
                             .font(Tokens.Typography.caption)
@@ -373,11 +373,11 @@ struct WeekRhythmView: View {
                             .frame(height: 10 * Customization.shared.figureScale)
                     }
                 }
-                VStack(spacing: 2) {
+                VStack(spacing: Tokens.Spacing.lineGap) {
                     ForEach(Array(grid.enumerated()), id: \.offset) { _, row in
-                        HStack(spacing: 2) {
+                        HStack(spacing: Tokens.Spacing.lineGap) {
                             ForEach(Array(row.enumerated()), id: \.offset) { _, value in
-                                RoundedRectangle(cornerRadius: 2)
+                                RoundedRectangle(cornerRadius: Tokens.Radius.cell)
                                     .fill(Self.color(value, peak: peak))
                                     .frame(height: 10 * Customization.shared.figureScale)
                             }
@@ -415,7 +415,7 @@ struct WeekRhythmView: View {
 
     static func color(_ value: Double?, peak: Double) -> Color {
         guard let value, peak > 0 else {
-            return Color.secondary.opacity(0.08)
+            return Color.secondary.opacity(Tokens.Opacity.track)
         }
         return MetricTab.cpu.tint.opacity(0.15 + 0.85 * min(1, value / peak))
     }

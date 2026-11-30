@@ -73,7 +73,7 @@ struct SensorHistoryCard: View {
                 Spacer()
                 Chart(days, id: \.day) { day in
                     BarMark(x: .value("Day", day.day, unit: .day), y: .value("Seconds", day.seconds))
-                        .foregroundStyle(.green.opacity(0.75))
+                        .foregroundStyle(.green.opacity(Tokens.Opacity.bar))
                 }
                 .chartXAxis {
                     AxisMarks(values: .stride(by: .day)) { _ in

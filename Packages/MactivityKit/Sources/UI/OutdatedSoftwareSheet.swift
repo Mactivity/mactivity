@@ -34,7 +34,7 @@ struct OutdatedSoftwareSheet: View {
             footer(findings)
         }
         .padding(Tokens.Spacing.l)
-        .frame(width: 600)
+        .frame(width: Tokens.Layout.sheetLarge)
         .confirmationDialog(
             Self.confirmTitle(model.confirming ?? []),
             isPresented: Binding(get: { model.confirming != nil }, set: {
@@ -63,7 +63,7 @@ struct OutdatedSoftwareSheet: View {
     private var header: some View {
         HStack(alignment: .top, spacing: Tokens.Spacing.s) {
             Image(systemName: "shippingbox")
-                .font(.largeTitle)
+                .font(Tokens.Typography.stateSymbol)
                 .foregroundStyle(.secondary)
             VStack(alignment: .leading, spacing: Tokens.Spacing.xxs) {
                 Text("Outdated Software", bundle: .strings)
@@ -86,7 +86,7 @@ struct OutdatedSoftwareSheet: View {
             Image(systemName: Self.symbol(concern))
                 .foregroundStyle(Self.tint(concern))
                 .frame(width: 18)
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: Tokens.Spacing.lineGap) {
                 Text(verbatim: item.titleWithVersion)
                     .lineLimit(1)
                 Text(Self.detail(item, concern))
@@ -99,7 +99,7 @@ struct OutdatedSoftwareSheet: View {
             Spacer()
             action(item, concern)
         }
-        .padding(.vertical, 2)
+        .padding(.vertical, Tokens.Spacing.lineGap)
     }
 
     @ViewBuilder

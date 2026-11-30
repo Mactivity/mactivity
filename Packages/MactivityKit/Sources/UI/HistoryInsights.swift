@@ -81,18 +81,18 @@ struct DataUsedCard: View {
                     AppIconView(app.app, size: Tokens.IconSize.small)
                     Text(app.app.name)
                         .lineLimit(1)
-                        .frame(width: 180, alignment: .leading)
+                        .frame(width: Tokens.Layout.meterNameWidth, alignment: .leading)
                     GeometryReader { proxy in
                         Capsule()
-                            .fill(MetricTab.network.tint.opacity(0.7))
+                            .fill(MetricTab.network.tint.opacity(Tokens.Opacity.bar))
                             .frame(width: max(2, proxy.size.width * (largest > 0 ? app.value / largest : 0)))
                             .frame(maxHeight: .infinity, alignment: .center)
                     }
-                    .frame(height: 6)
+                    .frame(height: Tokens.Layout.meterBarHeight)
                     Text(Formatters.bytes(app.value))
                         .monospacedDigit()
                         .foregroundStyle(.secondary)
-                        .frame(width: 80, alignment: .trailing)
+                        .frame(width: Tokens.Layout.meterValueWidth, alignment: .trailing)
                 }
             }
             if apps.isEmpty {

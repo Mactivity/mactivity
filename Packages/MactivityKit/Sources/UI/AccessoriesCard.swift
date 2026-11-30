@@ -48,13 +48,13 @@ struct AccessoriesCard: View {
                     .frame(width: 26, height: 6)
                     .overlay(alignment: .leading) {
                         Capsule()
-                            .fill(low ? Color.red : MetricTab.battery.tint)
+                            .fill(low ? Tokens.Colors.lowBattery : MetricTab.battery.tint)
                             .frame(width: max(3, 26 * min(1, accessory.percent / 100)), height: 6)
                     }
             }
             Text(Formatters.percent(accessory.percent))
                 .monospacedDigit()
-                .foregroundStyle(low ? Color.red : .primary)
+                .foregroundStyle(low ? AnyShapeStyle(Tokens.Colors.alarmLabel) : AnyShapeStyle(.primary))
                 .frame(minWidth: 36, alignment: .trailing)
         }
         .help(accessory.name)

@@ -88,7 +88,7 @@ struct DeviceBatteryRow: View {
             .frame(width: 220, alignment: .leading)
             Chart(device.points, id: \.at) { point in
                 AreaMark(x: .value(HistoryStrip.fromAxis, point.at), y: .value(HistoryStrip.averageAxis, point.percent))
-                    .foregroundStyle(tint.opacity(0.18))
+                    .foregroundStyle(tint.opacity(Tokens.Opacity.wash))
                     .interpolationMethod(.stepEnd)
                 LineMark(x: .value(HistoryStrip.fromAxis, point.at), y: .value(HistoryStrip.averageAxis, point.percent))
                     .foregroundStyle(tint)

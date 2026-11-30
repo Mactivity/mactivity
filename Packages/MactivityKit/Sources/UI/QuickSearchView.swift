@@ -60,7 +60,7 @@ public struct QuickSearchView: View {
                     text: $query
                 )
                 .textFieldStyle(.plain)
-                .font(.title2)
+                .font(Tokens.Typography.cardSymbol)
                 .focused($focused)
                 .onSubmit { perform(self.results, at: position(in: self.results)) }
             }
@@ -79,7 +79,7 @@ public struct QuickSearchView: View {
                 .padding(.horizontal, Tokens.Spacing.m)
                 .padding(.vertical, Tokens.Spacing.xs)
         }
-        .frame(width: 560)
+        .frame(width: Tokens.Layout.sheetMedium)
         .onAppear {
             focused = true
             canAsk = services.ask.isOffered
@@ -130,7 +130,7 @@ public struct QuickSearchView: View {
     private func resultsList(_ results: [QuickSearchResult], selected: Int) -> some View {
         ScrollViewReader { proxy in
             ScrollView {
-                VStack(alignment: .leading, spacing: 2) {
+                VStack(alignment: .leading, spacing: Tokens.Spacing.lineGap) {
                     ForEach(Array(results.enumerated()), id: \.element.id) { index, result in
                         row(result, isSelected: index == selected)
                             .id(index)
@@ -191,7 +191,7 @@ public struct QuickSearchView: View {
         }
         .padding(.horizontal, Tokens.Spacing.s)
         .padding(.vertical, Tokens.Spacing.xs)
-        .background(isSelected ? AnyShapeStyle(.selection) : AnyShapeStyle(.clear), in: .rect(cornerRadius: 6))
+        .background(isSelected ? AnyShapeStyle(.selection) : AnyShapeStyle(.clear), in: .rect(cornerRadius: Tokens.Radius.selection))
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
     }

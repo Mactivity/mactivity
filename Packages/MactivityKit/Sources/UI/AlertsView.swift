@@ -71,7 +71,7 @@ struct AlertsView: View {
     private var empty: some View {
         VStack(spacing: Tokens.Spacing.m) {
             if services.notificationPermission.isOff {
-                NotificationsOffNotice().cardStyle().frame(maxWidth: 560)
+                NotificationsOffNotice().cardStyle().frame(maxWidth: Tokens.Layout.sheetMedium)
             }
             ContentUnavailableView {
                 Label {
@@ -176,7 +176,7 @@ private struct AlertRow: View {
                     Text(alert.firedAt, format: .dateTime.hour().minute())
                         .monospacedDigit()
                     Image(systemName: "chevron.forward")
-                        .font(.caption.weight(.semibold))
+                        .font(Tokens.Typography.badge)
                         .opacity(hovering ? 1 : 0)
                 }
                 .font(Tokens.Typography.secondary)

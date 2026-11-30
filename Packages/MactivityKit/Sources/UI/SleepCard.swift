@@ -67,10 +67,10 @@ struct SleepCard: View {
                         .frame(width: 64, alignment: .leading)
                     GeometryReader { proxy in
                         ZStack(alignment: .leading) {
-                            RoundedRectangle(cornerRadius: 3).fill(.primary.opacity(0.07))
+                            RoundedRectangle(cornerRadius: Tokens.Radius.mark).fill(.primary.opacity(Tokens.Opacity.track))
                             ForEach(asleep, id: \.start) { interval in
-                                RoundedRectangle(cornerRadius: 3)
-                                    .fill(Color.indigo.opacity(0.75))
+                                RoundedRectangle(cornerRadius: Tokens.Radius.mark)
+                                    .fill(Tokens.Colors.sleep.opacity(Tokens.Opacity.bar))
                                     .frame(width: max(1, proxy.size.width * interval.duration / length))
                                     .offset(x: proxy.size.width * interval.start.timeIntervalSince(day) / length)
                             }
@@ -248,7 +248,7 @@ struct SleepBlockersBanner: View {
             if !blockers.isEmpty {
                 HStack(spacing: Tokens.Spacing.xs) {
                     Image(systemName: "moon.zzz")
-                        .foregroundStyle(.indigo)
+                        .foregroundStyle(Tokens.Colors.sleep)
                     Text(Self.text(blockers))
                         .lineLimit(1)
                     Spacer()
@@ -256,10 +256,8 @@ struct SleepBlockersBanner: View {
                 .font(Tokens.Typography.secondary)
                 .padding(.horizontal, Tokens.Spacing.s)
                 .padding(.vertical, Tokens.Spacing.xs)
-                .background(.indigo.opacity(0.1), in: RoundedRectangle(cornerRadius: 8))
-                .contentShape(.rect)
-                .onTapGesture(perform: open)
-                .accessibilityAddTraits(.isButton)
+                .background(Tokens.Colors.sleep.opacity(Tokens.Opacity.wash), in: RoundedRectangle(cornerRadius: Tokens.Radius.control))
+                .clickable(highlight: false, open)
                 .help(blockers.map { "\($0.app.name): \($0.reason)" }.joined(separator: "\n"))
             }
         }

@@ -99,7 +99,7 @@ struct DemoTourModifier: ViewModifier {
                 .overlay(alignment: .bottom) {
                     if !caption.isEmpty {
                         Text(verbatim: caption)
-                            .font(.title3.weight(.semibold))
+                            .font(Tokens.Typography.sectionTitle)
                             .padding(.horizontal, Tokens.Spacing.l)
                             .padding(.vertical, Tokens.Spacing.s)
                             .glassEffect(.regular, in: .capsule)

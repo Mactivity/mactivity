@@ -373,7 +373,7 @@ struct FileCleanupSheet: View {
         VStack(alignment: .leading, spacing: Tokens.Spacing.m) {
             HStack(alignment: .top, spacing: Tokens.Spacing.s) {
                 Image(systemName: source.symbol)
-                    .font(.largeTitle)
+                    .font(Tokens.Typography.stateSymbol)
                     .foregroundStyle(source.tint)
                 VStack(alignment: .leading, spacing: Tokens.Spacing.xxs) {
                     Text(source.title)
@@ -400,7 +400,7 @@ struct FileCleanupSheet: View {
             }
         }
         .padding(Tokens.Spacing.l)
-        .frame(width: 600)
+        .frame(width: Tokens.Layout.sheetLarge)
         .confirmationDialog(
             String(localized: "Move \(Formatters.bytes(model.selectedBytes)) to the Trash?", bundle: .strings),
             isPresented: $model.confirming, titleVisibility: .visible
@@ -440,7 +440,7 @@ struct FileCleanupSheet: View {
                 ForEach(model.rows) { row in
                     Toggle(isOn: model.binding(row.path)) {
                         HStack {
-                            VStack(alignment: .leading, spacing: 2) {
+                            VStack(alignment: .leading, spacing: Tokens.Spacing.lineGap) {
                                 Text(row.name).lineLimit(1).truncationMode(.middle)
                                 Text(row.detail)
                                     .font(Tokens.Typography.secondary)

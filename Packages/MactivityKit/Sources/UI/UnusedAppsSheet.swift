@@ -77,7 +77,7 @@ struct UnusedAppsSheet: View {
         VStack(alignment: .leading, spacing: Tokens.Spacing.m) {
             HStack(alignment: .top, spacing: Tokens.Spacing.s) {
                 Image(systemName: "moon.zzz")
-                    .font(.largeTitle)
+                    .font(Tokens.Typography.stateSymbol)
                     .foregroundStyle(.secondary)
                 VStack(alignment: .leading, spacing: Tokens.Spacing.xxs) {
                     Text("Open but unused", bundle: .strings)
@@ -125,7 +125,7 @@ struct UnusedAppsSheet: View {
             }
         }
         .padding(Tokens.Spacing.l)
-        .frame(width: 520)
+        .frame(width: Tokens.Layout.sheetMedium)
         .confirmedActionDialog(services.confirmedAction, presenter: .sheet)
         .onChange(of: services.confirmedAction.isRunning) { was, running in
             if was, !running {
@@ -137,7 +137,7 @@ struct UnusedAppsSheet: View {
     private func row(_ item: UnusedApp) -> some View {
         HStack(spacing: Tokens.Spacing.s) {
             AppIconView(item.app)
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: Tokens.Spacing.lineGap) {
                 Text(item.app.name)
                 Text(Self.lastUsed(item))
                     .font(Tokens.Typography.secondary)

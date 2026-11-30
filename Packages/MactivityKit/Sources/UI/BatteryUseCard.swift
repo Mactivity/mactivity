@@ -63,11 +63,11 @@ struct BatteryUseList: View {
                                 .frame(width: 200, alignment: .leading)
                             GeometryReader { proxy in
                                 Capsule()
-                                    .fill(MetricTab.battery.tint.opacity(0.75))
+                                    .fill(MetricTab.battery.tint.opacity(Tokens.Opacity.bar))
                                     .frame(width: max(2, proxy.size.width * app.value))
                                     .frame(maxHeight: .infinity, alignment: .center)
                             }
-                            .frame(height: 6)
+                            .frame(height: Tokens.Layout.meterBarHeight)
                             Text(watts[app.app.id].map { Formatters.power(milliwatts: $0) } ?? "")
                                 .monospacedDigit()
                                 .foregroundStyle(.secondary)

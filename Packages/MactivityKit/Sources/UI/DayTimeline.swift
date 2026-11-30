@@ -143,15 +143,15 @@ private struct DayEventRow: View {
             // A dot per event, colored by what it was; the thread joining them is the row's
             // background, so it's exactly as tall as the row and never makes it taller.
             Image(systemName: DayEventText.symbol(event.kind))
-                .font(.system(size: 11, weight: .semibold))
+                .font(Tokens.Typography.secondaryEmphasis)
                 .foregroundStyle(DayEventText.tint(event.kind))
                 .frame(width: Self.dot, height: Self.dot)
-                .background(DayEventText.tint(event.kind).opacity(0.15), in: .circle)
+                .background(DayEventText.tint(event.kind).opacity(Tokens.Opacity.wash), in: .circle)
                 .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 3) {
+            VStack(alignment: .leading, spacing: Tokens.Spacing.xxs) {
                 Text(DayEventText.title(event))
                 if !apps.isEmpty {
-                    FlowLayout(spacing: Tokens.Spacing.s, lineSpacing: 2) {
+                    FlowLayout(spacing: Tokens.Spacing.s, lineSpacing: Tokens.Spacing.lineGap) {
                         ForEach(apps) { app in
                             HStack(spacing: Tokens.Spacing.xxs) {
                                 AppIconView(app, size: Tokens.IconSize.small)
@@ -159,8 +159,7 @@ private struct DayEventRow: View {
                             }
                             .font(Tokens.Typography.secondary)
                             .foregroundStyle(.secondary)
-                            .contentShape(.rect)
-                            .onTapGesture { showHistory(app) }
+                            .clickable { showHistory(app) }
                             .help(Text(
                                 "Show \(app.name)’s history",
                                 bundle: .strings,
@@ -170,7 +169,7 @@ private struct DayEventRow: View {
                     }
                 }
             }
-            .padding(.top, 2)
+            .padding(.top, Tokens.Spacing.lineGap)
             .padding(.bottom, isLast ? 0 : Tokens.Spacing.s)
             Spacer(minLength: 0)
         }

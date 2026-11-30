@@ -120,7 +120,7 @@ struct ExternalDrivesCard: View {
             Image(systemName: "externaldrive")
                 .foregroundStyle(.secondary)
                 .frame(width: Tokens.IconSize.row)
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: Tokens.Spacing.lineGap) {
                 Text(drive.name).lineLimit(1)
                 Text(Self.details(drive))
                     .font(Tokens.Typography.secondary)
@@ -129,7 +129,7 @@ struct ExternalDrivesCard: View {
                     .truncationMode(.middle)
             }
             Spacer(minLength: Tokens.Spacing.s)
-            VStack(alignment: .trailing, spacing: 2) {
+            VStack(alignment: .trailing, spacing: Tokens.Spacing.lineGap) {
                 Text(DriveSpaceText.line(drive.space))
                     .monospacedDigit()
                     .foregroundStyle(.secondary)
@@ -232,7 +232,7 @@ struct NetworkDrivesCard: View {
             Image(systemName: "externaldrive.connected.to.line.below")
                 .foregroundStyle(.secondary)
                 .frame(width: Tokens.IconSize.row)
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: Tokens.Spacing.lineGap) {
                 Text(drive.name).lineLimit(1)
                 Text(([drive.server, drive.kind.title].compactMap(\.self)).joined(separator: " · "))
                     .font(Tokens.Typography.secondary)
@@ -247,7 +247,7 @@ struct NetworkDrivesCard: View {
                     .monospacedDigit()
                     .foregroundStyle(.secondary)
             case let .notResponding(lastKnown):
-                VStack(alignment: .trailing, spacing: 2) {
+                VStack(alignment: .trailing, spacing: Tokens.Spacing.lineGap) {
                     Text("Not responding", bundle: .strings, comment: "A network drive that doesn't answer")
                         .foregroundStyle(Tokens.Colors.strainLabel)
                     if let lastKnown {

@@ -88,6 +88,16 @@ public enum Tokens {
 
         /// Alert threshold rule lines. Amber, never red.
         public static let threshold = Color.orange
+
+        /// A battery that needs charging, as macOS draws its own. For fills and symbols; words
+        /// take `alarmLabel`.
+        public static let lowBattery = Color.red
+        /// The dot of a recording in progress, as everywhere on macOS.
+        public static let recording = Color.red
+        /// A note pinned to a history chart: its rule and its symbol.
+        public static let note = Color.purple
+        /// Sleep and what keeps the Mac awake.
+        public static let sleep = Color.indigo
     }
 
     // MARK: Type
@@ -184,6 +194,29 @@ public enum Tokens {
         public static let featureSymbol = Font.title3
         /// Small glyphs between items: a breadcrumb's chevrons.
         public static let separatorGlyph = Font.caption2
+
+        /// The symbol that leads a sheet or an empty, loading or finished state. 26 pt on macOS.
+        public static var stateSymbol: Font {
+            scaled(.largeTitle, size: 26)
+        }
+
+        /// A section's title inside a sheet or a tour step. 15 pt semibold on macOS.
+        public static var sectionTitle: Font {
+            scaled(.title3.weight(.semibold), size: 15, weight: .semibold)
+        }
+
+        /// A glyph or a word that has to stand out at the secondary size.
+        public static var secondaryEmphasis: Font {
+            scaled(.subheadline.weight(.semibold), size: 11, weight: .semibold)
+        }
+
+        /// A badge's glyph and a row's disclosure chevron. 10 pt semibold on macOS.
+        public static var badge: Font {
+            scaled(.caption.weight(.semibold), size: 10, weight: .semibold)
+        }
+
+        /// The one large symbol on a floating panel (Clean Keyboard).
+        public static let hudSymbol = Font.system(size: 56, weight: .light)
     }
 
     // MARK: Space
@@ -207,6 +240,9 @@ public enum Tokens {
 
         /// Between a row's title and the line under it.
         public static let lineGap: CGFloat = 2
+        /// A capsule tag's padding around its word.
+        public static let tagHorizontal: CGFloat = 6
+        public static let tagVertical: CGFloat = 1
     }
 
     // MARK: Shape
@@ -222,12 +258,58 @@ public enum Tokens {
         public static let sparklineTrack: CGFloat = 6
         /// History strip bars.
         public static let historyBar: CGFloat = 1.5
+        /// A calendar cell, a legend swatch.
+        public static let cell: CGFloat = 2
+        /// A small mark: a meter's segment, a palette swatch, a chart bar's clip.
+        public static let mark: CGFloat = 3
+        /// The highlight behind a hovered or selected row.
+        public static let selection: CGFloat = 6
+        /// An inset panel or a lifted row inside a card.
+        public static let control: CGFloat = 8
+        /// A floating glass panel (Quick Search).
+        public static let floatingPanel: CGFloat = 16
+        /// A larger floating panel that covers the screen's middle (Clean Keyboard).
+        public static let hud: CGFloat = 24
     }
 
     public enum Shapes {
         /// Cards follow the container's corner style, never tighter than `Radius.card`.
         public static let card = ConcentricRectangle(corners: .concentric(minimum: .fixed(Radius.card)), isUniform: true)
         public static let tag = Capsule()
+    }
+
+    // MARK: Opacity
+
+    /// How strongly a tint or the label color is drawn. One scale, so tracks, washes and bars
+    /// match from card to card.
+    public enum Opacity {
+        /// The empty track behind a meter or a ribbon.
+        public static let track: Double = 0.08
+        /// A tinted fill behind content: a glyph's circle, a banner.
+        public static let wash: Double = 0.15
+        /// A faint second series, a grid stroke.
+        public static let soft: Double = 0.25
+        /// A marker line over a chart: now, a note.
+        public static let marker: Double = 0.6
+        /// A meter's filled bar.
+        public static let bar: Double = 0.75
+        /// A solid event on a ribbon.
+        public static let solid: Double = 0.85
+    }
+
+    // MARK: Elevation
+
+    /// Shadows are for what floats above the page while it is being moved or previewed.
+    /// Cards never cast one (spec 10.1, principle 3).
+    public struct Elevation: Sendable {
+        public let opacity: Double
+        public let radius: CGFloat
+        public let y: CGFloat
+
+        /// A row lifted out of its list while dragged.
+        public static let dragged = Elevation(opacity: 0.22, radius: 10, y: 4)
+        /// A card previewed above the page.
+        public static let overlay = Elevation(opacity: 0.25, radius: 16, y: 8)
     }
 
     // MARK: Material
@@ -245,6 +327,11 @@ public enum Tokens {
         /// Capsule tags (runtime) on top of a card.
         public static var tag: some ShapeStyle {
             .fill.tertiary
+        }
+
+        /// Behind a clickable row while the pointer is over it.
+        public static var hover: some ShapeStyle {
+            .fill.quaternary
         }
     }
 
@@ -350,6 +437,14 @@ public enum Tokens {
         /// Legend rows before the rest fold into "Other".
         public static let donutTopRows = 4
         public static let onboardingWidth: CGFloat = 480
+        /// Sheets come in three widths, so they line up from one to the next.
+        public static let sheetSmall: CGFloat = 420
+        public static let sheetMedium: CGFloat = 560
+        public static let sheetLarge: CGFloat = 640
+        /// A meter row in a card: the app's name, a thin bar, the figure.
+        public static let meterNameWidth: CGFloat = 180
+        public static let meterBarHeight: CGFloat = 6
+        public static let meterValueWidth: CGFloat = 80
         /// The output-device menu in a Volume tab row.
         public static let audioDevicePickerWidth: CGFloat = 170
         /// The same menu in the menu bar window, where the app's name comes first.
@@ -361,115 +456,17 @@ public enum Tokens {
         /// Onboarding stays on a laptop screen in any language; its features scroll past this.
         public static let onboardingMaxHeight: CGFloat = 680
     }
-
-    // MARK: Menu bar item
-
-    /// The small displays in the menu bar (spec 4.1). Point sizes, drawn into a template image.
-    public enum MenuBarItem {
-        /// `NSStatusBar.system.thickness`. A taller image would be scaled down and blur.
-        public static let height: CGFloat = 22
-        /// The pulse glyph before a figure, graph, or stacked display.
-        public static let glyph = "waveform.path.ecg"
-        public static let strainGlyph = "exclamationmark.triangle.fill"
-        public static let glyphSize: CGFloat = 12
-        public static let glyphWeight = NSFont.Weight.semibold
-        /// The glyph's slot, so swapping to the warning sign under strain keeps the width.
-        public static let glyphWidth: CGFloat = 15
-        /// Clear space at each end, so antialiased edges aren't clipped.
-        public static let horizontalInset: CGFloat = 1
-        /// Figure mode: the menu bar's own text size.
-        public static let figureSize: CGFloat = 13
-        public static let figureWeight = NSFont.Weight.medium
-        /// Stacked mode: a tiny uppercase label centered above each value.
-        public static let labelSize: CGFloat = 8.5
-        public static let labelWeight = NSFont.Weight.semibold
-        public static let valueSize: CGFloat = 12
-        public static let valueWeight = NSFont.Weight.medium
-        /// Label and value rows; together they make `height`.
-        public static let labelRow: CGFloat = 8
-        public static let valueRow: CGFloat = 14
-        /// Template images carry alpha only; the menu bar tints them. Labels read as secondary.
-        public static let labelOpacity: Double = 0.6
-        /// A column with two values (network both ways): two rows of `lineRow`, in place of label
-        /// and value, together `height`.
-        public static let lineSize: CGFloat = 9.5
-        public static let lineRow: CGFloat = 11
-        public static let columnSpacing: CGFloat = 5
-        /// Between the glyph and what follows.
-        public static let glyphSpacing: CGFloat = 4
-        /// Graph mode: one bar per recent sample, oldest on the left.
-        public static let barCount = 14
-        public static let barWidth: CGFloat = 2
-        public static let barGap: CGFloat = 1
-        public static let barHeight: CGFloat = 16
-        /// An empty sample still shows a stub, so the graph's baseline stays visible.
-        public static let barMinimum: CGFloat = 1
-        /// Settings preview: a strip that looks like a piece of the menu bar.
-        public static let previewPadding: CGFloat = 10
-        public static let previewHeight: CGFloat = 24
-    }
-
-    // MARK: Motion
-
-    /// Numbers tick; nothing else moves (spec 10.1, principle 6).
-    public enum Motion {
-        public static let figure = Animation.snappy(duration: 0.35)
-        /// A live figure's once-a-second digit roll (`FigureText`, D-053).
-        public static let tick = Animation.easeOut(duration: 0.15)
-
-        /// `figure`, or none with Reduce Motion on: a scroll jumps rather than glides (D-221).
-        public static func figure(reduced: Bool) -> Animation? {
-            reduced ? nil : figure
-        }
-    }
-
-    // MARK: Sidebar symbols
-
-    public enum SidebarTint {
-        public static let overview = Color.blue
-        public static let checkup = Color.green
-        // Metrics: also their charts' colors (D-057), in the palette from Settings → Customize
-        // (D-240).
-        public static var cpu: Color {
-            Customization.shared.palette.color(.cpu)
-        }
-
-        public static var memory: Color {
-            Customization.shared.palette.color(.memory)
-        }
-
-        public static var disk: Color {
-            Customization.shared.palette.color(.disk)
-        }
-
-        public static var network: Color {
-            Customization.shared.palette.color(.network)
-        }
-
-        public static var gpu: Color {
-            Customization.shared.palette.color(.gpu)
-        }
-
-        public static var battery: Color {
-            Customization.shared.palette.color(.battery)
-        }
-
-        public static let projects = Color.brown
-        public static let agents = Color.orange
-        public static let storage = Color.mint
-        public static let startup = Color.cyan
-        public static let security = Color.teal
-        public static let volume = Color.pink
-        public static let devices = Color.indigo
-        public static let alerts = Color.red
-        public static let history = Color.indigo
-    }
 }
 
 extension View {
     /// A content card: solid grouped surface, card padding, container-concentric corners.
     public func cardStyle() -> some View {
         modifier(CardStyle())
+    }
+
+    /// The shadow of something lifted above the page.
+    public func elevation(_ level: Tokens.Elevation) -> some View {
+        shadow(color: .black.opacity(level.opacity), radius: level.radius, y: level.y)
     }
 }
 

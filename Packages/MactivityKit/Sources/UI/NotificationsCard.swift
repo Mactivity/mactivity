@@ -167,7 +167,7 @@ struct NotificationsCard: View {
             GeometryReader { proxy in
                 ForEach([0, 6, 12, 18], id: \.self) { hour in
                     Text(NotificationText.hour(hour))
-                        .font(.caption2)
+                        .font(Tokens.Typography.caption)
                         .foregroundStyle(.secondary)
                         .lineLimit(1)
                         .fixedSize()

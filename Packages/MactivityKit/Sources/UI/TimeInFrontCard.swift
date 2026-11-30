@@ -23,18 +23,18 @@ struct TimeInFrontCard: View {
                     AppIconView(app.app, size: Tokens.IconSize.small)
                     Text(app.app.name)
                         .lineLimit(1)
-                        .frame(width: 180, alignment: .leading)
+                        .frame(width: Tokens.Layout.meterNameWidth, alignment: .leading)
                     GeometryReader { proxy in
                         Capsule()
-                            .fill(Color.accentColor.opacity(0.7))
+                            .fill(Color.accentColor.opacity(Tokens.Opacity.bar))
                             .frame(width: max(2, proxy.size.width * (longest > 0 ? app.value / longest : 0)))
                             .frame(maxHeight: .infinity, alignment: .center)
                     }
-                    .frame(height: 6)
+                    .frame(height: Tokens.Layout.meterBarHeight)
                     Text(Self.duration(app.value))
                         .monospacedDigit()
                         .foregroundStyle(.secondary)
-                        .frame(width: 80, alignment: .trailing)
+                        .frame(width: Tokens.Layout.meterValueWidth, alignment: .trailing)
                 }
             }
         }
@@ -89,7 +89,7 @@ struct CrashesCard: View {
                     Image(systemName: "exclamationmark.triangle.fill")
                         .foregroundStyle(Tokens.Colors.strain)
                     Text(app.name)
-                        .frame(width: 180, alignment: .leading)
+                        .frame(width: Tokens.Layout.meterNameWidth, alignment: .leading)
                     Text(Self.counts(crashes: app.crashes, hangs: app.hangs))
                         .foregroundStyle(.secondary)
                     Spacer()

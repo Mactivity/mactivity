@@ -89,9 +89,7 @@ struct HotspotCard: View {
                             Spacer()
                             Text(Formatters.bytes(usage.bytes)).monospacedDigit().foregroundStyle(.secondary)
                         }
-                        .contentShape(.rect)
-                        .onTapGesture { openApp(usage.app) }
-                        .accessibilityAddTraits(.isButton)
+                        .clickable { openApp(usage.app) }
                         .help(Text(
                             "Show \(usage.app.name)’s history",
                             bundle: .strings,

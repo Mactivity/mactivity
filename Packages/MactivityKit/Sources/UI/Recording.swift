@@ -169,7 +169,7 @@ struct RecordingIndicator: View {
                         Text(Formatters.duration(.seconds(max(0, context.date.timeIntervalSince(startedAt)))))
                             .monospacedDigit()
                     } icon: {
-                        Image(systemName: "record.circle.fill").foregroundStyle(.red)
+                        Image(systemName: "record.circle.fill").foregroundStyle(Tokens.Colors.recording)
                     }
                     .labelStyle(.titleAndIcon)
                 }

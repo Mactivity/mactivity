@@ -79,7 +79,7 @@ struct YearCalendarCard: View {
                 let path = Path(roundedRect: rect, cornerRadius: rect.width * 0.2)
                 context.fill(path, with: .color(fill(values[cell.day], maximum: maximum)))
                 if contrast == .increased {
-                    context.stroke(path, with: .color(.primary.opacity(0.25)), lineWidth: 0.5)
+                    context.stroke(path, with: .color(.primary.opacity(Tokens.Opacity.soft)), lineWidth: 0.5)
                 }
                 if cell.day == selected {
                     context.stroke(path, with: .color(.primary), lineWidth: 1.5)
@@ -135,11 +135,11 @@ struct YearCalendarCard: View {
     }
 
     private var legend: some View {
-        HStack(spacing: 3) {
+        HStack(spacing: Tokens.Spacing.xxs) {
             Spacer()
             Text("Less", bundle: .strings, comment: "Year calendar legend: lighter squares")
             ForEach(1 ... 4, id: \.self) { level in
-                RoundedRectangle(cornerRadius: 2)
+                RoundedRectangle(cornerRadius: Tokens.Radius.cell)
                     .fill(choice.tint.opacity(Self.opacity(level: level)))
                     .frame(width: 10, height: 10)
             }
