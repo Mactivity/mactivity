@@ -297,7 +297,10 @@
   const main = el("div", "rw-main");
   const bar = el("header", "rw-toolbar");
   const content = el("div", "rw-content");
+  // A scrolling area has to be reachable by keyboard, and a focusable area needs a name.
   content.tabIndex = 0;
+  content.setAttribute("role", "region");
+  content.setAttribute("aria-label", "Mactivity window");
   content.setAttribute("aria-live", "off");
   main.append(bar, content);
   win.append(side, main);
@@ -325,6 +328,7 @@
       for (const range of ["12 h", "24 h", "7 d", "30 d", "90 d", "1 y"]) {
         const b = el("button", range === state.range ? "on" : "", range);
         b.type = "button";
+        b.setAttribute("aria-pressed", String(range === state.range));
         b.addEventListener("click", () => { state.range = range; render(); });
         seg.append(b);
       }
@@ -336,6 +340,7 @@
       for (const [tab, label] of [["recent", "Recent"], ["rules", "Rules"]]) {
         const b = el("button", tab === state.alertsTab ? "on" : "", label);
         b.type = "button";
+        b.setAttribute("aria-pressed", String(tab === state.alertsTab));
         b.addEventListener("click", () => { state.alertsTab = tab; render(); });
         seg.append(b);
       }
@@ -582,6 +587,7 @@
         for (const [span, label] of [["now", "Now"], ["today", "Today"], ["week", "7 days"]]) {
           const b = el("button", state.batterySpan === span ? "on" : "", label);
           b.type = "button";
+          b.setAttribute("aria-pressed", String(state.batterySpan === span));
           b.addEventListener("click", () => { state.batterySpan = span; render(); });
           seg.append(b);
         }
@@ -1291,7 +1297,27 @@
     toast.timer = setTimeout(() => { state.toast = ""; render(); }, 3500);
   }
 
+  // Every render rebuilds the toolbar and the page, which would drop keyboard focus to the top of
+  // the document. Focus goes back to the control in the same place, into a sheet or menu that just
+  // opened, or back to the control that opened one that just closed.
+  const focusable = () => [...win.querySelectorAll("button, input, select, .rw-content")];
+  const overlay = () => content.querySelector(".rw-sheet, .rw-menu");
+  let opener = -1;
   function render() {
+    const hadFocus = win.contains(document.activeElement);
+    const at = hadFocus ? focusable().indexOf(document.activeElement) : -1;
+    const wasOpen = Boolean(overlay());
+    build();
+    const sheet = overlay();
+    if (sheet && !wasOpen) opener = at;
+    if (!hadFocus || win.contains(document.activeElement)) return;
+    const list = focusable();
+    let target = list[at];
+    if (sheet && !sheet.contains(target)) target = sheet.querySelector("button, input");
+    else if (!sheet && wasOpen) target = list[opener];
+    (target || content).focus({ preventScroll: true });
+  }
+  function build() {
     for (const b of side.querySelectorAll(".rw-item")) {
       const on = b.dataset.key === state.selection;
       b.classList.toggle("on", on);
@@ -1349,6 +1375,14 @@
   win.addEventListener("pointerdown", () => { pressing = true; keyboard = false; });
   addEventListener("pointerup", () => { pressing = false; });
   addEventListener("keydown", (event) => { if (event.key === "Tab") keyboard = true; });
+  // Escape closes whatever is open: a sheet, a confirmation, the Clean Up menu.
+  win.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !(state.sheet || state.confirm || state.cleanupMenu)) return;
+    state.sheet = null;
+    state.confirm = null;
+    state.cleanupMenu = false;
+    render();
+  });
   // ⌃⌥M opens Quick Search, as in the app, while the demo is on screen.
   addEventListener("keydown", (event) => {
     if (event.ctrlKey && event.altKey && event.code === "KeyM" && visible) {

@@ -8,8 +8,8 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script><script src="/replica.js" defer></script><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Mactivity","url":"https://mactivity.app/","image":"https://mactivity.app/og.png","description":"A Mac system monitor that groups every process under its app, keeps a year of history, explains why your Mac is slow, and lives in the menu bar.","applicationCategory":"UtilitiesApplication","operatingSystem":"macOS 26 or later, Apple silicon","downloadUrl":"https://mactivity.app/download","inLanguage":["en","de","es","fr","it","ja","ko","nl","pt-BR","zh-Hans","zh-Hant"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","url":"https://mactivity.app/download"},"isAccessibleForFree":true,"license":"https://opensource.org/license/mit","publisher":{"@type":"Organization","name":"Mactivity","url":"https://mactivity.app/","logo":"https://mactivity.app/icons/icon-512.png"}}</script></head>
 <body>
-<nav><a class="brand" href="/"><img src="/icons/mark-96.png" alt="">Mactivity</a><div class="links"><a href="#tour">Tour</a><a href="#features">Features</a><a href="/roadmap">Roadmap</a><a href="/changelog">Changelog</a><a href="/privacy">Privacy</a><a class="cta" href="/download">Download</a></div></nav>
-<main>
+<a class="skip" href="#main">Skip to content</a><nav aria-label="Main"><a class="brand" href="/"><img src="/icons/mark-96.png" alt="">Mactivity</a><div class="links"><a href="#tour">Tour</a><a href="#features">Features</a><a href="/roadmap">Roadmap</a><a href="/changelog">Changelog</a><a href="/privacy">Privacy</a><a class="cta" href="/download">Download</a></div></nav>
+<main id="main">
 
 <section class="hero">
 <div class="hero-title"><img class="app-icon" src="/icons/icon-512.png" alt="Mactivity app icon" width="128" height="128">
@@ -123,24 +123,24 @@
 <section class="band side">
 <div class="center"><p class="eyebrow">Mactivity next to Activity Monitor</p><h2>What the built-in tool leaves out.</h2></div>
 <table class="compare">
-<thead><tr><th></th><th>Activity Monitor</th><th>Mactivity</th></tr></thead>
+<thead><tr><th scope="col"><span class="visually-hidden">Feature</span></th><th scope="col">Activity Monitor</th><th scope="col">Mactivity</th></tr></thead>
 <tbody>
-<tr><td>Processes grouped under their app</td><td>—</td><td>✓</td></tr>
-<tr><td>History</td><td>While it's open</td><td>A year</td></tr>
-<tr><td>Warns you about a runaway app</td><td>—</td><td>✓</td></tr>
-<tr><td>Live stats in the menu bar</td><td>Dock icon only</td><td>Four displays</td></tr>
-<tr><td>Network speed per app</td><td>Totals only</td><td>✓</td></tr>
-<tr><td>Temperatures, fans, peripheral batteries</td><td>—</td><td>✓</td></tr>
-<tr><td>Dev servers, ports, and Docker</td><td>—</td><td>✓</td></tr>
-<tr><td>Disk map, login items, per-app volume</td><td>—</td><td>✓</td></tr>
-<tr><td>Battery use by app, like on iPhone</td><td>Energy only</td><td>✓</td></tr>
-<tr><td>Uninstall apps with their leftovers</td><td>—</td><td>✓</td></tr>
-<tr><td>Free space from Messages, backups, and Downloads</td><td>—</td><td>✓</td></tr>
-<tr><td>A list of what's worth doing</td><td>—</td><td>Checkup</td></tr>
-<tr><td>Why the Mac is slow, in plain words</td><td>—</td><td>One click</td></tr>
-<tr><td>Data used on your iPhone's hotspot</td><td>—</td><td>Per app, with alerts</td></tr>
-<tr><td>Displays, ports, and what's plugged in</td><td>—</td><td>✓</td></tr>
-<tr><td>Which ports other devices can reach</td><td>—</td><td>By app, with the firewall</td></tr>
+<tr><th scope="row">Processes grouped under their app</th><td><span aria-hidden="true">—</span><span class="visually-hidden">No</span></td><td><span aria-hidden="true">✓</span><span class="visually-hidden">Yes</span></td></tr>
+<tr><th scope="row">History</th><td>While it's open</td><td>A year</td></tr>
+<tr><th scope="row">Warns you about a runaway app</th><td><span aria-hidden="true">—</span><span class="visually-hidden">No</span></td><td><span aria-hidden="true">✓</span><span class="visually-hidden">Yes</span></td></tr>
+<tr><th scope="row">Live stats in the menu bar</th><td>Dock icon only</td><td>Four displays</td></tr>
+<tr><th scope="row">Network speed per app</th><td>Totals only</td><td><span aria-hidden="true">✓</span><span class="visually-hidden">Yes</span></td></tr>
+<tr><th scope="row">Temperatures, fans, peripheral batteries</th><td><span aria-hidden="true">—</span><span class="visually-hidden">No</span></td><td><span aria-hidden="true">✓</span><span class="visually-hidden">Yes</span></td></tr>
+<tr><th scope="row">Dev servers, ports, and Docker</th><td><span aria-hidden="true">—</span><span class="visually-hidden">No</span></td><td><span aria-hidden="true">✓</span><span class="visually-hidden">Yes</span></td></tr>
+<tr><th scope="row">Disk map, login items, per-app volume</th><td><span aria-hidden="true">—</span><span class="visually-hidden">No</span></td><td><span aria-hidden="true">✓</span><span class="visually-hidden">Yes</span></td></tr>
+<tr><th scope="row">Battery use by app, like on iPhone</th><td>Energy only</td><td><span aria-hidden="true">✓</span><span class="visually-hidden">Yes</span></td></tr>
+<tr><th scope="row">Uninstall apps with their leftovers</th><td><span aria-hidden="true">—</span><span class="visually-hidden">No</span></td><td><span aria-hidden="true">✓</span><span class="visually-hidden">Yes</span></td></tr>
+<tr><th scope="row">Free space from Messages, backups, and Downloads</th><td><span aria-hidden="true">—</span><span class="visually-hidden">No</span></td><td><span aria-hidden="true">✓</span><span class="visually-hidden">Yes</span></td></tr>
+<tr><th scope="row">A list of what's worth doing</th><td><span aria-hidden="true">—</span><span class="visually-hidden">No</span></td><td>Checkup</td></tr>
+<tr><th scope="row">Why the Mac is slow, in plain words</th><td><span aria-hidden="true">—</span><span class="visually-hidden">No</span></td><td>One click</td></tr>
+<tr><th scope="row">Data used on your iPhone's hotspot</th><td><span aria-hidden="true">—</span><span class="visually-hidden">No</span></td><td>Per app, with alerts</td></tr>
+<tr><th scope="row">Displays, ports, and what's plugged in</th><td><span aria-hidden="true">—</span><span class="visually-hidden">No</span></td><td><span aria-hidden="true">✓</span><span class="visually-hidden">Yes</span></td></tr>
+<tr><th scope="row">Which ports other devices can reach</th><td><span aria-hidden="true">—</span><span class="visually-hidden">No</span></td><td>By app, with the firewall</td></tr>
 </tbody></table>
 </section>
 
@@ -159,7 +159,7 @@
 </section>
 
 <section class="band privacy">
-<div class="big">Your activity stays with you.</div>
+<h2 class="big">Your activity stays with you.</h2>
 <p class="lead center">On its own, Mactivity only ever asks the internet one thing: is there an update. It looks up a host name, or has Homebrew check your packages for known vulnerabilities, only if you switch that on. There are no analytics, no accounts and no crash reporters.</p>
 <a class="button secondary" href="/privacy">See exactly what’s sent</a>
 </section>

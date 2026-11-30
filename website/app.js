@@ -279,7 +279,8 @@
           if (key !== "memory") app[key] = walk(app[key], spec.step, 0.05, spec.max);
         }
       }
-      if (!hovering) render();
+      // …and under the keyboard: rebuilding the rows would drop focus from the one you are on.
+      if (!hovering && !list.contains(document.activeElement)) render();
     });
     render();
   }
@@ -321,7 +322,10 @@
         return row;
       }));
     }
+    // Where focus was when the sheet opened, to hand it back on Cancel or Escape.
+    let asker = null;
     function ask(list) {
+      asker = document.activeElement;
       pending = list;
       const total = list.reduce((m, s) => m + s.memory, 0);
       $(".pd-sheet-title", sheet).textContent = list.length === 1 ? `Stop “${list[0].name}”?` : `Stop ${list.length} idle dev servers?`;
@@ -334,8 +338,11 @@
       const total = pending.reduce((m, s) => m + s.memory, 0);
       const freed = ports(pending);
       running = running.filter((s) => !names.includes(s.name));
+      const hadFocus = sheet.contains(document.activeElement);
       sheet.hidden = true;
       render();
+      // The button that asked is gone with its row: focus moves to what is left to do.
+      if (hadFocus) ($(".pd-stop", body) || $(".pd-reset", root)).focus();
       toast.textContent = `${names.length === 1 ? `${names[0]} stopped` : `${names.length} servers stopped`}. ${total} MB and ${freed.includes(",") ? "ports" : "port"} ${freed} are free.`;
       toast.hidden = false;
       clearTimeout(toastTimer);
@@ -343,7 +350,13 @@
     }
     $(".pd-stop-idle", root).addEventListener("click", () => ask(running.filter((s) => s.idle)));
     $(".pd-confirm", sheet).addEventListener("click", confirmStop);
-    $(".pd-cancel", sheet).addEventListener("click", () => { sheet.hidden = true; });
+    function cancel() {
+      const hadFocus = sheet.contains(document.activeElement);
+      sheet.hidden = true;
+      if (hadFocus && asker && asker.isConnected) asker.focus();
+    }
+    $(".pd-cancel", sheet).addEventListener("click", cancel);
+    sheet.addEventListener("keydown", (event) => { if (event.key === "Escape") cancel(); });
     $(".pd-reset", root).addEventListener("click", () => { running = servers.map((s) => ({ ...s })); toast.hidden = true; render(); });
     render();
   }
