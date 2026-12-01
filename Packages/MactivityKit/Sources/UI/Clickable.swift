@@ -47,6 +47,8 @@ private struct Clickable: ViewModifier {
                 return .handled
             }
             .pointerStyle(.link)
+            // One button for VoiceOver, not one per label in the row.
+            .accessibilityElement(children: .combine)
             .accessibilityAddTraits(.isButton)
             .accessibilityAction(.default, action)
     }
