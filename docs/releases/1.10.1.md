@@ -1,0 +1,5 @@
+- **Charts from the keyboard:** on History, the arrow keys move along the history strip and around the year calendar, and Escape lets go of a pinned moment. On Storage, the arrow keys walk the map, Return zooms into a folder and Escape zooms back out.
+- **Rows that open something look like it:** a row you can click, such as a top app on History or a line in the checkup, highlights under the pointer and shows the link pointer.
+- **Better with VoiceOver:** each of those rows is read as one button with its whole line, not as a string of separate labels.
+- **Red warnings you can read in light mode:** red words are darker on light backgrounds. Dark mode is unchanged.
+- **Figures no longer cut short:** an app's history shows whole hours when the In front tile is narrow, and the storage map leaves out the file count when its centre is too small to show it whole.

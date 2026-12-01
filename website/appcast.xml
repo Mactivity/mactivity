@@ -6,6 +6,16 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <link>https://mactivity.app/appcast.xml</link>
     <language>en</language>
     <item>
+      <title>Mactivity 1.10.1</title>
+      <pubDate>Tue, 01 Dec 2026 10:52:47 -0600</pubDate>
+      <sparkle:version>38</sparkle:version>
+      <sparkle:shortVersionString>1.10.1</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<ul><li><b>Charts from the keyboard:</b> on History, the arrow keys move along the history strip and around the year calendar, and Escape lets go of a pinned moment. On Storage, the arrow keys walk the map, Return zooms into a folder and Escape zooms back out.</li><li><b>Rows that open something look like it:</b> a row you can click, such as a top app on History or a line in the checkup, highlights under the pointer and shows the link pointer.</li><li><b>Better with VoiceOver:</b> each of those rows is read as one button with its whole line, not as a string of separate labels.</li><li><b>Red warnings you can read in light mode:</b> red words are darker on light backgrounds. Dark mode is unchanged.</li><li><b>Figures no longer cut short:</b> an app's history shows whole hours when the In front tile is narrow, and the storage map leaves out the file count when its centre is too small to show it whole.</li></ul>]]></description>
+      <enclosure url="https://mactivity.app/download/Mactivity-1.10.1.dmg" type="application/octet-stream"
+        sparkle:edSignature="BGtb4DuYdG5l+rA/Pawb5baQ3DCyav5BQLsp0r0O/Bfs7p/W3vswaaMI2qUS87Z27YWxPstgOssqawkQRLPHDA==" length="16530085"/>
+    </item>
+    <item>
       <title>Mactivity 1.10.0</title>
       <pubDate>Tue, 24 Nov 2026 15:06:58 -0600</pubDate>
       <sparkle:version>37</sparkle:version>
@@ -346,6 +356,6 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     </item>
   </channel>
 </rss><!-- sparkle-signatures:
-edSignature: Gz/u8EVLrDFC7uGV9Z8xjz6nP2GtOnt2poSJ9RyWxEqMlKtCczavjGFG1ifnPiP71kbgIRToFS1394HHzt9nBQ==
-length: 76566
+edSignature: zzgvLcm+USh8z75wpmjsSykT17Sgq5nBi8v3vqNWzs1F6fsxbt2VwZmzLzSIPWJTiLcgll0eECihojkBIg8/CQ==
+length: 78084
 -->
