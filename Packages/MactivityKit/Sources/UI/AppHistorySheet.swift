@@ -212,6 +212,7 @@ struct AppHistorySheet: View {
             HStack(spacing: Tokens.Spacing.s) {
                 tile(
                     String(localized: "In front", bundle: .strings), ReportText.hours(loaded.frontSeconds),
+                    short: ReportText.shortHours(loaded.frontSeconds),
                     note: loaded.launch.map { String(
                         localized: "Opens in \(Formatters.seconds($0))",
                         bundle: .strings,
@@ -262,11 +263,18 @@ struct AppHistorySheet: View {
         }
     }
 
-    private func tile(_ title: String, _ value: String, note: String? = nil) -> some View {
+    /// `short` is the figure to show when the tile is too narrow for `value`, so it is never cut to "43h 1…".
+    private func tile(_ title: String, _ value: String, short: String? = nil, note: String? = nil) -> some View {
         VStack(alignment: .leading, spacing: Tokens.Spacing.lineGap) {
             Text(title).font(Tokens.Typography.secondary).foregroundStyle(.secondary)
             // The same figure style as Your week's tiles.
-            Text(value).font(Tokens.Typography.headline).monospacedDigit().lineLimit(1)
+            ViewThatFits(in: .horizontal) {
+                Text(value)
+                if let short {
+                    Text(short)
+                }
+            }
+            .font(Tokens.Typography.headline).monospacedDigit().lineLimit(1)
             Text(note ?? " ").font(Tokens.Typography.secondary).foregroundStyle(.secondary).lineLimit(1)
         }
         .frame(maxWidth: .infinity, alignment: .leading)

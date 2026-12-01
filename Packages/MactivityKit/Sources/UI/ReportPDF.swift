@@ -109,6 +109,11 @@ enum ReportText {
     static func hours(_ seconds: Double) -> String {
         Duration.seconds(seconds).formatted(.units(allowed: [.hours, .minutes], width: .narrow, maximumUnitCount: 2))
     }
+
+    /// "43h" (or "12m" under an hour): the largest unit alone, for a place too narrow for "43h 12m".
+    static func shortHours(_ seconds: Double) -> String {
+        Duration.seconds(seconds).formatted(.units(allowed: [.hours, .minutes], width: .narrow, maximumUnitCount: 1))
+    }
 }
 
 private struct ReportFrame<Content: View>: View {

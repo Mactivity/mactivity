@@ -278,6 +278,12 @@ struct NewFeaturesRenderTests {
             name: "app-history",
             size: CGSize(width: 780, height: 700)
         )
+        // At the sheet's smallest size the tiles are narrow: "In front" drops its minutes rather than being cut.
+        try await write(
+            AppHistorySheet(services: services, model: services.appHistory),
+            name: "app-history-narrow",
+            size: CGSize(width: 640, height: 460)
+        )
     }
 
     @Test("Quick Search")

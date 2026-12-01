@@ -113,15 +113,12 @@ struct StorageSunburst: View {
                 }
                 figure(hovered.size)
                 if detail, let focus = model.focus {
-                    Text(String(
+                    detailLine(String(
                         localized: "storage.shareOfFolder",
                         defaultValue: "\(StorageText.share(hovered.size, of: focus.size)) of \(focus.name)",
                         bundle: .strings,
                         comment: "Sunburst center: the hovered slice's share of the focused folder, e.g. 12% of Library"
                     ))
-                    .font(Tokens.Typography.secondary)
-                    .foregroundStyle(.secondary)
-                    .lineLimit(1)
                 }
             } else if let focus = model.focus {
                 if showsTitle {
@@ -132,14 +129,24 @@ struct StorageSunburst: View {
                 }
                 figure(focus.size)
                 if detail {
-                    Text(StorageText.files(focus.fileCount))
-                        .font(Tokens.Typography.secondary)
-                        .foregroundStyle(.secondary)
-                        .monospacedDigit()
-                        .lineLimit(1)
+                    detailLine(StorageText.files(focus.fileCount))
                 }
             }
         }
+    }
+
+    /// The line under the figure, whole or not at all: in the secondary size, in the caption size
+    /// when the hole is too narrow for that, and left out rather than cut to "1,325,865 f…".
+    private func detailLine(_ text: String) -> some View {
+        ViewThatFits(in: .horizontal) {
+            Text(text).font(Tokens.Typography.secondary)
+            Text(text).font(Tokens.Typography.caption)
+            // A real view of no size: `EmptyView` adds no choice at all, and the caption would be cut instead.
+            Color.clear.frame(width: .zero, height: .zero)
+        }
+        .foregroundStyle(.secondary)
+        .monospacedDigit()
+        .lineLimit(1)
     }
 
     /// The size in the center: the large figure, or a smaller font when the chart is small.

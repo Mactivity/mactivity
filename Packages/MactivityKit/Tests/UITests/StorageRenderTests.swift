@@ -64,6 +64,11 @@ struct StorageRenderTests {
         try await write(model(), name: "storage-map")
     }
 
+    @Test("Map tab in a small window: the line under the size is whole or left out, never cut short")
+    func smallMap() async throws {
+        try await write(model(), name: "storage-map-small", size: CGSize(width: 700, height: 520))
+    }
+
     @Test("Map tab zoomed into Library and hovering DerivedData, with the Full Disk Access explainer")
     func zoomedWithExplainer() async throws {
         let model = await model(access: .denied)
