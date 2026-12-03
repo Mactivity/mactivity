@@ -4,6 +4,7 @@
 Each check prints what is wrong and how to put it right, and the script fails if any did.
 """
 import glob
+import json
 import re
 import sys
 
@@ -46,7 +47,22 @@ def release_notes():
                 problems.append(f"{path}:{number}: every line of release notes starts with \"- \".")
 
 
-for check in (dependencies, simulated_twins, release_notes):
+def catalog_languages():
+    """Every string that ships is translated into all ten languages (docs/localization/README.md
+    has the steps: translations/<lang>.json, then scripts/translations.py validate and import)."""
+    languages = ["de", "fr", "es", "it", "pt-BR", "nl", "ja", "ko", "zh-Hans", "zh-Hant"]
+    catalogs = glob.glob("App/**/*.xcstrings", recursive=True) + glob.glob("Widgets/**/*.xcstrings", recursive=True)
+    catalogs += glob.glob("Packages/MactivityKit/Sources/**/*.xcstrings", recursive=True)
+    for path in sorted(catalogs):
+        for key, entry in json.loads(read(path))["strings"].items():
+            if entry.get("extractionState") == "stale" or entry.get("shouldTranslate") is False:
+                continue
+            missing = [language for language in languages if language not in entry.get("localizations", {})]
+            if missing:
+                problems.append(f"{path}: \"{key}\" has no translation for {', '.join(missing)}.")
+
+
+for check in (dependencies, simulated_twins, release_notes, catalog_languages):
     check()
 for problem in problems:
     print(problem, file=sys.stderr)
