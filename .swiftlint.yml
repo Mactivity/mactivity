@@ -16,7 +16,7 @@ disabled_rules:
   - todo                    # TODO(name) markers are how open questions are tracked
 
 opt_in_rules:
-  - force_unwrapping        # CLAUDE.md rule 10
+  - force_unwrapping        # no force unwraps outside tests
   - empty_count
   - first_where
   - sorted_first_last
@@ -46,7 +46,7 @@ custom_rules:
   no_print:
     name: "No print"
     regex: '(^|[^.\w])print\('
-    message: "Use os.Logger with the package's subsystem (CLAUDE.md rule 10)."
+    message: "Use os.Logger with the package's subsystem; print is not allowed."
     severity: error
   raw_design_value:
     name: "Raw design value"
@@ -58,12 +58,55 @@ custom_rules:
   no_try_bang:
     name: "No try!"
     regex: 'try!'
-    message: "No try! (CLAUDE.md rule 10)."
+    message: "No try!: handle the error or use try? with a fallback."
     severity: error
-  no_urlsession:
-    name: "No URLSession"
-    regex: 'URLSession'
-    message: "Only Sparkle talks to the network (CLAUDE.md rule 3). Stop and ask."
+  no_network_api:
+    name: "No network call"
+    regex: '\b(URLSession|URLRequest|NSURLConnection|NWConnection|NWListener|NWBrowser|CFHTTPMessage|CFStreamCreatePairWithSocketToHost)\b'
+    message: "Nothing leaves the Mac: only Sparkle's update check talks to the network. Stop and ask the maintainer."
+    severity: error
+  no_new_name_lookup:
+    name: "No new DNS lookup"
+    excluded: "(Projects/LiveProcessDetailsSource|Sampling/LiveNetworkDetails|Sampling/LiveNetworkInterfaces)\\.swift"
+    regex: '\b(getnameinfo|getaddrinfo|CFHostCreate\w*)\('
+    message: "A name lookup is a network request. The only ones are the opt-in Look Up Name and numeric formatting, in the files this rule exempts. Stop and ask."
+    severity: error
+  private_symbol_outside_quarantine:
+    name: "Private symbol outside PrivateAPIs"
+    excluded: "Packages/MactivityKit/Sources/PrivateAPIs/.*\\.swift"
+    regex: '(\bdlsym\(|\bdlopen\(|@_silgen_name|\bNSClassFromString\(|\bNSSelectorFromString\()'
+    message: "Anything not in a public Apple header lives in Sources/PrivateAPIs, behind a wrapper with a public fallback and a test of the fallback."
+    severity: error
+  ending_a_process:
+    name: "Ending a process outside the terminator"
+    included: "(Packages/MactivityKit/Sources|App|Helper|Widgets)/.*\\.swift"
+    excluded: "(Projects/SignalTerminator|PrivateAPIs/DisclaimedProcess|PrivateAPIs/NetworkStatistics)\\.swift"
+    regex: '(\bkill\(|\bkillpg\(|\.forceTerminate\(\))'
+    message: "Only SignalTerminator ends another app's process, and only with a ConfirmedTermination from the confirmation dialog."
+    severity: error
+  confirmation_token_outside_dialog:
+    name: "Confirmation made outside the dialog"
+    included: "(Packages/MactivityKit/Sources|App|Helper|Widgets)/.*\\.swift"
+    excluded: "(UI/ConfirmedAction|Core/SupportTypes)\\.swift"
+    regex: '\bConfirmedTermination\('
+    message: "Only ConfirmedAction creates a ConfirmedTermination, after the user confirms. Route the action through it."
+    severity: error
+  no_xctest:
+    name: "No XCTest"
+    regex: '^\s*(@testable )?import XCTest\b'
+    message: "Tests use Swift Testing (import Testing, @Test, #expect). The XCTest runner reports zero tests here."
+    severity: error
+  core_imports_foundation_only:
+    name: "Core imports only Foundation"
+    included: "Packages/MactivityKit/Sources/Core/.*\\.swift"
+    regex: '^\s*(@preconcurrency |@testable )?import (?!Foundation\s*$)\w+'
+    message: "Core holds models and protocols and does no I/O: it imports nothing but Foundation."
+    severity: error
+  simulated_imports_core_only:
+    name: "Simulated imports only Core"
+    included: "Packages/MactivityKit/Sources/Simulated/.*\\.swift"
+    regex: '^\s*(@preconcurrency |@testable )?import (?!(Foundation|Core)\s*$)\w+'
+    message: "Simulated fakes build on Core alone, so previews and tests never pull in a real sampler."
     severity: error
 
 function_parameter_count:

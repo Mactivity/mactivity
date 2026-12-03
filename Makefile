@@ -148,6 +148,8 @@ lint:
 	swiftlint lint --strict --quiet
 	swiftformat --lint . --quiet
 	scripts/check-strings.sh
+	scripts/check-rules.py
+	swift scripts/check-appcast.swift .
 
 fmt:
 	swiftformat . --quiet
