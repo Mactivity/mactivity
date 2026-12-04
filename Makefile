@@ -44,7 +44,7 @@ run-background: build
 	open "$(APP)" --args --background
 
 # Pseudo-localized: every localized string doubled (Apple's NSDoubleLocalizedStrings), about as
-# long as German or Finnish, to find clipped and overflowing text (docs/localization/README.md).
+# long as German or Finnish, to find clipped and overflowing text.
 run-pseudo: build
 	$(quit-running)
 	open "$(APP)" --args -NSDoubleLocalizedStrings YES -AppleLanguages "(en)"
@@ -123,7 +123,7 @@ test-app: gen
 	$(XCODEBUILD) -configuration Debug -quiet test | $(PRETTY)
 
 # The layout tests again with every localized string doubled: the main window's fit, the menu
-# bar window, and the menu bar item's fixed widths (docs/localization/README.md).
+# bar window, and the menu bar item's fixed widths.
 PSEUDO_TESTS := WindowFitTests|OnboardingFitTests|SettingsFitTests|MenuBarWindowLayoutTests|MenuBarFigureTests/widths|MenuBarLayoutTests/columnCoversLabel
 test-pseudo:
 	cd $(PACKAGE) && MACTIVITY_PSEUDO_LOCALIZATION=1 $(SWIFT_TEST) --filter '$(PSEUDO_TESTS)'

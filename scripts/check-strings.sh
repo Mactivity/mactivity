@@ -1,6 +1,6 @@
 #!/bin/bash
 # Fails on a SwiftUI call in the package with a string literal title and no `bundle:`
-# (docs/localization/README.md). In a package, `Text("Quit")` looks in the app's catalog, not the
+# In a package, `Text("Quit")` looks in the app's catalog, not the
 # target's, so the string would never be translated. `Text(verbatim:)` and calls that pass
 # `bundle: .strings` are fine. With no arguments, checks every package source; otherwise the
 # files given.
@@ -66,6 +66,6 @@ for path in sys.argv[1:]:
 if failures:
     print("\n".join(failures))
     print(f"\n{len(failures)} unlocalized SwiftUI literal(s). Pass `bundle: .strings`, or use "
-          "Text(verbatim:) for data (docs/localization/README.md).", file=sys.stderr)
+          "Text(verbatim:) for data.", file=sys.stderr)
     sys.exit(1)
 PY

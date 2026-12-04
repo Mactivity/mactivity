@@ -48,8 +48,8 @@ def release_notes():
 
 
 def catalog_languages():
-    """Every string that ships is translated into all ten languages (docs/localization/README.md
-    has the steps: translations/<lang>.json, then scripts/translations.py validate and import)."""
+    """Every string that ships is translated into all ten languages (the steps:
+    docs/localization/translations/<lang>.json, then scripts/translations.py validate and import)."""
     languages = ["de", "fr", "es", "it", "pt-BR", "nl", "ja", "ko", "zh-Hans", "zh-Hant"]
     catalogs = glob.glob("App/**/*.xcstrings", recursive=True) + glob.glob("Widgets/**/*.xcstrings", recursive=True)
     catalogs += glob.glob("Packages/MactivityKit/Sources/**/*.xcstrings", recursive=True)
@@ -59,10 +59,24 @@ def catalog_languages():
                 continue
             missing = [language for language in languages if language not in entry.get("localizations", {})]
             if missing:
-                problems.append(f"{path}: \"{key}\" has no translation for {', '.join(missing)}.")
+                problems.append(f"{path}: \"{key}\" has no translation for {', '.join(missing)}. Add it to docs/localization/translations/<lang>.json, then scripts/translations.py validate and import (see its --help).")
 
 
-for check in (dependencies, simulated_twins, release_notes, catalog_languages):
+def private_wrappers():
+    """A wrapper around a non-public symbol says what it falls back to when Apple removes the
+    symbol (a public API, even a degraded one), and a test exercises it."""
+    # Written before this check; their fallbacks are described in other words. Don't add to this.
+    worded_differently = {"BluetoothBatteries", "DisclaimedProcess", "UnlockLog"}
+    tests = "".join(read(path) for path in glob.glob("Packages/MactivityKit/Tests/**/*.swift", recursive=True))
+    for path in sorted(glob.glob("Packages/MactivityKit/Sources/PrivateAPIs/*.swift")):
+        name = path.rsplit("/", 1)[1].removesuffix(".swift")
+        if name not in worded_differently and not re.search(r"fall(s)? ?back", read(path), re.I):
+            problems.append(f"{path}: say in the doc comment what public API this falls back to when the private symbol is gone (even a degraded one), and return that instead of nothing where one exists.")
+        if not re.search(r"\b" + re.escape(name) + r"\b", tests):
+            problems.append(f"{path}: no test mentions {name}. Add one that exercises the fallback path.")
+
+
+for check in (dependencies, simulated_twins, release_notes, catalog_languages, private_wrappers):
     check()
 for problem in problems:
     print(problem, file=sys.stderr)

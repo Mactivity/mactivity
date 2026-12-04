@@ -48,10 +48,10 @@ A Debug build is ad-hoc signed and needs no Apple account. `make release` archiv
 
 ## Docs
 
-- `CLAUDE.md`: how the repo works and its rules.
-- `docs/SPEC.md`: what the app is, feature by feature.
+- `make lint` and `make test` hold the project's rules; a failing rule's message says what to do.
 - `docs/releases/`: release notes for every version.
-- `docs/localization/README.md`: how strings and the ten translations work.
+- `scripts/translations.py --help`: how strings reach the ten translations.
+- `docs/APPLE-DEVELOPER.md`: one-time signing and notarization setup.
 
 Comments in the code cite decisions as `D-123`. Those are entries in a private decision log that isn't part of this repository; the comment itself says what was decided.
 

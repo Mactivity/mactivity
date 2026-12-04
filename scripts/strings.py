@@ -1,5 +1,5 @@
 #!/usr/bin/python3
-"""String Catalog upkeep (docs/localization/README.md).
+"""String Catalog upkeep.
 
   scripts/strings.py sync
       Merges the strings the compiler extracted in the last Debug build (`make build`) into every
