@@ -134,7 +134,9 @@ extension SimulatedThirtyDayHistory: DailyHistoryStore {
     }
 
     public func series(metric: Metric, app _: AppIdentity.ID?, from: Date, to: Date) async throws -> [SeriesPoint] {
-        stride(from: from.timeIntervalSince1970, to: to.timeIntervalSince1970, by: 900).enumerated().compactMap { index, t in
+        // Minutes for a short span, as the real store reads them.
+        let step: TimeInterval = to.timeIntervalSince(from) <= 3 * 3600 ? 60 : 900
+        return stride(from: from.timeIntervalSince1970, to: to.timeIntervalSince1970, by: step).enumerated().compactMap { index, t in
             let at = Date(timeIntervalSince1970: t)
             let hour = Calendar.current.component(.hour, from: at)
             if (1 ..< 7).contains(hour) || (metric == .batteryTempCharging && !(hour >= 22 || hour < 9)) {

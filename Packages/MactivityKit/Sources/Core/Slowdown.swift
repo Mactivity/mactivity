@@ -10,7 +10,7 @@ public struct SlowdownCause: Hashable, Sendable, Identifiable {
         /// Apps open for days without use, when memory is short (D-135).
         case unusedApps
         /// "Why is my battery draining?" (`BatteryDrain`).
-        case drainRate, hungryApp, restOfMac, lowPowerOff
+        case drainRate, hungryApp, restOfMac, lowPowerOff, tooEarly
     }
 
     /// Slowing the Mac now, or just worth knowing.
@@ -344,7 +344,7 @@ public enum Slowdown {
                 String(localized: "Many windows, displays, or animations keep it working. Closing some helps.", bundle: .strings)
             )
         case .busyCPU, .busyApp, .memory, .swap, .heat, .diskFull, .diskBusy, .gpu, .lowPower, .unusedApps,
-             .drainRate, .hungryApp, .restOfMac, .lowPowerOff: ("", "")
+             .drainRate, .hungryApp, .restOfMac, .lowPowerOff, .tooEarly: ("", "")
         }
         return SlowdownCause(kind: kind, severity: severity, title: title, detail: detail)
     }

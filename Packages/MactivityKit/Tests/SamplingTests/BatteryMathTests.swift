@@ -16,6 +16,16 @@ struct BatteryMathTests {
         cases = try #require(fixture["cases"] as? [String: [String: Any]])
     }
 
+    @Test("What a full charge holds: capacity times voltage, from either place it's published")
+    func fullChargeWattHours() throws {
+        let top = try #require(BatteryMath.fullChargeWattHours(["AppleRawMaxCapacity": 6098, "Voltage": 11317]))
+        #expect(abs(top - 69.0) < 0.1)
+        let nested = try #require(BatteryMath.fullChargeWattHours(["BatteryData": ["NominalChargeCapacity": 6250], "Voltage": 11317]))
+        #expect(abs(nested - 70.7) < 0.1)
+        #expect(BatteryMath.fullChargeWattHours(["Voltage": 11317]) == nil)
+        #expect(BatteryMath.fullChargeWattHours(["AppleRawMaxCapacity": 6098]) == nil)
+    }
+
     @Test("Every fixture case converts to the expected BatteryStats", arguments: caseNames)
     func fixtureCase(name: String) throws {
         let testCase = try #require(cases[name], "missing case \(name)")

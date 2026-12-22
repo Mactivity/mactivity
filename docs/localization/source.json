@@ -2227,6 +2227,12 @@
  },
  {
   "catalog": "Packages/MactivityKit/Sources/Core/Localizable.xcstrings",
+  "key": "Mactivity needs about five minutes of figures first. Check again then.",
+  "english": "Mactivity needs about five minutes of figures first. Check again then.",
+  "comment": ""
+ },
+ {
+  "catalog": "Packages/MactivityKit/Sources/Core/Localizable.xcstrings",
   "key": "Mactivity wasn't open then, so nothing was recorded. Turn on Open at login in Settings → General.",
   "english": "Mactivity wasn't open then, so nothing was recorded. Turn on Open at login in Settings → General.",
   "comment": ""
@@ -2907,6 +2913,12 @@
   "catalog": "Packages/MactivityKit/Sources/Core/Localizable.xcstrings",
   "key": "Together they hold %@ of memory. Quitting frees it.",
   "english": "Together they hold %@ of memory. Quitting frees it.",
+  "comment": ""
+ },
+ {
+  "catalog": "Packages/MactivityKit/Sources/Core/Localizable.xcstrings",
+  "key": "Too early to name apps",
+  "english": "Too early to name apps",
   "comment": ""
  },
  {

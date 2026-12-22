@@ -63,7 +63,8 @@ public enum BatteryMath {
             systemLoadWatts: smartBattery.flatMap(systemLoadWatts),
             adapterWatts: source == .ac ? smartBattery.flatMap(adapterWatts) : nil,
             temperatureCelsius: smartBattery.flatMap(temperatureCelsius),
-            adapterInputWatts: source == .ac ? smartBattery.flatMap(adapterInputWatts) : nil
+            adapterInputWatts: source == .ac ? smartBattery.flatMap(adapterInputWatts) : nil,
+            fullChargeWattHours: smartBattery.flatMap(fullChargeWattHours)
         )
     }
 
@@ -91,15 +92,31 @@ public enum BatteryMath {
     /// A new battery can read above design; capped at 100, as System Settings shows it.
     public static func maxCapacityPercent(_ smartBattery: [String: Any]) -> Double? {
         let data = smartBattery["BatteryData"] as? [String: Any]
-        let raw = PropertyValue.double(smartBattery["AppleRawMaxCapacity"])
-            ?? PropertyValue.double(smartBattery["NominalChargeCapacity"])
-            ?? PropertyValue.double(data?["NominalChargeCapacity"])
+        let raw = fullChargeMilliampHours(smartBattery)
         let design = PropertyValue.double(smartBattery["DesignCapacity"])
             ?? PropertyValue.double(data?["DesignCapacity"])
         guard let raw, let design, design > 0, raw >= 0 else {
             return nil
         }
         return Swift.min(raw / design * 100, 100)
+    }
+
+    private static func fullChargeMilliampHours(_ smartBattery: [String: Any]) -> Double? {
+        let data = smartBattery["BatteryData"] as? [String: Any]
+        return PropertyValue.double(smartBattery["AppleRawMaxCapacity"])
+            ?? PropertyValue.double(smartBattery["NominalChargeCapacity"])
+            ?? PropertyValue.double(data?["NominalChargeCapacity"])
+    }
+
+    /// Full-charge capacity (mAh) × the voltage now (mV) ÷ 10⁶ = watt-hours. The voltage falls a
+    /// little as the battery empties, so it's good to about a tenth.
+    public static func fullChargeWattHours(_ smartBattery: [String: Any]) -> Double? {
+        guard let capacity = fullChargeMilliampHours(smartBattery), capacity > 0,
+              let voltage = PropertyValue.double(smartBattery["Voltage"]), voltage > 0
+        else {
+            return nil
+        }
+        return capacity * voltage / 1e6
     }
 
     /// `PowerTelemetryData.SystemLoad` (mW) as watts: what the whole Mac draws, whichever source

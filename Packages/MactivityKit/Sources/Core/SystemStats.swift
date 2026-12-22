@@ -233,6 +233,8 @@ public struct BatteryStats: Hashable, Sendable, Codable {
     /// What actually comes in from the adapter, in watts: the Mac's load plus what goes into the
     /// battery (D-274). Nil on battery or when unknown.
     public let adapterInputWatts: Double?
+    /// What a full charge holds now, in watt-hours (D-295). Nil where the battery doesn't report it.
+    public let fullChargeWattHours: Double?
 
     public init(
         percent: Double,
@@ -245,7 +247,8 @@ public struct BatteryStats: Hashable, Sendable, Codable {
         systemLoadWatts: Double? = nil,
         adapterWatts: Double? = nil,
         temperatureCelsius: Double? = nil,
-        adapterInputWatts: Double? = nil
+        adapterInputWatts: Double? = nil,
+        fullChargeWattHours: Double? = nil
     ) {
         self.percent = percent
         self.isCharging = isCharging
@@ -258,6 +261,7 @@ public struct BatteryStats: Hashable, Sendable, Codable {
         self.adapterWatts = adapterWatts
         self.temperatureCelsius = temperatureCelsius
         self.adapterInputWatts = adapterInputWatts
+        self.fullChargeWattHours = fullChargeWattHours
     }
 
     /// Critical at 10% or less on battery, elevated at 20% or less; always normal on the power

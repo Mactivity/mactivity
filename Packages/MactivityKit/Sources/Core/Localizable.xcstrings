@@ -11424,6 +11424,70 @@
         }
       }
     },
+    "Mactivity needs about five minutes of figures first. Check again then." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mactivity braucht zuerst Messwerte aus etwa fünf Minuten. Prüfe es dann noch einmal."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mactivity necesita antes unos cinco minutos de datos. Vuelve a comprobarlo entonces."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mactivity a d’abord besoin d’environ cinq minutes de mesures. Vérifiez à nouveau ensuite."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mactivity ha prima bisogno di circa cinque minuti di dati. Ricontrolla dopo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mactivityには、まず約5分間のデータが必要です。その後もう一度確認してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mactivity에 먼저 약 5분간의 데이터가 필요합니다. 그 후에 다시 확인하세요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mactivity heeft eerst ongeveer vijf minuten aan cijfers nodig. Controleer het dan opnieuw."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Mactivity precisa antes de cerca de cinco minutos de dados. Verifique de novo depois."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mactivity 需要先收集约五分钟的数据。请届时再检查。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mactivity 需要先收集約五分鐘的資料。請屆時再檢查。"
+          }
+        }
+      }
+    },
     "Mactivity wasn't open then, so nothing was recorded. Turn on Open at login in Settings → General." : {
       "localizations" : {
         "de" : {
@@ -19122,6 +19186,70 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "它們共佔用 %@ 記憶體。結束即可釋放。"
+          }
+        }
+      }
+    },
+    "Too early to name apps" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch zu früh, um Apps zu nennen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aún es pronto para nombrar apps"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encore trop tôt pour nommer des apps"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Troppo presto per indicare le app"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アプリを特定するにはまだ早すぎます"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "아직 앱을 특정하기에는 이릅니다"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nog te vroeg om apps te noemen"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ainda é cedo para apontar apps"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "现在指出具体 App 还为时过早"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "現在指出具體 App 還太早"
           }
         }
       }

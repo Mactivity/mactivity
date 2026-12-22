@@ -171,7 +171,8 @@ public actor SimulatedBatterySource: BatterySource {
             cycleCount: 212,
             maxCapacityPercent: 96,
             powerDrawWatts: 11.4,
-            temperatureCelsius: 29.5
+            temperatureCelsius: 29.5,
+            fullChargeWattHours: 72
         )
     }
 }

@@ -13,7 +13,7 @@ struct BatteryDrainTests {
     }
 
     private func snapshot(
-        source: BatteryStats.PowerSource = .battery, percent: Double = 60, hours: Double? = 3, watts: Double? = 20,
+        source: BatteryStats.PowerSource = .battery, percent: Double = 60, hours: Double? = 3, watts: Double? = 20, full: Double? = nil,
         apps: [AppAggregate] = [], system: [(String, Double)] = []
     ) -> Snapshot {
         let processes = system.enumerated().map { offset, process in
@@ -38,7 +38,7 @@ struct BatteryDrainTests {
                 gpu: nil,
                 battery: BatteryStats(
                     percent: percent, isCharging: false, source: source, timeRemaining: hours.map { .seconds(Int($0 * 3600)) },
-                    cycleCount: nil, maxCapacityPercent: nil, powerDrawWatts: watts
+                    cycleCount: nil, maxCapacityPercent: nil, powerDrawWatts: watts, fullChargeWattHours: full
                 ),
                 sensors: nil, thermal: .nominal, uptime: .seconds(3600)
             ),
@@ -104,9 +104,18 @@ struct BatteryDrainTests {
         #expect(rate.detail.contains(Formatters.duration(.seconds(185 * 60))))
     }
 
-    @Test("Without recent minutes, no app or screen is blamed")
+    @Test("The rate comes from what the battery holds, whatever macOS's estimate says")
+    func capacity() throws {
+        // As measured on an M5 Pro: 39% of 69 Wh at 43 W is 38 minutes, 62% an hour. Scaling macOS's
+        // 2h 13m, taken at 9.4 W, said 29 minutes and 80%.
+        let causes = explain(snapshot(percent: 39, hours: 133.0 / 60, watts: 9.4, full: 69), average: 43)
+        #expect(try #require(causes.first).title.contains("62%"))
+    }
+
+    @Test("Without recent minutes, no app or screen is blamed, and it says why")
     func noHistory() {
-        #expect(explain(snapshot(apps: [app("Simulator", watts: 45)]), average: nil).map(\.kind) == [.drainRate])
+        #expect(explain(snapshot(apps: [app("Simulator", watts: 45)]), average: nil).map(\.kind) == [.drainRate, .tooEarly])
+        #expect(!explain(snapshot()).contains { $0.kind == .tooEarly })
         let few = [SeriesPoint(at: .now, average: 20000, maximum: 0)]
         #expect(BatteryDrain.Recent(draw: few, apps: []) == nil)
     }

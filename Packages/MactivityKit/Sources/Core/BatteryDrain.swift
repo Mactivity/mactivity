@@ -40,7 +40,8 @@ public enum BatteryDrain {
 
     /// - Parameters:
     ///   - snapshots: a few seconds of them, oldest first. Figures are averaged across them.
-    ///   - recent: the last minutes from History; without it only the rate and macOS's jobs are said.
+    ///   - recent: the last minutes from History; without it the rate and macOS's jobs are said, and that
+    ///     it's too early for the rest.
     ///   - usualPercentPerHour: this Mac's usual drain (`Trends.drainRate`), nil with too little history.
     ///   - lowPowerMode: `ProcessInfo.isLowPowerModeEnabled`.
     /// - Returns: most important first; empty when the Mac isn't running on its battery.
@@ -62,6 +63,12 @@ public enum BatteryDrain {
         }
         if let recent {
             causes += rest(recent)
+        } else {
+            causes.append(SlowdownCause(
+                kind: .tooEarly, severity: .minor,
+                title: String(localized: "Too early to name apps", bundle: .strings),
+                detail: String(localized: "Mactivity needs about five minutes of figures first. Check again then.", bundle: .strings)
+            ))
         }
         if !lowPowerMode, causes.contains(where: { $0.severity == .major }) {
             causes.append(SlowdownCause(
@@ -76,9 +83,14 @@ public enum BatteryDrain {
         return causes
     }
 
-    /// Seconds left at the recent draw: macOS's own estimate, which follows the last minute, scaled
-    /// from the power then to the average, so one burst isn't the answer. Nil while it's estimating.
+    /// Seconds left at the average draw: the charge left, in watt-hours, over that power. macOS's own
+    /// estimate and the power reading update out of step, so it's only scaled from one to the other
+    /// where the battery doesn't say what it holds, and used as it is without an average. Nil while
+    /// macOS is still estimating.
     static func remaining(_ battery: BatteryStats, live: Double?, average: Double?) -> TimeInterval? {
+        if let average, average > 0, let full = battery.fullChargeWattHours {
+            return battery.percent / 100 * full / (average / 1000) * 3600
+        }
         guard let estimate = battery.timeRemaining, estimate >= .seconds(60) else {
             return nil
         }

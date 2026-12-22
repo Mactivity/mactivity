@@ -337,6 +337,7 @@ struct SlowdownSheet: View {
         case .hungryApp: "bolt"
         case .restOfMac: "sun.max"
         case .lowPowerOff: "battery.25percent"
+        case .tooEarly: "clock"
         }
     }
 }
