@@ -8,6 +8,7 @@ Made by Kade Clifton. Signed and notarized by Apple. In 11 languages. Not on the
 
 - Activity by app: about 60 apps instead of about 1,000 processes, each with CPU, GPU, memory, Energy Impact, disk and network, adding up to the system totals.
 - Why is my Mac slow?: watches for a few seconds and names the cause (an app hogging the processor, memory running short, heat, a full disk, or macOS busy with Spotlight, Time Machine, Photos or iCloud), with the fix. Also lists the slowdowns of the last week.
+- Why is my battery draining?: on battery, looks at the last few minutes and shows how fast the charge is going beside this Mac's usual, the apps using the most power with about how much longer the battery would last without each, and what's left for the screen and macOS.
 - Checkup: a short list of what's worth doing, each with a button to the screen that fixes it.
 - A year of history per app, with Your day, Your week, Compare, Rewind (the apps behind any moment) and Out of the ordinary (each app's usual day, learned on your Mac).
 - Battery use by app with each app's watts over any range, the whole Mac's average and peak power, battery health month by month, sleep and wake with what woke the Mac, and what keeps it awake.
