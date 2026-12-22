@@ -30,6 +30,20 @@ struct MetricDetailView: View {
         .labelsHidden()
     }
 
+    /// "Why is my battery draining?" (D-295): only while it is.
+    private var drainButton: some View {
+        Button(String(
+            localized: "What's Draining It?",
+            bundle: .strings,
+            comment: "Battery tab button: explains what is draining the battery"
+        )) {
+            services.slowdown.open(services, topic: .battery)
+        }
+        .controlSize(.small)
+        .fixedSize()
+        .help(Text("Why is my battery draining?", bundle: .strings))
+    }
+
     private var isOnBattery: Bool {
         services.metrics.snapshot?.system.battery?.source == .battery
     }
@@ -176,6 +190,9 @@ struct MetricDetailView: View {
                 Spacer(minLength: 0)
                 // Energy use by app (D-100, D-114) takes the list's place rather than adding
                 // height. On any Mac: without a battery, it's each app's share of energy.
+                if tab == .battery, isOnBattery {
+                    drainButton
+                }
                 if tab == .battery {
                     // Segments while they fit; four long ones (Since unplugged, in German) become a menu.
                     ViewThatFits(in: .horizontal) {

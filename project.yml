@@ -93,9 +93,9 @@ targets:
           MallocSpaceEfficient: "1"
         NSHumanReadableCopyright: "© 2026 Kade Clifton"
         NSPrincipalClass: NSApplication
-        # AirPods and other Bluetooth accessory batteries (spec 5.6, D-041).
+        # AirPods and other Bluetooth accessory batteries (D-041).
         NSBluetoothAlwaysUsageDescription: "Mactivity reads the battery level of your AirPods and other Bluetooth accessories. It doesn't connect to or change them."
-        # Per-app volume (M10) taps an app's audio only to scale it (docs/spikes/M10-per-app-volume.md).
+        # Per-app volume (M10) taps an app's audio only to scale it.
         NSAudioCaptureUsageDescription: "Mactivity listens to an app's audio only to change its volume when you move its slider. Nothing is recorded or stored."
         # Storage map (E10): macOS asks once per folder when a scan reaches it without Full Disk Access.
         NSDesktopFolderUsageDescription: "Mactivity measures how much space the files on your Desktop take up. It doesn't read or change their contents."

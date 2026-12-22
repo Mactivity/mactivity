@@ -4,6 +4,8 @@ import Foundation
 /// plus "Why is my Mac slow?" and "Your next Mac". Pure ranking; the UI acts on the result.
 public enum QuickSearchResult: Hashable, Sendable, Identifiable {
     case diagnose
+    /// "Why is my battery draining?" (D-295), offered on a Mac with a battery.
+    case batteryDrain
     /// Start recording (D-151).
     case record
     /// What to look for in a new Mac (D-181).
@@ -25,6 +27,7 @@ public enum QuickSearchResult: Hashable, Sendable, Identifiable {
     public var id: String {
         switch self {
         case .diagnose: "diagnose"
+        case .batteryDrain: "batteryDrain"
         case .record: "record"
         case .nextMac: "nextMac"
         case let .page(page): "page:" + page.id
@@ -86,7 +89,8 @@ public enum QuickSearch {
         switch action {
         case .cleanKeyboard:
             return ideographic ? needle.count >= 3 && title.hasPrefix(needle) : names(needle, [title], atLeast: 0, intoSecondWord: true)
-        case .compare:
+        // Strict too: "Batterie" is the Battery page, not this question.
+        case .compare, .batteryDrain:
             return ideographic ? needle.count >= 2 && title.hasPrefix(needle) : names(needle, [title], atLeast: 6)
         default:
             if ideographic {
@@ -104,6 +108,10 @@ public enum QuickSearch {
         var actions: [QuickSearchResult] = []
         if "why is my mac slow".contains(needle) || needle.contains("slow") {
             actions.append(.diagnose)
+        }
+        // Not on "battery" alone, which is the page.
+        if "why is my battery draining".hasPrefix(needle) || needle.contains("drain") {
+            actions.append(.batteryDrain)
         }
         if "record activity".contains(needle) || needle.hasPrefix("record") {
             actions.append(.record)
@@ -188,7 +196,8 @@ public enum QuickSearch {
             }
         }
 
-        results += actions(needle, titles: actionTitles)
+        let hasBattery = snapshot?.system.battery != nil
+        results += actions(needle, titles: actionTitles).filter { $0 != .batteryDrain || hasBattery }
         results += matching(pages, needle).map(QuickSearchResult.page)
 
         func rank(_ name: String) -> Int? {

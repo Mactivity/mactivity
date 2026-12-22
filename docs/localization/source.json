@@ -1249,6 +1249,12 @@
  },
  {
   "catalog": "Packages/MactivityKit/Sources/Core/Localizable.xcstrings",
+  "key": "%@ is using %@",
+  "english": "%1$@ is using %2$@",
+  "comment": "Battery: an app and its power, e.g. Google Chrome is using 4.2 W"
+ },
+ {
+  "catalog": "Packages/MactivityKit/Sources/Core/Localizable.xcstrings",
   "key": "%@ is using %@ cores",
   "english": "%1$@ is using %2$@ cores",
   "comment": ""
@@ -1555,6 +1561,12 @@
  },
  {
   "catalog": "Packages/MactivityKit/Sources/Core/Localizable.xcstrings",
+  "key": "A dimmer screen is usually the quickest saving.",
+  "english": "A dimmer screen is usually the quickest saving.",
+  "comment": ""
+ },
+ {
+  "catalog": "Packages/MactivityKit/Sources/Core/Localizable.xcstrings",
   "key": "A shutdown hung before your Mac turned off",
   "english": "A shutdown hung before your Mac turned off",
   "comment": ""
@@ -1671,6 +1683,12 @@
   "catalog": "Packages/MactivityKit/Sources/Core/Localizable.xcstrings",
   "key": "At the rate of the last 30 days. %@",
   "english": "At the rate of the last 30 days. %@",
+  "comment": ""
+ },
+ {
+  "catalog": "Packages/MactivityKit/Sources/Core/Localizable.xcstrings",
+  "key": "At this rate the battery lasts another %@.",
+  "english": "At this rate the battery lasts another %@.",
   "comment": ""
  },
  {
@@ -2137,6 +2155,12 @@
  },
  {
   "catalog": "Packages/MactivityKit/Sources/Core/Localizable.xcstrings",
+  "key": "It trades some speed for a longer charge. System Settings → Battery turns it on.",
+  "english": "It trades some speed for a longer charge. System Settings → Battery turns it on.",
+  "comment": ""
+ },
+ {
+  "catalog": "Packages/MactivityKit/Sources/Core/Localizable.xcstrings",
   "key": "It's still using the space. Empty the Trash in Finder when you're sure.",
   "english": "It's still using the space. Empty the Trash in Finder when you're sure.",
   "comment": ""
@@ -2170,6 +2194,12 @@
   "key": "Long agent session",
   "english": "Long agent session",
   "comment": "Alert rule name: a coding agent (Claude Code, Codex) running longer than set"
+ },
+ {
+  "catalog": "Packages/MactivityKit/Sources/Core/Localizable.xcstrings",
+  "key": "Low Power Mode is off",
+  "english": "Low Power Mode is off",
+  "comment": ""
  },
  {
   "catalog": "Packages/MactivityKit/Sources/Core/Localizable.xcstrings",
@@ -2461,6 +2491,12 @@
  },
  {
   "catalog": "Packages/MactivityKit/Sources/Core/Localizable.xcstrings",
+  "key": "One of the apps using the most power.",
+  "english": "One of the apps using the most power.",
+  "comment": ""
+ },
+ {
+  "catalog": "Packages/MactivityKit/Sources/Core/Localizable.xcstrings",
   "key": "Open but unused for days: %@",
   "english": "Open but unused for days: %@",
   "comment": ""
@@ -2719,6 +2755,12 @@
  },
  {
   "catalog": "Packages/MactivityKit/Sources/Core/Localizable.xcstrings",
+  "key": "That's more than a screen needs, so graphics or macOS's own work is part of it.",
+  "english": "That's more than a screen needs, so graphics or macOS's own work is part of it.",
+  "comment": ""
+ },
+ {
+  "catalog": "Packages/MactivityKit/Sources/Core/Localizable.xcstrings",
   "key": "The Trash holds %@",
   "english": "The Trash holds %@",
   "comment": ""
@@ -2775,6 +2817,12 @@
   "catalog": "Packages/MactivityKit/Sources/Core/Localizable.xcstrings",
   "key": "The processor is %lld%% busy",
   "english": "The processor is %lld%% busy",
+  "comment": ""
+ },
+ {
+  "catalog": "Packages/MactivityKit/Sources/Core/Localizable.xcstrings",
+  "key": "The screen, graphics and macOS use about %@",
+  "english": "The screen, graphics and macOS use about %@",
   "comment": ""
  },
  {
@@ -2899,6 +2947,18 @@
  },
  {
   "catalog": "Packages/MactivityKit/Sources/Core/Localizable.xcstrings",
+  "key": "Using %@ an hour; your usual is %@",
+  "english": "Using %1$@ an hour; your usual is %2$@",
+  "comment": "Battery drain now, then this Mac's usual, e.g. Using 34% an hour; your usual is 11%"
+ },
+ {
+  "catalog": "Packages/MactivityKit/Sources/Core/Localizable.xcstrings",
+  "key": "Using %@ of the battery an hour",
+  "english": "Using %@ of the battery an hour",
+  "comment": ""
+ },
+ {
+  "catalog": "Packages/MactivityKit/Sources/Core/Localizable.xcstrings",
   "key": "Using it the most: %@.",
   "english": "Using it the most: %@.",
   "comment": ""
@@ -2935,6 +2995,12 @@
  },
  {
   "catalog": "Packages/MactivityKit/Sources/Core/Localizable.xcstrings",
+  "key": "Without it, the battery would last about %@ longer.",
+  "english": "Without it, the battery would last about %@ longer.",
+  "comment": ""
+ },
+ {
+  "catalog": "Packages/MactivityKit/Sources/Core/Localizable.xcstrings",
   "key": "Working",
   "english": "Working",
   "comment": "A dev server that used CPU in the last 15 minutes."
@@ -2962,6 +3028,18 @@
   "key": "Your Mac didn't sleep last night",
   "english": "Your Mac didn't sleep last night",
   "comment": ""
+ },
+ {
+  "catalog": "Packages/MactivityKit/Sources/Core/Localizable.xcstrings",
+  "key": "Your Mac is drawing %@",
+  "english": "Your Mac is drawing %@",
+  "comment": "Battery: power, e.g. 20 W"
+ },
+ {
+  "catalog": "Packages/MactivityKit/Sources/Core/Localizable.xcstrings",
+  "key": "Your Mac is drawing %@. At this rate the battery lasts another %@.",
+  "english": "Your Mac is drawing %1$@. At this rate the battery lasts another %2$@.",
+  "comment": "Battery: power, then time left, e.g. 20 W, 1h 47m"
  },
  {
   "catalog": "Packages/MactivityKit/Sources/Core/Localizable.xcstrings",
@@ -3087,6 +3165,12 @@
   "catalog": "Packages/MactivityKit/Sources/Core/Localizable.xcstrings",
   "key": "macOS is preparing an update",
   "english": "macOS is preparing an update",
+  "comment": ""
+ },
+ {
+  "catalog": "Packages/MactivityKit/Sources/Core/Localizable.xcstrings",
+  "key": "macOS is still working out how long the battery lasts at this rate.",
+  "english": "macOS is still working out how long the battery lasts at this rate.",
   "comment": ""
  },
  {
@@ -14851,6 +14935,12 @@
  },
  {
   "catalog": "Packages/MactivityKit/Sources/UI/Localizable.xcstrings",
+  "key": "What's Draining It?",
+  "english": "What's Draining It?",
+  "comment": "Battery tab button: explains what is draining the battery"
+ },
+ {
+  "catalog": "Packages/MactivityKit/Sources/UI/Localizable.xcstrings",
   "key": "What's older is removed for good the next time Mactivity records. Live figures keep working.",
   "english": "What's older is removed for good the next time Mactivity records. Live figures keep working.",
   "comment": ""
@@ -14917,6 +15007,12 @@
  },
  {
   "catalog": "Packages/MactivityKit/Sources/UI/Localizable.xcstrings",
+  "key": "Where the charge has gone in the last few minutes, most important first.",
+  "english": "Where the charge has gone in the last few minutes, most important first.",
+  "comment": ""
+ },
+ {
+  "catalog": "Packages/MactivityKit/Sources/UI/Localizable.xcstrings",
   "key": "Where traffic for the rest of the internet goes first.",
   "english": "Where traffic for the rest of the internet goes first.",
   "comment": ""
@@ -14967,6 +15063,12 @@
   "catalog": "Packages/MactivityKit/Sources/UI/Localizable.xcstrings",
   "key": "Why is my Mac slow?",
   "english": "Why is my Mac slow?",
+  "comment": ""
+ },
+ {
+  "catalog": "Packages/MactivityKit/Sources/UI/Localizable.xcstrings",
+  "key": "Why is my battery draining?",
+  "english": "Why is my battery draining?",
   "comment": ""
  },
  {
@@ -15256,6 +15358,12 @@
   "key": "Your Mac",
   "english": "Your Mac",
   "comment": "Alert rules group: the disk, heat, sleep, accessories"
+ },
+ {
+  "catalog": "Packages/MactivityKit/Sources/UI/Localizable.xcstrings",
+  "key": "Your Mac is plugged in, so its battery isn't draining.",
+  "english": "Your Mac is plugged in, so its battery isn't draining.",
+  "comment": ""
  },
  {
   "catalog": "Packages/MactivityKit/Sources/UI/Localizable.xcstrings",

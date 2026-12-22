@@ -38,7 +38,16 @@ public struct QuickSearchView: View {
         guard Bundle.strings.preferredLocalizations.first?.hasPrefix("en") == false else {
             return [:]
         }
-        let actions: [QuickSearchResult] = [.diagnose, .record, .nextMac, .compare, .cleanKeyboard, .day(daysBack: 0), .day(daysBack: 1)]
+        let actions: [QuickSearchResult] = [
+            .diagnose,
+            .batteryDrain,
+            .record,
+            .nextMac,
+            .compare,
+            .cleanKeyboard,
+            .day(daysBack: 0),
+            .day(daysBack: 1),
+        ]
         return Dictionary(uniqueKeysWithValues: actions.map { ($0, action($0).title) })
     }
 
@@ -153,7 +162,7 @@ public struct QuickSearchView: View {
     private func row(_ result: QuickSearchResult, isSelected: Bool) -> some View {
         HStack(spacing: Tokens.Spacing.s) {
             switch result {
-            case .diagnose, .record, .nextMac, .day, .cleanKeyboard, .compare:
+            case .diagnose, .batteryDrain, .record, .nextMac, .day, .cleanKeyboard, .compare:
                 actionLabel(result)
             case let .ask(question):
                 Image(systemName: "apple.intelligence")
@@ -208,7 +217,9 @@ public struct QuickSearchView: View {
     static func action(_ result: QuickSearchResult) -> (symbol: String, title: String) {
         switch result {
         case .diagnose:
-            ("gauge.with.needle", String(localized: "Why is my Mac slow?", bundle: .strings))
+            ("gauge.with.needle", SlowdownSheet.title(.slow))
+        case .batteryDrain:
+            ("battery.25percent", SlowdownSheet.title(.battery))
         case .record:
             ("record.circle", String(localized: "Record Activity…", bundle: .strings))
         case .nextMac:
@@ -266,6 +277,9 @@ public struct QuickSearchView: View {
         case .diagnose:
             services.navigation.openMainWindow()
             services.slowdown.open(services)
+        case .batteryDrain:
+            services.navigation.openMainWindow()
+            services.slowdown.open(services, topic: .battery)
         case .record:
             services.recording.chooseFileAndStart(metrics: services.metrics)
         case .nextMac:
@@ -304,7 +318,7 @@ public struct QuickSearchView: View {
             services.requestQuit(app, pids: pids, mode: .quit, presenter: .panel)
         case let .process(process):
             services.requestQuit(process, mode: .quit, presenter: .panel)
-        case .diagnose, .record, .nextMac, .page, .day, .ask, .port, .cleanKeyboard, .compare:
+        case .diagnose, .batteryDrain, .record, .nextMac, .page, .day, .ask, .port, .cleanKeyboard, .compare:
             break
         }
     }

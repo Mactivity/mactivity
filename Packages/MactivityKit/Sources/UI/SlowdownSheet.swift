@@ -5,6 +5,7 @@ import SwiftUI
 
 /// "Why is my Mac slow?" (D-134): a few seconds of snapshots with macOS's own processes read,
 /// then `Slowdown.diagnose`. Opened from the toolbar, the menu bar window, and Quick Search.
+/// On battery it answers "Why is my battery draining?" too (D-295), with `BatteryDrain.explain`.
 @MainActor
 @Observable
 public final class SlowdownModel {
@@ -15,7 +16,15 @@ public final class SlowdownModel {
         case noData
     }
 
+    /// The question asked: the same look at the Mac answers both.
+    public enum Topic: Sendable {
+        case slow
+        /// "Why is my battery draining?" (D-295), from the Battery tab and Quick Search.
+        case battery
+    }
+
     public var isPresented = false
+    public private(set) var topic = Topic.slow
     public private(set) var state = State.idle
     /// Slowdowns History saw in the last week (D-169), loaded alongside the live look.
     private(set) var earlier: [EarlierSlowdown] = []
@@ -28,13 +37,15 @@ public final class SlowdownModel {
     public init() {}
 
     /// Already diagnosed: render tests and screenshots.
-    init(causes: [SlowdownCause], earlier: [EarlierSlowdown] = []) {
+    init(causes: [SlowdownCause], earlier: [EarlierSlowdown] = [], topic: Topic = .slow) {
+        self.topic = topic
         state = .done(causes)
         self.earlier = earlier
         isPresented = true
     }
 
-    public func open(_ services: AppServices) {
+    public func open(_ services: AppServices, topic: Topic = .slow) {
+        self.topic = topic
         isPresented = true
         look(services)
     }
@@ -42,6 +53,11 @@ public final class SlowdownModel {
     public func look(_ services: AppServices) {
         task?.cancel()
         state = .looking
+        earlier = []
+        if topic == .battery {
+            lookAtBattery(services)
+            return
+        }
         let history = services.history
         task = Task { [weak self] in
             async let past = EarlierSlowdown.load(history, now: Date())
@@ -62,6 +78,40 @@ public final class SlowdownModel {
             }
             state = .done(Slowdown.diagnose(snapshots, lowPowerMode: ProcessInfo.processInfo.isLowPowerModeEnabled, unused: unused))
         }
+    }
+
+    private func lookAtBattery(_ services: AppServices) {
+        let history = services.history
+        task = Task { [weak self] in
+            let usual = await Self.usualDrain(history as? any BatteryUseStore, now: Date())
+            let recent = await Self.recentPower(history as? any DailyHistoryStore, now: Date())
+            let snapshots = await Self.collect(services.metrics)
+            guard let self, !Task.isCancelled else {
+                return
+            }
+            state = snapshots.isEmpty ? .noData : .done(BatteryDrain.explain(
+                snapshots, recent: recent, usualPercentPerHour: usual, lowPowerMode: ProcessInfo.processInfo.isLowPowerModeEnabled
+            ))
+        }
+    }
+
+    static func recentPower(_ store: (any DailyHistoryStore)?, now: Date) async -> BatteryDrain.Recent? {
+        let start = now.addingTimeInterval(-BatteryDrain.recentSpan)
+        guard let store, let draw = try? await store.series(metric: .powerDraw, app: nil, from: start, to: now),
+              let apps = try? await store.topApps(metric: .energy, from: start, to: now, limit: 200)
+        else {
+            return nil
+        }
+        return BatteryDrain.Recent(draw: draw, apps: apps)
+    }
+
+    /// The 30 days before today, so a bad day isn't compared with itself.
+    static func usualDrain(_ store: (any BatteryUseStore)?, now: Date) async -> Double? {
+        let today = Calendar.current.startOfDay(for: now)
+        guard let store, let start = Calendar.current.date(byAdding: .day, value: -30, to: today) else {
+            return nil
+        }
+        return await (try? store.batteryUse(from: start, to: today, limit: 0)).flatMap(Trends.drainRate)
     }
 
     public func close() {
@@ -105,11 +155,11 @@ struct SlowdownSheet: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Tokens.Spacing.m) {
             HStack(alignment: .top, spacing: Tokens.Spacing.s) {
-                Image(systemName: "gauge.with.needle")
+                Image(systemName: model.topic == .battery ? "battery.25percent" : "gauge.with.needle")
                     .font(Tokens.Typography.stateSymbol)
                     .foregroundStyle(.secondary)
                 VStack(alignment: .leading, spacing: Tokens.Spacing.xxs) {
-                    Text("Why is my Mac slow?", bundle: .strings)
+                    Text(Self.title(model.topic))
                         .font(Tokens.Typography.headline)
                     Text(subtitle)
                         .foregroundStyle(.secondary)
@@ -157,8 +207,24 @@ struct SlowdownSheet: View {
         .confirmedActionDialog(services.confirmedAction, presenter: .sheet)
     }
 
+    static func title(_ topic: SlowdownModel.Topic) -> String {
+        switch topic {
+        case .slow: String(localized: "Why is my Mac slow?", bundle: .strings)
+        case .battery: String(localized: "Why is my battery draining?", bundle: .strings)
+        }
+    }
+
+    private func batterySubtitle(pluggedIn: Bool) -> String {
+        guard !pluggedIn else {
+            return String(localized: "Your Mac is plugged in, so its battery isn't draining.", bundle: .strings)
+        }
+        return String(localized: "Where the charge has gone in the last few minutes, most important first.", bundle: .strings)
+    }
+
     private var subtitle: String {
         switch model.state {
+        case let .done(causes) where model.topic == .battery:
+            batterySubtitle(pluggedIn: causes.isEmpty)
         case .idle, .looking:
             String(localized: "Watching your Mac for a few seconds…", bundle: .strings)
         case .noData:
@@ -179,6 +245,9 @@ struct SlowdownSheet: View {
         case let .done(causes) where causes.isEmpty && !model.earlier.isEmpty:
             // The subtitle says it's clear; the slowdowns below are the rest of the answer.
             EmptyView()
+        case let .done(causes) where causes.isEmpty && model.topic == .battery:
+            ContentUnavailableView(String(localized: "Plugged in", bundle: .strings), systemImage: "powerplug")
+                .frame(maxWidth: .infinity, minHeight: Tokens.Layout.placeholderLarge)
         case let .done(causes) where causes.isEmpty:
             ContentUnavailableView {
                 Label(String(localized: "All clear", bundle: .strings), systemImage: "checkmark.seal")
@@ -264,6 +333,10 @@ struct SlowdownSheet: View {
         case .malwareScan: "checkmark.shield"
         case .windowServer: "macwindow.on.rectangle"
         case .unusedApps: "moon.zzz"
+        case .drainRate: "gauge.with.dots.needle.67percent"
+        case .hungryApp: "bolt"
+        case .restOfMac: "sun.max"
+        case .lowPowerOff: "battery.25percent"
         }
     }
 }
