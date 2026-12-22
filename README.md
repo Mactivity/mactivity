@@ -1,25 +1,12 @@
+<img src="docs/brand/logo-256.png" width="96" alt="Mactivity's icon">
+
 # Mactivity
 
-One lightweight Mac app that does the jobs of several small utilities: activity monitoring, menu bar stats, disk space, login items, dev servers, sensors, and per-app volume. It groups every process under the app it belongs to, keeps a year of history, and tells you when an app misbehaves. Built in Apple's current design language for macOS 26 and 27, Apple silicon only.
+Find out why your Mac is slow, what's draining its battery, and what it was doing last Tuesday. Mactivity is a native macOS system monitor that groups every process under the app it belongs to, keeps up to a year of history, and stays light in the menu bar. Free and open source.
 
-- **Apps, not processes.** About 60 rows instead of 1,000, each with CPU, memory, Energy Impact, disk, network, and GPU. Rows always add up to the system totals. Get Info shows a process's arguments, open files, and sockets; each app's connections are one click away.
-- **Memory of what happened.** A year of per-app history, scrubbable, with the top apps for any range and how they compare with the period before. An optional daily summary.
-- **It tells you.** Notifications when an app hogs the CPU, keeps growing, or hammers the disk or network.
-- **Menu bar.** An icon, a figure, a graph, or stacked figures, and a compact window with every metric.
-- **Projects and Docker.** Dev servers found by listening port and project folder, with how long each has been idle, and Docker containers with their CPU and memory. Stop servers and containers, or restart a container; each asks first.
-- **Storage.** A sunburst map of the disk, categories, a Developer lens for rebuildable caches, and the largest files. Move to Trash asks first and never deletes.
-- **Startup.** Login items, launch agents, and daemons, grouped by app, with broken and unusual ones flagged. Your own launch agents can be turned off and back on.
-- **Sensors.** Temperatures, fans, a year of battery health, and AirPods and other accessory batteries.
-- **Security.** Protections on or off, which apps have which permission, system extensions, and what each browser extension can reach. Read-only. With Full Disk Access on; macOS 27 keeps camera, microphone, Automation and folder permissions from other apps, so those link to System Settings there.
-- **Network interfaces.** What `ifconfig` shows, in plain words, with a hover explaining each fact.
-- **Per-app audio (experimental).** Volume, mute, and output device per app, remembered between launches. Off until you turn it on in Settings.
-- **Shortcuts, CLI, widgets.** Four Shortcuts actions, a read-only `mactivity` command-line tool, and small, medium, and large desktop widgets.
-- **Light.** Under 0.25% of one core and under 30 MB of memory while it sits in the menu bar as an icon (M5 Pro, macOS 27).
-- **Nothing leaves the Mac.** One network call on its own: the update check. Host-name lookups and the Homebrew vulnerability check happen only if you turn them on.
+**[Download](https://mactivity.app/download)** · [Try it in your browser](https://mactivity.app) · [What's new](https://mactivity.app/changelog)
 
-## Free and open source
-
-Mactivity is free: no license key, no account, no subscription. The source is here under the [MIT license](LICENSE). Versions 1.0 to 1.9 were sold with a license key; that ended in late 2026 and the licensing code was removed.
+![Mactivity's Overview: CPU, GPU, memory, disk, network and battery cards, memory and power by app, and the day so far](docs/readme/overview.png)
 
 ## Install
 
@@ -28,6 +15,43 @@ Download the signed and notarized app from [mactivity.app/download](https://mact
 With Homebrew: `brew install --cask mactivity/tap/mactivity`.
 
 Found a bug? [Open an issue](https://github.com/Mactivity/mactivity/issues) with your Mac model, macOS version, and what happened just before the problem.
+
+## What it does
+
+**Answers, not just figures**
+
+- **Why is my Mac slow?** One click names the cause in plain words, from a runaway app or tight memory to Spotlight indexing, with a button to act on it. It also lists the times your Mac struggled in the last week.
+- **Why is my battery draining?** How fast the charge is going beside your usual, the apps using the most power, and about how much longer the battery would last without each one.
+- **Checkup.** A short list of what's worth doing: a disk filling up, an app that keeps crashing, a broken startup item.
+- **Alerts.** A notification when an app hogs the CPU, keeps growing, or hammers the disk or network.
+
+![Why is my Mac slow? lists memory running short, a busy processor, Xcode using three cores and Spotlight indexing, then the slowdowns of the last 7 days](docs/readme/why-slow.png)
+
+**Everything on your Mac, by app**
+
+- **Apps, not processes.** CPU, memory, energy, disk, network and GPU for each app, with its helpers added up underneath. Rows always add up to the system totals.
+- **History.** Per-app figures for up to a year: click any moment to see what was running, or compare two days.
+- **Storage.** A map of the disk, large and forgotten files, duplicates and developer caches. Cleanups go to the Trash, after you confirm.
+- **Startup and Security.** What opens at login and who installed it, which apps can record the screen or read every file (with Full Disk Access on), and what each browser extension can reach.
+- **Battery, sensors and devices.** Watts by app, battery health, temperatures, fans, displays, ports and AirPods.
+
+**For developers**
+
+- **Projects.** Dev servers by port and project folder, Docker containers, build times, and the space each project's build folders take.
+- **Coding agents.** What each Claude Code, Codex or Gemini CLI session costs in processor and memory, by project.
+- **Command line.** A read-only `mactivity` tool with JSON output, and `mactivity mcp` so a coding agent can check the Mac itself.
+
+There are also four menu bar styles, Quick Search, desktop widgets, Shortcuts and Siri actions, and experimental per-app volume. It speaks 11 languages. The [roadmap](https://mactivity.app/roadmap) lists every feature.
+
+## Principles
+
+- **Nothing leaves the Mac.** The app makes one network call on its own: the update check. Host-name lookups and the Homebrew vulnerability check happen only if you turn them on.
+- **It asks first.** Nothing is quit, stopped or moved to the Trash without a confirmation.
+- **It stays light.** Under 0.25% of one core and under 30 MB of memory while it sits in the menu bar as an icon (M5 Pro, macOS 27).
+
+## Free and open source
+
+Mactivity is free: no license key, no account, no subscription. The source is here under the [MIT license](LICENSE). Versions 1.0 to 1.9 were sold with a license key; that ended in late 2026 and the licensing code was removed.
 
 ## Build
 
@@ -44,7 +68,7 @@ A Debug build is ad-hoc signed and needs no Apple account. `make release` archiv
 
 ## Layout
 
-`project.yml` (XcodeGen) is the source of truth for targets. The app target in `App/` is thin: nearly everything lives in the local package `Packages/MactivityKit`, one library target per area (Core, Sampling, Grouping, History, Alerts, Projects, Sensors, Audio, Export, Storage, Startup, Docker, PrivateAPIs, Simulated, UI). The read-only privileged helper is in `Helper/`.
+`project.yml` (XcodeGen) is the source of truth for targets. The app target in `App/` is thin: nearly everything lives in the local package `Packages/MactivityKit`, one library target per area (Core, Sampling, Grouping, History, Alerts, Projects, Sensors, Audio, Export, Storage, Startup, Docker, Protections, PrivateAPIs, Readouts, Simulated, UI and the `mactivity` command). The read-only privileged helper is in `Helper/`.
 
 ## Docs
 
@@ -53,7 +77,7 @@ A Debug build is ad-hoc signed and needs no Apple account. `make release` archiv
 - `scripts/translations.py --help`: how strings reach the ten translations.
 - `docs/APPLE-DEVELOPER.md`: one-time signing and notarization setup.
 
-Comments in the code cite decisions as `D-123`. Those are entries in a private decision log that isn't part of this repository; the comment itself says what was decided.
+Comments in the code cite decisions as `D-123`. Those are entries in a private decision log that isn't part of this repository; the comment itself says what was decided. Some also cite a `spec` section or a `CLAUDE.md` rule from documents since removed; both are in the git history.
 
 ## License and credits
 
