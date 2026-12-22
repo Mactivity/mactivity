@@ -6,6 +6,16 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <link>https://mactivity.app/appcast.xml</link>
     <language>en</language>
     <item>
+      <title>Mactivity 1.11.0</title>
+      <pubDate>Tue, 22 Dec 2026 03:29:54 +0000</pubDate>
+      <sparkle:version>39</sparkle:version>
+      <sparkle:shortVersionString>1.11.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<ul><li><b>Why is my battery draining?</b> On battery, the Battery tab has a What's Draining It? button. It looks at the last few minutes and shows how fast the charge is going beside your usual, the apps using the most power and about how much longer the battery would last without each one, and what's left for the screen and macOS. Quick Search finds it too: type "drain".</li></ul>]]></description>
+      <enclosure url="https://mactivity.app/download/Mactivity-1.11.0.dmg" type="application/octet-stream"
+        sparkle:edSignature="fypi8Zh+kvRIkV69tRYhLqWbH8zxRIiio5A+EEBMroCXqoKui9sJI0LQQBH/vP4NwFG+LmOr2UTGYvTYiShKDQ==" length="16629925"/>
+    </item>
+    <item>
       <title>Mactivity 1.10.1</title>
       <pubDate>Tue, 01 Dec 2026 10:52:47 -0600</pubDate>
       <sparkle:version>38</sparkle:version>
@@ -356,6 +366,6 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     </item>
   </channel>
 </rss><!-- sparkle-signatures:
-edSignature: zzgvLcm+USh8z75wpmjsSykT17Sgq5nBi8v3vqNWzs1F6fsxbt2VwZmzLzSIPWJTiLcgll0eECihojkBIg8/CQ==
-length: 78084
+edSignature: xSShU/5pkkKkEk1LzTass3f8DYH0HNr2Gt2u37t6ecxF8aQ20Vtj4GhcgxoNRPtxCS8qB9RH5TXQyuygpCc3Bg==
+length: 79065
 -->

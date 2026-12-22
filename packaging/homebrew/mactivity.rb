@@ -1,6 +1,6 @@
 cask "mactivity" do
-  version "1.10.1"
-  sha256 "6fb4472e5c40afb0e62625ad771d071a6a5601a7bdfaf3ed74640849636fc1b5"
+  version "1.11.0"
+  sha256 "7fe2c934b9d1271914dc7c5828bfbeb62281cf205cce31eb22b39b2115a11099"
 
   url "https://mactivity.app/download/Mactivity-#{version}.dmg"
   name "Mactivity"

@@ -1,0 +1,1 @@
+- **Why is my battery draining?** On battery, the Battery tab has a What's Draining It? button. It looks at the last few minutes and shows how fast the charge is going beside your usual, the apps using the most power and about how much longer the battery would last without each one, and what's left for the screen and macOS. Quick Search finds it too: type "drain".
